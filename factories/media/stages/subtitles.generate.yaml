@@ -1,0 +1,15 @@
+id: subtitles.generate
+version: 0.1.0
+objective: Generate timed subtitles for a rendered video.
+inputs:
+  - video
+  - narrative
+outputs:
+  - subtitles
+execution:
+  mode: guided
+skills:
+  - subtitles.generate
+acceptance:
+  - cue-order-valid
+  - narrative-consistency

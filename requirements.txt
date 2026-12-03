@@ -1,0 +1,2 @@
+# No runtime dependencies. Definitions use a restricted YAML subset that the
+# repository validator reads with the Python standard library.

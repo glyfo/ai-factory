@@ -1,0 +1,17 @@
+id: assets.generate
+version: 0.1.0
+objective: Generate the visual assets required by an approved storyboard.
+inputs:
+  - storyboard
+  - brand-profile
+outputs:
+  - media-assets
+execution:
+  mode: adaptive
+skills:
+  - image.generate
+  - brand.composition
+acceptance:
+  - asset-completeness
+  - brand-consistency
+  - rights-recorded

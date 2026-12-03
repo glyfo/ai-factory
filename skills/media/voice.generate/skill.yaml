@@ -1,0 +1,6 @@
+id: voice.generate
+version: 0.1.0
+description: Produce narration audio from an approved narrative.
+implementation:
+  type: hybrid
+  entrypoint: SKILL.md

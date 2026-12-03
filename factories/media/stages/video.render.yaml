@@ -1,0 +1,14 @@
+id: video.render
+version: 0.1.0
+objective: Render a production timeline into a publishable video.
+inputs:
+  - timeline
+outputs:
+  - video
+execution:
+  mode: deterministic
+skills:
+  - video.render
+acceptance:
+  - media-integrity
+  - delivery-format-valid
