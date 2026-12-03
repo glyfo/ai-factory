@@ -8,9 +8,14 @@ AI Factory is an architecture for designing, building, executing, and evolving A
 
 The architecture does not depend on a business domain, model provider, AI model, or execution runtime.
 
-## Core domain
+## AI Factory Definition
 
-AI Factory has five Core Domain entities.
+AI Factory has two separate concerns:
+
+- **AI Factory Definition** describes a reusable Factory Specification.
+- **Factory Operations** controls individual executions of that specification.
+
+AI Factory Definition has five entities. Together, they describe what a Factory can produce and how its production process is specified. They do not describe an execution in progress.
 
 | Entity | Responsibility | Example |
 | --- | --- | --- |
@@ -32,6 +37,62 @@ Factory
 ```
 
 A Factory organizes Lines. A Line coordinates Stages. A Stage consumes and produces Artifacts. Skills can be reused across Stages, Lines, and Factories. Artifacts connect production processes.
+
+```text
+AI Factory Definition
+
+Factory Specification
+
+Factory → Line → Stage → Artifact
+                    ↑
+                  Skill
+```
+
+The five entities belong to AI Factory Definition. They are the Factory Specification model. They do not record the state, cost, attempts, evidence, or final operational decision of an individual production request.
+
+## Run
+
+A Run belongs to Factory Operations. It does not belong to AI Factory Definition or to the Factory Specification model.
+
+A Run is the operational record for one authorized execution of a versioned Line with explicit input Artifact instances. It records the execution state, Stage attempts, produced Artifact instances, evidence, cost, duration, and final decision.
+
+```text
+Factory Operations
+
+Run → executes one versioned Line
+    → records state, attempts, evidence, cost, and final decision
+```
+
+A Line can have many Runs. A Run does not define a new production method or change the Line. It records what happened when Operations executed that Line for a particular request. A Line is a reusable definition, so it does not become `done` or `failed`. Its Runs do.
+
+A Run has one lifecycle and two terminal states:
+
+```text
+requested → running
+              ├── done
+              └── failed
+```
+
+`done` is the successful terminal state. It means that Operations completed the Line, accepted its final Artifacts, and approved release when the Line requires it. `failed` is the unsuccessful terminal state. It means that Operations could not complete the Line within its acceptance and recovery policies. A release decision is a final operational gate, not a Run status. If release is required, approval moves the Run to `done` and rejection moves it to `failed`.
+
+A Stage in the Factory Specification also has no execution state. Each Stage execution inside a Run has its own lifecycle:
+
+```text
+pending → running
+            ├── done
+            └── failed
+```
+
+An unsuccessful attempt can retry while the recovery policy permits it. The Stage execution becomes `failed` only when Operations cannot recover it. A Run becomes `done` only when every required Stage execution is `done`. A Run becomes `failed` when a required Stage execution cannot recover, or when its final release decision rejects the result.
+
+```text
+Line: newsletter-to-video v0.1.0
+  ├── Run: run-001
+  ├── Run: run-002
+  └── Run: run-003
+```
+
+The difference is deliberate. Factory, Line, Stage, Skill, and Artifact are reusable, versioned parts of a Factory Specification. A Run is a mutable execution instance created by Factory Operations.
 
 ## Factory
 
@@ -120,7 +181,7 @@ A Stage is not an agent. A frontier model, specialized model, small language mod
 
 ## Skill
 
-A Skill packages reusable instructions, knowledge, code, models, tools, examples, validations, or a combination of them. A Skill can be instructional, executable, or hybrid. A capability is not a separate Core Domain entity. An executable capability belongs in, or is referenced by, a Skill.
+A Skill packages reusable instructions, knowledge, code, models, tools, examples, validations, or a combination of them. A Skill can be instructional, executable, or hybrid. A capability is not a separate AI Factory Definition entity. An executable capability belongs in, or is referenced by, a Skill.
 
 ```yaml
 id: motion.image
@@ -163,7 +224,7 @@ components:
   - description
 ```
 
-Business output, product, and deliverable are not separate Core Domain entities. Materialized results are Artifacts.
+Business output, product, and deliverable are not separate AI Factory Definition entities. Materialized results are Artifacts.
 
 ## Composition
 
@@ -230,7 +291,7 @@ AI Factory separates Factory Engineering, Factory Operations, and Factory Evolut
 | Responsibility | Purpose |
 | --- | --- |
 | Factory Engineering | Discover, experiment, validate, codify, and release production definitions. |
-| Factory Operations | Execute approved definitions and produce Artifacts. |
+| Factory Operations | Create and control Runs that execute approved Line definitions and produce Artifact instances. |
 | Factory Evolution | Use operational evidence to improve definitions, contracts, Skills, and execution strategies. |
 
 ```text
@@ -240,6 +301,39 @@ Factory Engineering → production definitions → Factory Operations
 ```
 
 Engineering produces definitions, Skills, contracts, test suites, experiment results, and benchmark reports. Operations select the least costly strategy that meets measured quality, safety, and reliability requirements. Evidence includes quality reports, cost records, failure reports, benchmark results, and human feedback.
+
+Factory Operations controls Run state and transitions. A Stage implementation can produce an Artifact or return an error, but it does not authorize a Run to advance, retry, or conclude. Operations applies the Line contract, acceptance criteria, and operational policies to make those decisions.
+
+## Factory operation cycle
+
+The Factory Specification defines the approved production method. Factory Operations creates a Run for one request and controls the execution until the Run ends in `done` or `failed`.
+
+```mermaid
+flowchart LR
+  subgraph Definition[AI Factory Definition]
+    Specification[Factory Specification\nFactory · Line · Stage · Skill · Artifact]
+  end
+
+  subgraph Operations[Factory Operations]
+    Inputs[Input Artifact instances] --> Run[Create Run]
+    Specification --> Run
+    Run --> Route[Intake and routing]
+    Route --> Execute[Execute ready Stage]
+    Execute --> Verify[Verify acceptance criteria]
+    Verify -->|accepted| Record[Record Artifact instance and evidence]
+    Record --> More{More ready Stages?}
+    More -->|yes| Execute
+    More -->|no| Release[Apply release policy]
+    Verify -->|failed within recovery policy| Execute
+    Verify -->|escalated| Human[Human decision]
+    Human -->|accepted| Record
+    Human -->|rejected| Failed[Run: failed]
+    Verify -->|cannot recover| StageFailed[Stage execution: failed]
+    StageFailed --> Failed
+    Release -->|approved or not required| Done[Run: done]
+    Release -->|rejected| Failed
+  end
+```
 
 ## Principles
 
@@ -252,9 +346,9 @@ Engineering produces definitions, Skills, contracts, test suites, experiment res
 - Keep definitions independent of models, providers, and runtime technology.
 - Verify acceptance criteria before release.
 - Turn recurring evidence into improvements to Lines, Stages, Skills, contracts, or acceptance criteria.
-- Keep the Core Domain limited to its five entities.
+- Keep the Factory Specification model limited to its five entities.
 
-## Domain invariants
+## Factory Specification invariants
 
 1. Every Factory declares a purpose and expected output Artifact types.
 2. Every operational Factory organizes one or more Lines.
@@ -271,7 +365,7 @@ Engineering produces definitions, Skills, contracts, test suites, experiment res
 13. Validate a new production version before release.
 14. Artifact reuse respects compatibility, freshness, quality, and permissions.
 
-The [Core Domain reference](docs/core-domain.md) defines the boundaries and versioning rules in more detail.
+The [AI Factory Definition reference](docs/core-domain.md) defines the Factory Specification boundaries and versioning rules in more detail.
 
 ## Implementation strategy
 
@@ -279,7 +373,7 @@ Start with the Media Factory and validate production requirements before adding 
 
 | Phase | Objective |
 | --- | --- |
-| 01 | Define the five Core Domain entities and their contracts. |
+| 01 | Define the five Factory Specification entities and their contracts. |
 | 02 | Implement and validate the Newsletter to Video Line. |
 | 03 | Build reusable native Skills. |
 | 04 | Evaluate Artifact contracts and Stage acceptance criteria. |
@@ -316,7 +410,7 @@ To add a Factory, define its Artifact types, create the Factory and Line definit
 
 ## Relationship with Atom
 
-AI Factory defines production. Atom can provide technical operations through a compatible Skill interface. A Skill can call Atom without making the Core Domain depend on Atom's internal architecture.
+AI Factory defines production. Atom can provide technical operations through a compatible Skill interface. A Skill can call Atom without making AI Factory Definition depend on Atom's internal architecture.
 
 ## References and license
 
