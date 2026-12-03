@@ -1,62 +1,65 @@
-# Core domain
+# Core Domain reference
 
 ## Scope
 
-AI Factory defines a domain model for production systems that use artificial intelligence. It does not define a model provider, a runtime, an orchestration framework or storage.
+AI Factory defines a production domain. It does not define a model provider, agent framework, runtime, orchestration engine, storage system, or deployment platform.
 
-The domain has five entities.
+The Core Domain contains Factory, Line, Stage, Skill, and Artifact. A new entity needs a distinct responsibility that the existing five entities cannot represent.
 
-| Entity | Responsibility |
-| --- | --- |
-| Factory | Organizes Lines around a production purpose. |
-| Line | Coordinates Stages that produce declared Artifacts. |
-| Stage | Transforms input Artifacts into output Artifacts. |
-| Skill | Reuses knowledge or execution across Stages. |
-| Artifact | Connects production through a materialized contract. |
+## Entity responsibilities
 
-`Factory → Line → Stage` is the organizational structure. Skills and Artifacts can be shared by more than one Factory, Line or Stage.
+| Entity | Responsibility | Does not represent |
+| --- | --- | --- |
+| Factory | Organizes Lines around a production purpose. | An agent, pipeline instance, or infrastructure. |
+| Line | Coordinates transformations that produce declared Artifacts. | A fixed linear workflow. |
+| Stage | Transforms input Artifacts under a verifiable contract. | An agent or model. |
+| Skill | Reuses knowledge or execution. | A production result owner. |
+| Artifact | Materializes and exchanges production results. | A permanent input or output class. |
+
+Factory, Line, and Stage form the organizational hierarchy. Skills and Artifacts can be shared across that hierarchy.
+
+## Contracts and versions
+
+A Stage contract declares its objective, inputs, outputs, execution mode, Skills, dependencies, and acceptance criteria. The contract tells a consumer what it receives. It does not expose the producer's reasoning, model, provider, or tool chain.
+
+Definitions use semantic versions. A backward-compatible change can use a minor or patch version. A contract change that a consumer cannot accept needs a new major version. Producers retain the type version, validation result, and provenance with each Artifact instance.
+
+## Composition
+
+A Line can express sequential, parallel, convergent, and conditional work. Stage `depends_on` links a Stage to its required predecessor Stages. A `when` value records an optional execution condition. The runtime evaluates `when`; the repository checks that dependencies resolve and form an acyclic graph.
+
+Artifact contracts provide the boundary between Lines and Factories. A consumer checks type, contract version, validation status, freshness, permissions, and its own acceptance requirements before reuse.
+
+## Execution
+
+A Stage can move from exploratory work to adaptive, guided, or deterministic execution without changing its production responsibility. Use a new contract version only when its observable inputs or outputs become incompatible.
+
+Use frontier intelligence for discovery and open problems. Use specialized models, small models, scripts, APIs, or human review when they meet the measured requirements at lower cost. A Stage does not need to become deterministic.
+
+## Engineering, operations, and evolution
+
+Factory Engineering discovers production methods, compares alternatives, validates results, codifies knowledge, and releases approved definitions. Factory Operations runs approved definitions. Factory Evolution uses production evidence to improve a future definition.
+
+Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence is an Artifact. A run and its trace are operational records that preserve provenance without expanding the Core Domain.
 
 ## Boundaries
 
-A Stage is a transformation. An agent is one possible Stage implementation. A model, API, script and human review are also possible implementations.
-
-An Artifact is any materialized input or output. It can be a document, an image, source code, a dataset, a test report or a reference to an external resource. Its role can change between input, intermediate result, output, reference and evidence without changing its type.
-
-The Core Domain does not add entities for agents, models, tools, evaluators, gates, workflows, runs or business outputs. These concepts belong to execution, acceptance or operations.
-
-## Contracts
-
-Every Stage declares an objective, inputs, outputs, an execution mode, Skills and acceptance criteria. The contract names what crosses a boundary. It does not prescribe the reasoning process or a technology vendor.
-
-An implementation can move from exploratory work to guided or deterministic execution while the Stage contract remains compatible. Use a new contract version when a consumer cannot safely accept the new output.
-
-## Execution modes
-
-| Mode | Meaning |
+| Concept | Representation |
 | --- | --- |
-| `exploratory` | Resolves an open problem while operating within approved limits. |
-| `adaptive` | Selects methods for a defined transformation. |
-| `guided` | Follows a structured process. |
-| `deterministic` | Runs a known transformation with code or an API. |
-
-Choose the least expensive mode that meets measured quality, safety and reliability requirements.
-
-## Engineering, operations and evolution
-
-Factory Engineering discovers a process, compares alternatives, validates a definition and releases an approved version. Factory Operations runs approved definitions and produces Artifacts. Operational evidence, such as quality reports, cost records, failures and human feedback, informs the next engineering version.
-
-The aim is to retain validated knowledge in Lines, Stages, Skills and contracts. Do not pay to rediscover a known process on every run.
+| Agent | Execution mechanism |
+| Model | Execution configuration |
+| Capability | Skill implementation |
+| Tool | Skill or execution dependency |
+| Contract | Artifact or Stage specification |
+| Evaluator | Acceptance mechanism |
+| Gate | Acceptance or release policy |
+| Task | Internal execution unit |
+| Run | Operational execution record |
+| Evidence | Artifact |
+| Business output | Declared output Artifact |
+| Deliverable | Artifact used for delivery |
+| Workflow | Line execution structure |
 
 ## Invariants
 
-1. A Factory declares a purpose and at least one Line.
-2. A Line declares at least one output Artifact and one Stage.
-3. A Stage declares at least one output Artifact and verifiable acceptance criteria.
-4. An input Artifact is declared whenever a transformation requires it.
-5. A Skill has one reusable responsibility.
-6. An Artifact can feed multiple Stages and Lines.
-7. Production dependencies are explicit and use compatible contracts.
-8. Results can be traced to their origin.
-9. Production definitions have versions.
-10. Implementations can change without breaking compatible contracts.
-11. Validate a new definition before production release.
+The fourteen invariants in the [README](../README.md#domain-invariants) apply to every implementation. The repository validator checks definition shape, identifier uniqueness, reference resolution, explicit Stage dependencies, dependency cycles, Line outputs, and Factory output declarations. Runtime systems must enforce artifact compatibility, freshness, permissions, and instance provenance.

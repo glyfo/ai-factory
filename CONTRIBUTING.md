@@ -1,19 +1,21 @@
-# Contribuir a AI Factory
+# Contributing
 
-## Reglas para definiciones de producción
+## Definition rules
 
-- Conserva IDs estables. Renombrar un ID rompe referencias y requiere una migración explícita.
-- Usa versiones semánticas en Factory, Line, Stage, Skill y Artifact.
-- Declara un Artifact antes de usarlo en una Line o Stage.
-- Todo Stage debe tener objetivo, entradas, salidas, modo de ejecución y criterios de aceptación verificables.
-- No pongas el nombre de un modelo o proveedor en el contrato del Stage. Esa decisión pertenece a la implementación.
-- Agrega o actualiza pruebas cuando cambien referencias, contratos o criterios de aceptación.
+- Keep IDs stable. A renamed ID needs an explicit migration for every consumer.
+- Use semantic versions for Factories, Lines, Stages, Skills, and Artifact types.
+- Define an Artifact before a Line or Stage references it.
+- Give every Stage an objective, inputs, outputs, execution mode, acceptance criteria, and any required dependencies.
+- Keep model and provider names out of Stage contracts. Put runtime choices in a Skill package or runtime configuration.
+- Add or update a test when a change affects a contract, reference, dependency, or acceptance criterion.
 
-## Antes de abrir una revisión
+## Validate a change
+
+Run both commands before opening a pull request.
 
 ```bash
-python scripts/validate_definitions.py
-python -m unittest discover -s tests -v
+python3 scripts/validate_definitions.py
+python3 -m unittest discover -s tests -v
 ```
 
-No incluyas credenciales, datos de clientes, trazas de producción ni Artifacts con información sensible.
+Do not commit credentials, customer data, production traces, or sensitive Artifacts. Report a vulnerability through the process in [SECURITY.md](SECURITY.md).

@@ -9,6 +9,8 @@ execution:
   mode: deterministic
 skills:
   - video.render
+depends_on:
+  - video.compose
 acceptance:
   - media-integrity
   - delivery-format-valid

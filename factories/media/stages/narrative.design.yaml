@@ -9,6 +9,8 @@ execution:
   mode: adaptive
 skills:
   - narrative.design
+depends_on:
+  - content.extract
 acceptance:
   - schema-valid
   - brief-consistency

@@ -11,6 +11,8 @@ execution:
 skills:
   - visual.storytelling
   - brand.composition
+depends_on:
+  - narrative.design
 acceptance:
   - schema-valid
   - narrative-consistency

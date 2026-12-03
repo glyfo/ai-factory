@@ -9,6 +9,8 @@ execution:
   mode: guided
 skills:
   - voice.generate
+depends_on:
+  - narrative.design
 acceptance:
   - audio-integrity
   - narrative-consistency

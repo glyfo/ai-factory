@@ -12,6 +12,7 @@ stages:
   - narrative.design
   - storyboard.design
   - assets.generate
+  - motion.generate
   - audio.generate
   - video.compose
   - video.render

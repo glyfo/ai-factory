@@ -10,6 +10,8 @@ execution:
   mode: guided
 skills:
   - subtitles.generate
+depends_on:
+  - video.render
 acceptance:
   - cue-order-valid
   - narrative-consistency

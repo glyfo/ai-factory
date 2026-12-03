@@ -11,6 +11,8 @@ execution:
 skills:
   - thumbnail.generate
   - brand.composition
+depends_on:
+  - video.render
 acceptance:
   - image-integrity
   - brand-consistency

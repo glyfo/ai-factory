@@ -5,12 +5,15 @@ inputs:
   - storyboard
   - brand-profile
 outputs:
-  - media-assets
+  - image
+  - motion-specification
 execution:
   mode: adaptive
 skills:
   - image.generate
   - brand.composition
+depends_on:
+  - storyboard.design
 acceptance:
   - asset-completeness
   - brand-consistency
