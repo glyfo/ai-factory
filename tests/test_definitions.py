@@ -28,38 +28,89 @@ class DefinitionValidationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Definition validation passed.", result.stdout)
 
-    def test_validator_rejects_an_unknown_stage_dependency(self) -> None:
+    def mutate(self, relative_path: str, old: str, new: str) -> list[str]:
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)
-        path = repository / "factories/media/stages/content.extract.yaml"
-        path.write_text(path.read_text(encoding="utf-8") + "\ndepends_on:\n  - missing.stage\n", encoding="utf-8")
-        self.assertIn("Line 'newsletter-to-video': unknown Stage dependency 'missing.stage'", VALIDATOR.validate(repository))
+        path = repository / relative_path
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1), encoding="utf-8")
+        return VALIDATOR.validate(repository)
+
+    def append(self, relative_path: str, extra: str) -> list[str]:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        path = repository / relative_path
+        path.write_text(path.read_text(encoding="utf-8") + extra, encoding="utf-8")
+        return VALIDATOR.validate(repository)
+
+    def test_validator_rejects_an_unknown_stage_in_a_line(self) -> None:
+        errors = self.mutate("factories/media/lines/newsletter-to-video.yaml", "  - content.extract\n", "  - content.extract\n  - missing.stage\n")
+        self.assertIn("Line 'newsletter-to-video': unknown Stage 'missing.stage'", errors)
 
     def test_validator_rejects_a_stage_cycle(self) -> None:
-        temporary_directory, repository = self.copy_repository()
-        self.addCleanup(temporary_directory.cleanup)
-        path = repository / "factories/media/stages/content.extract.yaml"
-        path.write_text(path.read_text(encoding="utf-8") + "\ndepends_on:\n  - video.blueprint.design\n", encoding="utf-8")
-        self.assertIn("Line 'newsletter-to-video': Stage dependencies contain a cycle", VALIDATOR.validate(repository))
+        errors = self.mutate("factories/media/stages/content.extract.yaml", "  - newsletter\n", "  - newsletter\n  - video-blueprint\n")
+        self.assertIn("Line 'newsletter-to-video': Stage dependencies contain a cycle", errors)
 
     def test_validator_rejects_a_stage_input_without_an_upstream_producer(self) -> None:
+        errors = self.mutate("factories/media/lines/newsletter-to-video.yaml", "  - newsletter\n", "")
+        self.assertIn(
+            "Line 'newsletter-to-video': Stage 'content.extract' input Artifact 'newsletter' has no Line input or upstream producer",
+            errors,
+        )
+
+    def test_validator_rejects_an_input_with_two_providers(self) -> None:
+        errors = self.mutate("factories/media/stages/content.extract.yaml", "output_artifacts:\n  - content-brief\n", "output_artifacts:\n  - content-brief\n  - narrative\n")
+        self.assertIn("Line 'newsletter-to-video': Stage 'subtitles.generate' input Artifact 'narrative' has more than one provider", errors)
+
+    def test_validator_rejects_an_unconsumed_line_input(self) -> None:
+        errors = self.mutate("factories/media/lines/newsletter-to-video.yaml", "  - production-profile\n", "  - production-profile\n  - video-package\n")
+        self.assertIn("Line 'newsletter-to-video': input 'video-package' is not consumed", errors)
+
+    def test_validator_rejects_a_factory_output_no_line_produces(self) -> None:
+        errors = self.mutate("factories/media/factory.yaml", "outputs:\n", "outputs:\n  - newsletter\n")
+        self.assertIn("Factory 'media': no Line produces output 'newsletter'", errors)
+
+    def test_validator_rejects_a_stage_no_line_uses(self) -> None:
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)
-        path = repository / "factories/media/stages/content.extract.yaml"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace("  - newsletter\n", "  - video\n", 1),
-            encoding="utf-8",
-        )
-        self.assertIn(
-            "Line 'newsletter-to-video': Stage 'content.extract' input Artifact 'video' has no Line input or upstream producer",
-            VALIDATOR.validate(repository),
-        )
+        source = repository / "factories/media/stages/content.extract.yaml"
+        (repository / "factories/media/stages/orphan.extract.yaml").write_text(source.read_text(encoding="utf-8").replace("id: content.extract", "id: orphan.extract"), encoding="utf-8")
+        self.assertIn("Stage 'orphan.extract': not used by any Line", VALIDATOR.validate(repository))
+
+    def test_validator_rejects_a_skill_that_shares_a_stage_id(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        skill = repository / "skills/media/media.encoding/skill.yaml"
+        skill.write_text(skill.read_text(encoding="utf-8").replace("id: media.encoding", "id: video.render"), encoding="utf-8")
+        self.assertIn("Skill 'video.render': id collides with Stage 'video.render'", VALIDATOR.validate(repository))
+
+    def test_validator_rejects_removed_stage_fields(self) -> None:
+        errors = self.append("factories/media/stages/content.extract.yaml", "\ndepends_on:\n  - missing.stage\n")
+        self.assertIn("factories/media/stages/content.extract.yaml: unsupported field 'depends_on'", errors)
+
+    def test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode(self) -> None:
+        errors = self.mutate("factories/media/stages/video.render.yaml", "executor: logic", "executor: agent")
+        self.assertIn("Stage 'video.render': deterministic mode requires executor 'logic'", errors)
+
+    def test_validator_rejects_an_invalid_acceptance_mapping(self) -> None:
+        errors = self.mutate("factories/media/stages/video.render.yaml", "  media-integrity:", "  Media-Integrity:")
+        self.assertTrue(any("does not match required pattern" in error for error in errors))
+        errors = self.mutate("factories/media/stages/video.render.yaml", "acceptance:\n  media-integrity: The video plays end to end.\n  delivery-format-valid: The video properties match the declared delivery format.\n", "acceptance:\n")
+        self.assertTrue(any("acceptance" in error for error in errors))
+
+    def test_graph_prints_the_inferred_production_graph(self) -> None:
+        result = subprocess.run([sys.executable, "scripts/validate_definitions.py", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("newsletter-to-video 1.0.0\n", result.stdout)
+        self.assertIn("  video.render            <- timeline.compose, quality.evaluate\n", result.stdout)
+        self.assertIn("  deliverables.package    <- quality.evaluate, video.render, thumbnail.generate, subtitles.generate\n", result.stdout)
 
     def test_newsletter_to_video_is_one_profile_driven_production_line(self) -> None:
         line = VALIDATOR.parse_yaml((ROOT / "factories/media/lines/newsletter-to-video.yaml").read_text(encoding="utf-8"))
         self.assertEqual(line["version"], "1.0.0")
-        self.assertEqual(line["inputs"], ["newsletter", "brand-profile", "production-profile"])
-        self.assertEqual(line["outputs"], ["video", "thumbnail", "subtitles", "video-package"])
+        self.assertEqual(line["input_artifacts"], ["newsletter", "brand-profile", "production-profile"])
+        self.assertEqual(line["output_artifacts"], ["video", "thumbnail", "subtitles", "video-package"])
         self.assertEqual(line["stages"], [
             "content.extract", "video.blueprint.design", "assets.produce", "assets.review",
             "timeline.compose", "quality.evaluate", "video.render", "thumbnail.generate",

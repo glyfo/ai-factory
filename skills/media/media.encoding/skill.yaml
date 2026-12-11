@@ -1,0 +1,6 @@
+id: media.encoding
+version: 0.2.0
+description: Encode media to a declared delivery format and verify the file properties.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

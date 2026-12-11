@@ -1,0 +1,6 @@
+id: scene.sequencing
+version: 0.2.0
+description: Order visual assets on a timeline by scene, with durations and transitions, and report gaps.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

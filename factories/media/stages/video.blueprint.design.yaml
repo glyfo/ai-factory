@@ -1,23 +1,25 @@
 id: video.blueprint.design
-version: 1.0.0
+version: 1.1.0
 objective: Create the narrative and video blueprint for one newsletter and production profile.
-inputs:
+
+input_artifacts:
   - content-brief
   - brand-profile
   - production-profile
-outputs:
+
+output_artifacts:
   - narrative
   - video-blueprint
+
 execution:
   mode: adaptive
+
 skills:
-  - narrative.design
+  - story.structure
   - visual.storytelling
   - brand.composition
-depends_on:
-  - content.extract
+
 acceptance:
-  - schema-valid
-  - source-coverage
-  - brand-consistency
-  - scene-completeness
+  source-coverage: Every scene and narrative claim traces to a point in the content brief.
+  brand-consistency: The visual style follows the brand profile.
+  scene-completeness: Every scene states its subject, action, composition and duration.

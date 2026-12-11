@@ -99,6 +99,12 @@ def validate_value(value: object, schema: dict[str, Any], location: str, errors:
             for index, item in enumerate(value):
                 validate_value(item, schema["items"], f"{location}[{index}]", errors)
     if isinstance(value, dict):
+        if len(value) < schema.get("minProperties", 0):
+            errors.append(f"{location}: must contain at least {schema['minProperties']} entry(ies)")
+        key_schema = schema.get("propertyNames")
+        if isinstance(key_schema, dict):
+            for key in value:
+                validate_value(key, key_schema, f"{location} key '{key}'", errors)
         for key in schema.get("required", []):
             if key not in value:
                 errors.append(f"{location}: missing required field '{key}'")
@@ -110,6 +116,11 @@ def validate_value(value: object, schema: dict[str, Any], location: str, errors:
         for key, item_schema in properties.items():
             if key in value and isinstance(item_schema, dict):
                 validate_value(value[key], item_schema, f"{location}.{key}", errors)
+        extra_schema = schema.get("additionalProperties")
+        if isinstance(extra_schema, dict):
+            for key, item in value.items():
+                if key not in properties:
+                    validate_value(item, extra_schema, f"{location}.{key}", errors)
 
 
 def validate_shapes(root: Path, definitions: list[tuple[Path, dict[str, object]]], name: str, errors: list[str]) -> None:
@@ -142,7 +153,21 @@ def check_references(values: list[str], available: set[str], kind: str, location
             errors.append(f"{location}: unknown {kind} '{value}'")
 
 
-def has_cycle(stage_ids: list[str], stages: dict[str, dict[str, object]]) -> bool:
+def providers(line: dict[str, object], stages: dict[str, dict[str, object]]) -> dict[str, dict[str, list[str]]]:
+    """Return, for each Stage of a Line, the providers of each input Artifact."""
+    line_inputs = strings(line, "input_artifacts")
+    result: dict[str, dict[str, list[str]]] = {}
+    for stage_id, stage in stages.items():
+        result[stage_id] = {}
+        for artifact_id in strings(stage, "input_artifacts"):
+            found = [other_id for other_id, other in stages.items() if artifact_id in strings(other, "output_artifacts")]
+            if artifact_id in line_inputs:
+                found.append("line input")
+            result[stage_id][artifact_id] = found
+    return result
+
+
+def has_cycle(stages: dict[str, dict[str, list[str]]]) -> bool:
     visiting: set[str] = set()
     visited: set[str] = set()
 
@@ -152,29 +177,32 @@ def has_cycle(stage_ids: list[str], stages: dict[str, dict[str, object]]) -> boo
         if stage_id in visited:
             return False
         visiting.add(stage_id)
-        for dependency in strings(stages[stage_id], "depends_on"):
-            if dependency in stages and visit(dependency):
-                return True
+        for found in stages[stage_id].values():
+            for provider in found:
+                if provider in stages and visit(provider):
+                    return True
         visiting.remove(stage_id)
         visited.add(stage_id)
         return False
 
-    return any(stage_id in stages and visit(stage_id) for stage_id in stage_ids)
+    return any(visit(stage_id) for stage_id in stages)
 
 
-def upstream_stage_ids(stage_id: str, stages: dict[str, dict[str, object]]) -> set[str]:
-    """Return every transitive dependency of a Stage in one Line."""
-    upstream: set[str] = set()
-
-    def visit(current_stage_id: str) -> None:
-        for dependency in strings(stages[current_stage_id], "depends_on"):
-            if dependency not in stages or dependency in upstream:
-                continue
-            upstream.add(dependency)
-            visit(dependency)
-
-    visit(stage_id)
-    return upstream
+def graph_lines(line: dict[str, object], stages: dict[str, dict[str, object]]) -> list[str]:
+    """Return the inferred production graph of one Line."""
+    line_stages = {stage_id: stages[stage_id] for stage_id in strings(line, "stages") if stage_id in stages}
+    found_providers = providers(line, line_stages)
+    width = max((len(stage_id) for stage_id in line_stages), default=0) + 2
+    lines = [f"{line['id']} {line['version']}"]
+    order = list(line_stages)
+    for stage_id in order:
+        names: list[str] = []
+        for artifact_id, found in found_providers[stage_id].items():
+            for provider in found:
+                names.append(artifact_id if provider == "line input" else provider)
+        ordered = sorted(set(names), key=lambda name: (order.index(name) if name in order else len(order), names.index(name)))
+        lines.append(f"  {stage_id.ljust(width)}<- {', '.join(ordered)}")
+    return lines
 
 
 def validate(root: Path = ROOT) -> list[str]:
@@ -202,53 +230,64 @@ def validate(root: Path = ROOT) -> list[str]:
         outputs, factory_lines = strings(factory, "outputs"), strings(factory, "lines")
         check_references(outputs, artifact_ids, "Artifact", location, errors)
         check_references(factory_lines, set(line_map), "Line", location, errors)
+        produced_by_lines: set[str] = set()
+        used_stages: set[str] = set()
         for line_id in factory_lines:
             if line_id in line_map:
-                for output in strings(line_map[line_id], "outputs"):
+                produced_by_lines.update(strings(line_map[line_id], "output_artifacts"))
+                used_stages.update(strings(line_map[line_id], "stages"))
+                for output in strings(line_map[line_id], "output_artifacts"):
                     if output not in outputs:
                         errors.append(f"{location}: Line '{line_id}' produces undeclared Artifact '{output}'")
+        for output in outputs:
+            if output not in produced_by_lines:
+                errors.append(f"{location}: no Line produces output '{output}'")
+        factory_dir = next((path.parent for path, definition in factories if definition.get("id") == factory_id), None)
+        if factory_dir is not None:
+            for path, stage in stages:
+                if path.parent.parent == factory_dir and stage.get("id") not in used_stages:
+                    errors.append(f"Stage '{stage.get('id')}': not used by any Line")
 
     for line_id, line in line_map.items():
         location, line_stages = f"Line '{line_id}'", strings(line, "stages")
-        check_references(strings(line, "inputs"), artifact_ids, "Artifact", location, errors)
-        check_references(strings(line, "outputs"), artifact_ids, "Artifact", location, errors)
+        check_references(strings(line, "input_artifacts"), artifact_ids, "Artifact", location, errors)
+        check_references(strings(line, "output_artifacts"), artifact_ids, "Artifact", location, errors)
         check_references(line_stages, set(stage_map), "Stage", location, errors)
+        line_stage_map = {stage_id: stage_map[stage_id] for stage_id in line_stages if stage_id in stage_map}
         produced: set[str] = set()
-        known_stages = set(line_stages)
-        for stage_id in line_stages:
-            stage = stage_map.get(stage_id)
-            if stage is None:
-                continue
-            produced.update(strings(stage, "outputs"))
-            for dependency in strings(stage, "depends_on"):
-                if dependency not in known_stages:
-                    errors.append(f"{location}: unknown Stage dependency '{dependency}'")
-        for output in strings(line, "outputs"):
+        consumed: set[str] = set()
+        for stage in line_stage_map.values():
+            produced.update(strings(stage, "output_artifacts"))
+            consumed.update(strings(stage, "input_artifacts"))
+        for output in strings(line, "output_artifacts"):
             if output not in produced:
                 errors.append(f"{location}: no Stage produces output Artifact '{output}'")
-        line_stage_map = {stage_id: stage_map[stage_id] for stage_id in line_stages if stage_id in stage_map}
-        if has_cycle(line_stages, line_stage_map):
-            errors.append(f"{location}: Stage dependencies contain a cycle")
-        line_inputs = set(strings(line, "inputs"))
-        for stage_id, stage in line_stage_map.items():
-            upstream_outputs = {
-                artifact_id
-                for upstream_stage_id in upstream_stage_ids(stage_id, line_stage_map)
-                for artifact_id in strings(line_stage_map[upstream_stage_id], "outputs")
-            }
-            available_inputs = line_inputs | upstream_outputs
-            for artifact_id in strings(stage, "inputs"):
-                if artifact_id not in available_inputs:
+        for artifact_id in strings(line, "input_artifacts"):
+            if artifact_id not in consumed:
+                errors.append(f"{location}: input '{artifact_id}' is not consumed")
+        found_providers = providers(line, line_stage_map)
+        for stage_id, by_artifact in found_providers.items():
+            for artifact_id, found in by_artifact.items():
+                if not found:
                     errors.append(
                         f"{location}: Stage '{stage_id}' input Artifact '{artifact_id}' "
                         "has no Line input or upstream producer"
                     )
+                elif len(found) > 1:
+                    errors.append(f"{location}: Stage '{stage_id}' input Artifact '{artifact_id}' has more than one provider")
+        if has_cycle(found_providers):
+            errors.append(f"{location}: Stage dependencies contain a cycle")
 
     for stage_id, stage in stage_map.items():
         location = f"Stage '{stage_id}'"
-        check_references(strings(stage, "inputs"), artifact_ids, "Artifact", location, errors)
-        check_references(strings(stage, "outputs"), artifact_ids, "Artifact", location, errors)
+        check_references(strings(stage, "input_artifacts"), artifact_ids, "Artifact", location, errors)
+        check_references(strings(stage, "output_artifacts"), artifact_ids, "Artifact", location, errors)
         check_references(strings(stage, "skills"), skill_ids, "Skill", location, errors)
+        execution = stage.get("execution")
+        if isinstance(execution, dict) and execution.get("mode") == "deterministic" and execution.get("executor", "logic") != "logic":
+            errors.append(f"{location}: deterministic mode requires executor 'logic'")
+    for skill_id in skill_ids & set(stage_map):
+        errors.append(f"Skill '{skill_id}': id collides with Stage '{skill_id}'")
     for path, skill in skills:
         implementation = skill.get("implementation")
         if not isinstance(implementation, dict):
@@ -259,13 +298,20 @@ def validate(root: Path = ROOT) -> list[str]:
     return errors
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    arguments = sys.argv[1:] if argv is None else argv
     errors = validate()
     if errors:
         print("Definition validation failed:", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
+    if "--graph" in arguments:
+        stage_errors: list[str] = []
+        stage_map = definition_map(load_yaml_files(ROOT, "factories/**/stages/*.yaml", stage_errors), ROOT, stage_errors)
+        for _, line in load_yaml_files(ROOT, "factories/**/lines/*.yaml", stage_errors):
+            print("\n".join(graph_lines(line, stage_map)))
+        return 0
     print("Definition validation passed.")
     return 0
 

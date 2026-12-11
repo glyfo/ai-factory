@@ -1,19 +1,22 @@
 id: assets.produce
-version: 1.0.0
+version: 1.1.0
 objective: Produce the visual assets required by an approved video blueprint.
-inputs:
+
+input_artifacts:
   - video-blueprint
   - brand-profile
-outputs:
+
+output_artifacts:
   - asset-set
+
 execution:
   mode: adaptive
+
 skills:
-  - image.generate
+  - image.sourcing
   - brand.composition
-depends_on:
-  - video.blueprint.design
+
 acceptance:
-  - asset-completeness
-  - brand-consistency
-  - rights-recorded
+  asset-completeness: Every blueprint scene has at least one asset.
+  brand-consistency: Every asset follows the brand profile.
+  rights-recorded: Every asset records its source and usage rights.

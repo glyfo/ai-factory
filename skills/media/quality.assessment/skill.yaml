@@ -1,0 +1,6 @@
+id: quality.assessment
+version: 1.1.0
+description: Produce quality evidence with deterministic checks, semantic judgment and human review.
+implementation:
+  type: hybrid
+  entrypoint: SKILL.md

@@ -1,14 +1,18 @@
 id: content.extract
-version: 1.0.0
+version: 1.1.0
 objective: Extract a structured brief from a newsletter.
-inputs:
+
+input_artifacts:
   - newsletter
-outputs:
+
+output_artifacts:
   - content-brief
+
 execution:
   mode: guided
+
 skills:
   - text.extract
+
 acceptance:
-  - schema-valid
-  - source-coverage
+  source-coverage: Every key point of the newsletter appears in the brief with a source reference.

@@ -1,0 +1,6 @@
+id: caption.timing
+version: 0.2.0
+description: Produce timed text cues that match the spoken or written narrative.
+implementation:
+  type: hybrid
+  entrypoint: SKILL.md

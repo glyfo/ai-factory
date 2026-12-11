@@ -1,10 +1,10 @@
 id: newsletter-to-video
 version: 1.0.0
-inputs:
+input_artifacts:
   - newsletter
   - brand-profile
   - production-profile
-outputs:
+output_artifacts:
   - video
   - thumbnail
   - subtitles

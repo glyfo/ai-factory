@@ -1,20 +1,19 @@
 id: deliverables.package
-version: 1.0.0
+version: 1.1.0
 objective: Assemble reviewed video deliverables into one local package.
-inputs:
+
+input_artifacts:
   - video
   - thumbnail
   - subtitles
   - quality-report
-outputs:
+
+output_artifacts:
   - video-package
+
 execution:
   mode: guided
-skills:
-  - deliverables.package
-depends_on:
-  - thumbnail.generate
-  - subtitles.generate
+
 acceptance:
-  - package-completeness
-  - release-evidence-recorded
+  package-completeness: The package contains the video, thumbnail, subtitles and a manifest.
+  release-evidence-recorded: The manifest references the quality report that approved the video.

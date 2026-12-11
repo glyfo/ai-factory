@@ -1,4 +1,4 @@
-# Quality evaluation
+# Quality assessment
 
 Produce quality evidence before a video is rendered or released.
 

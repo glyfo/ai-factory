@@ -1,17 +1,20 @@
 id: quality.evaluate
-version: 1.0.0
+version: 1.1.0
 objective: Evaluate the timeline against the selected production profile before rendering.
-inputs:
+
+input_artifacts:
   - video-blueprint
   - approved-asset-set
   - timeline
-outputs:
+
+output_artifacts:
   - quality-report
+
 execution:
   mode: guided
+
 skills:
-  - quality.evaluate
-depends_on:
-  - timeline.compose
+  - quality.assessment
+
 acceptance:
-  - quality-policy-evaluated
+  quality-policy-evaluated: Every check the quality policy requires appears in the report with its method, result and evidence.
