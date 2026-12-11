@@ -1,0 +1,24 @@
+id: evidence.compose
+version: 1.0.0
+objective: Write evidence from verified and cleared facts.
+
+input_artifacts:
+  - evidence-facts
+  - evidence-verification
+  - publication-clearance
+  - brand-profile
+
+output_artifacts:
+  - evidence-draft
+
+execution:
+  mode: adaptive
+
+skills:
+  - evidence.curation
+  - copy.writing
+
+acceptance:
+  only-cleared-facts: The draft uses only facts that are verified and cleared.
+  claim-traceability: Every statement in the draft links to a fact.
+  tone-consistency: The draft follows the tone of the brand profile.

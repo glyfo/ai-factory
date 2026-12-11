@@ -1,0 +1,20 @@
+id: presence-evolution
+version: 1.0.0
+
+input_artifacts:
+  - change-request
+  - change-material
+  - presence-baseline
+  - brand-profile
+
+output_artifacts:
+  - release-candidate
+  - claim-register
+
+stages:
+  - change.plan
+  - change.apply
+  - claims.check
+  - change.test
+  - change.review
+  - change.candidate.assemble

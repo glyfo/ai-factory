@@ -1,0 +1,9 @@
+id: evidence-facts
+version: 1.0.0
+description: Facts extracted from an activity record, each with its source and original metric.
+format: json
+contract:
+  required_fields:
+    - facts
+    - source_references
+    - metrics

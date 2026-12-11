@@ -1,0 +1,22 @@
+id: outcomes.evaluate
+version: 1.0.0
+objective: Evaluate observed business results of a published release against the business objectives.
+
+input_artifacts:
+  - presence-baseline
+  - outcome-observation
+  - business-strategy
+
+output_artifacts:
+  - outcome-evaluation
+
+execution:
+  mode: adaptive
+
+skills:
+  - outcome.analysis
+
+acceptance:
+  objective-linked: Every indicator is related to the business objective it informs.
+  confounders-stated: The evaluation states confounding factors and does not present correlation as proof of effect.
+  context-interpreted: Indicators are interpreted against the objectives and not as volume alone.

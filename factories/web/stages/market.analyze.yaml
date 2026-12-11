@@ -1,0 +1,20 @@
+id: market.analyze
+version: 1.0.0
+objective: Turn market signals into findings that matter to the business strategy.
+
+input_artifacts:
+  - market-signal
+  - business-strategy
+
+output_artifacts:
+  - market-analysis
+
+execution:
+  mode: adaptive
+
+skills:
+  - market.research
+
+acceptance:
+  signal-traceability: Every finding cites the market signals that support it.
+  strategy-relevance: Every finding states its relevance to a business objective.

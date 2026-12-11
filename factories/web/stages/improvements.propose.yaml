@@ -1,0 +1,23 @@
+id: improvements.propose
+version: 1.0.0
+objective: Turn assessment findings into proposed improvements.
+
+input_artifacts:
+  - presence-assessment-report
+  - agentic-readiness-report
+  - outcome-evaluation
+  - authority-gap-report
+
+output_artifacts:
+  - improvement-proposals
+
+execution:
+  mode: adaptive
+
+skills:
+  - change.analysis
+
+acceptance:
+  finding-traceability: Every proposal traces to at least one finding.
+  no-action-valid: An empty proposal list is valid when the assessment has no actionable finding.
+  priority-justified: Every proposal states its business value, its priority and the Line that would act on it.

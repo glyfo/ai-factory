@@ -1,0 +1,6 @@
+id: editorial.research
+version: 1.0.0
+description: Gather and evaluate sources for a topic and record reliability, dates and conflicts.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

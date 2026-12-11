@@ -1,0 +1,10 @@
+id: presence-content
+version: 1.0.0
+description: Copy, metadata and structured data for every page of a presence plan, linked to claims.
+format: json
+contract:
+  required_fields:
+    - pages
+    - metadata
+    - structured_data
+    - claim_references

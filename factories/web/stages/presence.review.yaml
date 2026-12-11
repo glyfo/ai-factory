@@ -1,0 +1,21 @@
+id: presence.review
+version: 1.0.0
+objective: Record the business decision about whether a build serves the market position.
+
+input_artifacts:
+  - presence-build
+  - technical-report
+  - claim-register
+  - positioning-statement
+
+output_artifacts:
+  - business-approval
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the reviewing business role are recorded.
+  business-fit: The review states whether the presence supports the position and the business objectives.
+  claims-reviewed: Every claim that is not supported is reviewed and its treatment is recorded.

@@ -1,0 +1,9 @@
+id: market-analysis
+version: 1.0.0
+description: Findings about segments, competitors and trends, each tied to the signals that support it.
+format: json
+contract:
+  required_fields:
+    - findings
+    - signal_references
+    - relevance

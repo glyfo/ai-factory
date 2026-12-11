@@ -2,7 +2,7 @@
 
 **Transform intelligence into reusable production systems.**
 
-Version 0.7.4. Architecture specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, for example `v0.7.3`; `main` can be ahead of the latest release.
+Version 0.7.5. Architecture specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, for example `v0.7.3`; `main` can be ahead of the latest release.
 
 AI Factory is an architecture for designing and evolving AI-powered production systems. It turns validated production knowledge into reusable definitions, contracts, and Skills.
 
@@ -10,7 +10,7 @@ The architecture does not depend on a business domain, model provider, AI model,
 
 ## Scope: a reference, not a runtime
 
-This repository is a reference specification. It defines what a Factory is made of, how definitions are validated, and what a runtime must record. It contains no orchestration, model adapters, executables, or storage. A definition says what must be produced and accepted. A separate implementation decides how. The validator only checks that definitions are consistent. See the [use cases](#use-cases) for complete examples.
+This repository is a reference specification. It defines what a Factory is made of, how definitions are validated, and what a runtime must record. It contains no orchestration, model adapters, executables, or storage. A definition says what must be produced and accepted. A separate implementation decides how. The validator only checks that definitions are consistent. The [use cases](#use-cases) are complete examples.
 
 ## AI Factory Definition
 
@@ -241,7 +241,13 @@ Factories can also compose across domains. A Research Report can feed a Publishi
 
 ## Use cases
 
-This version contains no use case and no reference Factory. The specification, schemas, validator and tests stand on their own, and a minimal conformance fixture in `tests/fixtures/example/` keeps them honest. Reference use cases and examples arrive in 0.8.0, each as a complete Factory plus a document, validated with the same rules.
+A use case is a complete Factory plus a document, validated with the same rules as everything else. It is the evidence for changing the specification. A Factory is defined by the business value it produces, not by the technology it uses. The [use case standard](docs/use-cases/README.md) describes the structure.
+
+| Use case | Factory | Shows |
+| --- | --- | --- |
+| [Web Factory](docs/use-cases/web.md) | `web` | A persistent business asset built, maintained and evolved by nine finite Lines: market intelligence, positioning, presence, knowledge, evidence, demand, assessment, evolution and publication. Twenty-two scenarios. |
+
+Candidates for next use cases, Media and Software first, are in [candidates.md](docs/use-cases/candidates.md). What the use cases revealed is in the [gap register](docs/architecture/gap-register.md), the [architecture decisions](docs/architecture/decisions.md), the [validation report](docs/architecture/validation-report.md) and the [proposal for 0.8.0](docs/architecture/proposal-0.8.0.md).
 
 ## Lifecycle
 
@@ -336,7 +342,7 @@ The [AI Factory Definition reference](docs/core-domain.md) defines the Factory S
 
 ## Adoption strategy
 
-Start from the specification and its fixture, then add reference use cases (planned for 0.8.0). Keep runtime implementation in a separate repository or package.
+Start from the specification and the Web Factory, then add the Media and Software use cases before 0.8.0. Keep runtime implementation in a separate repository or package.
 
 | Phase | Objective |
 | --- | --- |
@@ -353,15 +359,17 @@ Operations never changes an approved definition during a Run. Factory Evolution 
 ```text
 ai-factory/
 ├── VERSION          The single repository version
-├── docs/            Specification and references
-│   └── specification.md   The normative specification
+├── factories/       Factory, Line and Stage definitions (web)
+├── skills/          Skill definitions
+├── artifacts/       Artifact type definitions and contracts
 ├── schemas/         JSON Schema contracts for definitions and Operations records
+├── docs/
+│   ├── specification.md   The normative specification
+│   ├── use-cases/         Use case standard, use cases, scenarios, candidates
+│   └── architecture/      Gap register, decisions, validation report, proposal
 ├── scripts/         Definition validator
-├── tests/           Validation tests
-│   └── fixtures/    Minimal conformance Factory
-├── factories/       Factory, Line, and Stage definitions (none in this version)
-├── skills/          Skill definitions (none in this version)
-└── artifacts/       Artifact type definitions (none in this version)
+└── tests/           Specification, Factory and scenario tests
+    └── fixtures/    Minimal conformance Factory
 ```
 
 This repository does not contain a runtime. It does not contain orchestration, model adapters, generated Artifact instances, Run storage, or provider configuration. A separate Factory Operations repository or package implements those concerns against these contracts.

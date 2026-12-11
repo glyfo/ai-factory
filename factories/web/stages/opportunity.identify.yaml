@@ -1,0 +1,21 @@
+id: opportunity.identify
+version: 1.0.0
+objective: Identify the opportunities that the market findings create for the business.
+
+input_artifacts:
+  - market-analysis
+  - business-strategy
+
+output_artifacts:
+  - market-opportunity-report
+
+execution:
+  mode: adaptive
+
+skills:
+  - market.research
+
+acceptance:
+  opportunity-evidence: Every opportunity cites the findings that support it and states its confidence.
+  impact-stated: Every opportunity states the business dimension it affects and its expected impact.
+  uncertainty-recorded: Assumptions and unknowns are listed instead of presented as facts.

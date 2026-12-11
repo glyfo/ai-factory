@@ -1,0 +1,23 @@
+id: authority.gaps.identify
+version: 1.0.0
+objective: Identify the gaps between business capabilities and published knowledge and evidence.
+
+input_artifacts:
+  - presence-baseline
+  - business-strategy
+  - presence-assessment-report
+  - outcome-evaluation
+
+output_artifacts:
+  - authority-gap-report
+
+execution:
+  mode: adaptive
+
+skills:
+  - outcome.analysis
+  - claim.verification
+
+acceptance:
+  gap-categories: Each gap is classified as knowledge coverage, evidence, unsupported claim, outdated content, discoverability or inconsistency.
+  authority-not-declared: The report does not declare authority achieved.

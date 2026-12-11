@@ -1,0 +1,35 @@
+id: WEB-16
+title: Handle concurrent production requests
+validation: runtime-integration
+expected: Two changes built on one baseline cannot both be published silently.
+
+lines:
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - change.candidate.assemble.baseline-referenced
+  - release.publish.baseline-current
+
+operations:
+  - Operations detects that two Runs started from the same baseline and refuses the second publication.
+  - Detection needs a runtime that tracks the current release.
+
+rules:
+  - The definition can state the precondition but cannot enforce it.
+
+gaps:
+  - GAP-006

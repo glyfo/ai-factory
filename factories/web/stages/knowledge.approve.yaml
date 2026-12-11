@@ -1,0 +1,19 @@
+id: knowledge.approve
+version: 1.0.0
+objective: Record the editorial and business decision about a knowledge draft.
+
+input_artifacts:
+  - knowledge-draft
+  - verification-report
+  - editorial-plan
+
+output_artifacts:
+  - editorial-approval
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the reviewing role are recorded.
+  alignment-reviewed: The review states whether the draft meets the plan and supports the business objective.

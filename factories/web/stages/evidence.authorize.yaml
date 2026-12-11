@@ -1,0 +1,19 @@
+id: evidence.authorize
+version: 1.0.0
+objective: Record which facts the party has authorized for publication and under which limits.
+
+input_artifacts:
+  - evidence-facts
+  - evidence-authorization
+
+output_artifacts:
+  - publication-clearance
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  authorization-matched: Every cleared fact is covered by an authorization that has not expired.
+  confidentiality-applied: Restricted information is removed or anonymized as the authorization requires.
+  decision-recorded: The decision and the deciding role are recorded.

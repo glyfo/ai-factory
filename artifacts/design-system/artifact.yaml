@@ -1,0 +1,10 @@
+id: design-system
+version: 1.0.0
+description: Visual rules of a digital presence: tokens, components, layouts and accessibility level.
+format: json
+contract:
+  required_fields:
+    - tokens
+    - components
+    - layouts
+    - accessibility_level

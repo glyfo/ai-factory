@@ -1,0 +1,15 @@
+id: demand-development
+version: 1.0.0
+
+input_artifacts:
+  - market-opportunity-report
+  - business-strategy
+  - outcome-evaluation
+
+output_artifacts:
+  - demand-development-plan
+
+stages:
+  - demand.segment
+  - demand.plan
+  - demand.review

@@ -1,0 +1,21 @@
+id: positioning.define
+version: 1.0.0
+objective: Propose a differentiated market position from the business strategy and the market opportunities.
+
+input_artifacts:
+  - business-strategy
+  - market-opportunity-report
+
+output_artifacts:
+  - positioning-proposal
+
+execution:
+  mode: adaptive
+
+skills:
+  - positioning.definition
+
+acceptance:
+  differentiation-stated: The proposal names the audience, the need and what differs from the alternatives.
+  strategy-alignment: The proposal follows the business objectives and the target market.
+  proof-needs-listed: Every differentiator lists the proof it needs.

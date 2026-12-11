@@ -1,0 +1,13 @@
+id: positioning-definition
+version: 1.0.0
+
+input_artifacts:
+  - business-strategy
+  - market-opportunity-report
+
+output_artifacts:
+  - positioning-statement
+
+stages:
+  - positioning.define
+  - positioning.approve

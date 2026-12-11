@@ -1,0 +1,42 @@
+id: WEB-01
+title: Establish initial digital presence
+validation: representable
+expected: A first release is published with every unsupported claim listed as an evidence gap and none written as fact.
+
+lines:
+  - market-intelligence
+  - positioning-definition
+  - presence-development
+  - presence-publication
+
+input_artifacts:
+  - business-strategy
+  - market-signal
+  - capability-profile
+  - brand-profile
+  - publication-target
+
+output_artifacts:
+  - market-opportunity-report
+  - positioning-statement
+  - release-candidate
+  - claim-register
+  - presence-release
+
+acceptance:
+  - opportunity.identify.uncertainty-recorded
+  - positioning.approve.decision-recorded
+  - claims.register.unsupported-not-asserted
+  - presence.plan.evidence-gaps-listed
+  - release.publish.approved-only
+
+operations:
+  - Operations activates the four Runs in order and passes each output as the next input.
+  - Operations keeps the presence-release so that later Runs can start from it.
+
+rules:
+  - A Stage input has exactly one provider in its Line.
+  - Line outputs are consumed by later Lines only through Operations.
+
+gaps:
+  - GAP-004

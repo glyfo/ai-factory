@@ -1,0 +1,11 @@
+id: release-candidate
+version: 1.0.0
+description: Verified build proposed for publication, with its approvals and the baseline it came from.
+format: json
+contract:
+  required_fields:
+    - candidate_id
+    - build_reference
+    - assets
+    - technical_report_reference
+    - approval_reference

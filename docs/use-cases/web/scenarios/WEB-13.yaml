@@ -1,0 +1,32 @@
+id: WEB-13
+title: Complete an assessment without actionable changes
+validation: representable
+expected: The Run becomes done with a report that states no action is required and an empty proposal list.
+
+lines:
+  - presence-assessment
+
+input_artifacts:
+  - business-strategy
+  - outcome-observation
+
+materialized_artifacts:
+  - presence-baseline
+
+output_artifacts:
+  - presence-assessment-report
+  - improvement-proposals
+
+acceptance:
+  - presence.assess.no-action-allowed
+  - improvements.propose.no-action-valid
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations creates no change Run when the improvement proposals are empty.
+
+rules:
+  - A Stage always runs, so no-change is a valid result and the Run still becomes done.
+
+gaps:
+  - GAP-005

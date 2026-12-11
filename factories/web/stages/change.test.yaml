@@ -1,0 +1,22 @@
+id: change.test
+version: 1.0.0
+objective: Evaluate a changed build and compare it with the baseline.
+
+input_artifacts:
+  - presence-build
+  - change-plan
+  - presence-baseline
+
+output_artifacts:
+  - technical-report
+
+execution:
+  mode: guided
+
+skills:
+  - web.auditing
+  - quality.assessment
+
+acceptance:
+  required-checks: Every check the change plan lists appears in the report with its method, result and evidence.
+  regression-checked: Unchanged assets are compared with the baseline and every difference is reported.

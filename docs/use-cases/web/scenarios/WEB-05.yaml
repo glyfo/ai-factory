@@ -1,0 +1,43 @@
+id: WEB-05
+title: Produce a verified case study
+validation: representable
+expected: A case study is published only with verified facts, a valid authorization and a recorded expiry.
+
+lines:
+  - evidence-production
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - business-activity-record
+  - evidence-authorization
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - evidence-asset
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - evidence.verify.accuracy-checked
+  - evidence.authorize.authorization-matched
+  - evidence.review.fair-representation
+  - evidence.package.expiry-recorded
+  - change.apply.identity-stable
+
+operations:
+  - Operations obtains the authorization and the activity record from the business.
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations assembles the change-material from approved assets and facts.
+
+rules:
+  - Evidence is independently maintainable and traceable, so it has its own Line.
+
+gaps:
+  - GAP-001

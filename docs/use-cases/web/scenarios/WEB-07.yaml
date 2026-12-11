@@ -1,0 +1,31 @@
+id: WEB-07
+title: Identify a knowledge or evidence gap
+validation: representable
+expected: Gaps are classified and each becomes a proposal that names the Line that would act on it.
+
+lines:
+  - presence-assessment
+
+input_artifacts:
+  - business-strategy
+  - outcome-observation
+
+materialized_artifacts:
+  - presence-baseline
+
+output_artifacts:
+  - authority-gap-report
+  - improvement-proposals
+
+acceptance:
+  - authority.gaps.identify.gap-categories
+  - improvements.propose.finding-traceability
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+
+rules:
+  - Authority is an observed outcome, so the report never declares it achieved.
+
+gaps:
+  - GAP-003

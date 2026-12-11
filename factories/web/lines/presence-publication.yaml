@@ -1,0 +1,15 @@
+id: presence-publication
+version: 1.0.0
+
+input_artifacts:
+  - release-candidate
+  - publication-target
+
+output_artifacts:
+  - presence-release
+
+stages:
+  - release.approve
+  - release.publish
+  - release.verify
+  - release.record

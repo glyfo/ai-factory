@@ -1,0 +1,38 @@
+id: WEB-03
+title: Introduce a new product or service
+validation: representable
+expected: The new offering is published, and claims without support are flagged instead of asserted.
+
+lines:
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - release-candidate
+  - claim-register
+  - presence-release
+
+acceptance:
+  - change.plan.scope-stated
+  - change.apply.plan-applied
+  - claims.check.unsupported-flagged
+  - change.test.required-checks
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations places the updated capability facts in the change-material.
+
+rules:
+  - A Line cannot receive and produce the same Artifact type.
+
+gaps:
+  - GAP-001

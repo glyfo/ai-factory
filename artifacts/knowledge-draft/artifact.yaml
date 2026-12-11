@@ -1,0 +1,9 @@
+id: knowledge-draft
+version: 1.0.0
+description: Written knowledge asset with its source references and claims.
+format: json
+contract:
+  required_fields:
+    - content
+    - source_references
+    - claims

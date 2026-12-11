@@ -1,0 +1,6 @@
+id: outcome.analysis
+version: 1.0.0
+description: Interpret observed results against objectives without overclaiming cause.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

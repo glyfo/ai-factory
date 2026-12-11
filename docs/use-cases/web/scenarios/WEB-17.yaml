@@ -1,0 +1,28 @@
+id: WEB-17
+title: Reject an invalid production candidate
+validation: representable
+expected: A candidate that fails a required check or is rejected by the reviewer does not reach publication.
+
+lines:
+  - presence-evolution
+
+input_artifacts:
+  - brand-profile
+  - change-request
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - release-candidate
+
+acceptance:
+  - change.test.required-checks
+  - change.review.decision-recorded
+
+operations:
+  - Operations applies the acceptance criteria and the recovery policy and may fail the Run.
+
+rules:
+  - Only Operations decides whether a Stage execution retries or fails.

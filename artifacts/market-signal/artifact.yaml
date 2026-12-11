@@ -1,0 +1,10 @@
+id: market-signal
+version: 1.0.0
+description: One observation from the market, with its source and date.
+format: json
+contract:
+  required_fields:
+    - source
+    - observed_at
+    - category
+    - description

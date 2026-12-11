@@ -1,0 +1,11 @@
+id: presence-baseline
+version: 1.0.0
+description: Accepted published state of a digital presence at the time a Run is activated.
+format: json
+contract:
+  required_fields:
+    - release_reference
+    - asset_identities
+    - inventory
+    - claim_register_reference
+    - captured_at

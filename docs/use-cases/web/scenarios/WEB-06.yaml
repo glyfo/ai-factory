@@ -1,0 +1,30 @@
+id: WEB-06
+title: Reject unsupported business claims
+validation: representable
+expected: A fact or claim without support is rejected or listed as a gap, and the result cannot present it as fact.
+
+lines:
+  - evidence-production
+  - presence-development
+
+input_artifacts:
+  - business-activity-record
+  - evidence-authorization
+  - brand-profile
+  - positioning-statement
+  - capability-profile
+
+output_artifacts:
+  - claim-register
+
+acceptance:
+  - evidence.verify.unsupported-rejected
+  - claims.register.unsupported-not-asserted
+  - presence.write.gaps-visible
+  - presence.review.claims-reviewed
+
+operations:
+  - Operations rejects a Stage execution whose result does not meet its acceptance criteria.
+
+rules:
+  - Acceptance criteria are evaluated by Operations, never by the Skill.

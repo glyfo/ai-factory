@@ -1,0 +1,28 @@
+id: WEB-18
+title: Handle publication failure
+validation: runtime-integration
+expected: A failed publication leaves the previous release in place and no presence-release is recorded.
+
+lines:
+  - presence-publication
+
+input_artifacts:
+  - release-candidate
+  - publication-target
+
+output_artifacts:
+  - presence-release
+
+acceptance:
+  - release.publish.rollback-available
+  - release.verify.state-matches
+
+operations:
+  - Operations restores the previous release from the rollback reference when publication or verification fails.
+  - External effects cannot be exercised in this repository.
+
+rules:
+  - Publication touches only the declared destination.
+
+gaps:
+  - GAP-013

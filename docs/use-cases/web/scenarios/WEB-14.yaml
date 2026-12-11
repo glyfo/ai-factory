@@ -1,0 +1,34 @@
+id: WEB-14
+title: Evaluate delayed business outcomes
+validation: outcome-evaluation
+expected: A later Run interprets observed results of an earlier release and feeds the next demand plan.
+
+lines:
+  - presence-assessment
+  - demand-development
+
+input_artifacts:
+  - business-strategy
+  - outcome-observation
+  - market-opportunity-report
+
+materialized_artifacts:
+  - presence-baseline
+
+output_artifacts:
+  - outcome-evaluation
+  - demand-development-plan
+
+acceptance:
+  - outcomes.evaluate.confounders-stated
+  - demand.plan.learning-applied
+
+operations:
+  - Observations arrive after the original Run has ended and enter a later Run as an outcome-observation.
+  - Outcome evaluation needs real observations and cannot be executed in this repository.
+
+rules:
+  - Delayed evaluation is a later production that refers to the earlier release.
+
+gaps:
+  - GAP-009

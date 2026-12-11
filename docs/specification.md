@@ -1,10 +1,10 @@
 # AI Factory Specification
 
-Version: 0.7.4
+Version: 0.7.5
 
 Repository: `glyfo/ai-factory`. This is the only specification file. It always describes the version in `VERSION`.
 
-This is the normative description of the definition format. The format was introduced in 0.7.1 and has not changed since. `CHANGELOG.md` lists the changes between versions. The repository contains the specification, schemas, a read-only validator and tests. It contains no Factory, Skill or Artifact definitions: reference use cases arrive in 0.8.0. The examples in this document are the conformance fixture in `tests/fixtures/example/`, and a test keeps them equal.
+This is the normative description of the definition format. The format was introduced in 0.7.1 and has not changed since. `CHANGELOG.md` lists the changes between versions. The repository contains the specification, schemas, a read-only validator, tests and reference use cases. The examples in this document are the conformance fixture in `tests/fixtures/example/`, and a test keeps them equal. The use cases are real Factories in `factories/` (§10).
 
 ## 0. Conventions
 
@@ -148,9 +148,12 @@ A Skill has `id`, `version`, `description` and `implementation` with a `type` (`
 | Stage and Skill ids never collide. | `Skill '<id>': id collides with Stage '<id>'` |
 | `deterministic` with an executor requires `logic`. | `Stage '<id>': deterministic mode requires executor 'logic'` |
 | Every Skill entrypoint exists. | `missing implementation entrypoint` |
+| Every Line is listed by the Factory in its directory. | `Line '<id>': not listed by Factory '<id>'` |
+| Every Stage and Line is inside a directory that holds a `factory.yaml`. | `is not inside a Factory directory with a factory.yaml` |
+| Every Skill and every Artifact is used by a Stage. | `Skill '<id>': not used by any Stage`, `Artifact '<id>': not used by any Stage` |
 | `VERSION`, `README.md`, `CHANGELOG.md` and this document agree (§9). | `states a different version`, `newest entry` |
 
-A repository with no Factory is valid.
+A repository with no Factory is valid. Every Factory under `factories/` is validated by the same rules, with no exception for a use case.
 
 ## 7. Deferred: cardinality
 
@@ -158,7 +161,7 @@ Not implemented in this version, because no definition needs a collection. When 
 
 ## 8. Scope
 
-The repository is a reference specification, not a runtime. It contains definitions' schemas, a read-only validator, tests and documentation. It never contains orchestration, adapters, executables, generated Artifact instances or provider configuration. A use case is a complete Factory plus a document. It validates with the same rules and adds no entity, field or rule. Use cases and reference examples are planned for 0.8.0.
+The repository is a reference specification, not a runtime. It contains definitions' schemas, a read-only validator, tests and documentation. It never contains orchestration, adapters, executables, generated Artifact instances or provider configuration. A use case is a complete Factory plus a document. It validates with the same rules and adds no entity, field or rule.
 
 ## 9. Repository version
 
@@ -172,9 +175,29 @@ The repository has one version. The specification, the definitions, the tooling 
 - A release is a tag `v<VERSION>` on `main`, a GitHub release with the changelog entry as notes, and nothing else. Never move or reuse a tag.
 - Bump the version in the same commit as the change that needs it. Format changes are minor, documentation and tooling fixes are patch.
 
-## 10. Conformance
+## 10. Use cases
+
+A use case is a complete Factory in `factories/<id>/`, the Skills and Artifacts it references, a document in `docs/use-cases/` and scenarios that tests check. The standard is in `docs/use-cases/README.md`. The first use case is the Web Factory. Candidates are listed in `docs/use-cases/candidates.md`, and an incomplete Factory is never added to `factories/`.
+
+A Factory is defined by the business value it produces, not by the technology it uses. Business value is documented, never a field.
+
+Five kinds of validation are kept apart.
+
+| Validation | Purpose | Where |
+| --- | --- | --- |
+| Specification conformance | Universal rules, independent of real use cases. | `tests/fixtures/example/` |
+| Factory conformance | Every complete Factory passes the same validator. | `tests/test_factories.py` |
+| Scenario validation | A scenario is representable: its Lines, Artifacts and criteria exist and its Artifacts can flow. | `tests/use_cases/` |
+| Runtime integration | Real execution and external effects. | Outside this repository |
+| Outcome evaluation | Observed business results. | Outside this repository |
+
+A scenario that needs execution or observations is never reported as passed. A limitation that a use case exposes is recorded in `docs/architecture/gap-register.md` with its evidence. A Factory definition is not invalid because no runtime implements it yet.
+
+## 11. Conformance
 
 - Validation and tests pass.
+- Every Factory under `factories/` passes the validator, and its graphs in `docs/use-cases/<id>/graph.md` equal the `--graph` output.
+- Every scenario names Lines, Artifacts and criteria that exist, and every gap it cites is in the register.
 - The examples in §2 and §3 equal the fixture files, and the graph in §3 equals the `--graph` output for the fixture. Tests check this.
 - No definition uses `inputs`, `outputs`, `depends_on` or `when`.
 - No Stage and Skill share an id. No Stage file is unused.

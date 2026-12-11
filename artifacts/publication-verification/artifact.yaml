@@ -1,0 +1,9 @@
+id: publication-verification
+version: 1.0.0
+description: Result of checking the published state against the release candidate.
+format: json
+contract:
+  required_fields:
+    - candidate_id
+    - checks
+    - result

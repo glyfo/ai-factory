@@ -1,0 +1,23 @@
+id: presence.assess
+version: 1.0.0
+objective: Assess the integrity, freshness, consistency and claims of a published digital presence.
+
+input_artifacts:
+  - presence-baseline
+  - business-strategy
+
+output_artifacts:
+  - presence-assessment-report
+
+execution:
+  mode: guided
+
+skills:
+  - web.auditing
+  - claim.verification
+
+acceptance:
+  asset-coverage: Every asset in the baseline inventory is assessed.
+  findings-evidenced: Every finding records its asset, criterion and evidence.
+  freshness-checked: Every asset past its review date is reported.
+  no-action-allowed: A report with no findings states that no action is required.

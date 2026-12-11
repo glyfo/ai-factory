@@ -1,0 +1,22 @@
+id: knowledge.plan
+version: 1.0.0
+objective: Plan a knowledge asset around a thesis, an audience and an original contribution.
+
+input_artifacts:
+  - research-dossier
+  - knowledge-opportunity
+  - business-strategy
+
+output_artifacts:
+  - editorial-plan
+
+execution:
+  mode: adaptive
+
+skills:
+  - editorial.structure
+
+acceptance:
+  original-contribution: The plan states what the asset adds that the inventory and the sources do not already say.
+  audience-relevance: The plan names the audience and the need the asset serves.
+  business-alignment: The plan states the business objective the asset supports.

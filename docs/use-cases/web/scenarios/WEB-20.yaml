@@ -1,0 +1,40 @@
+id: WEB-20
+title: Maintain traceability across multiple Runs
+validation: representable
+expected: Each release names its assets, its verification and the release it replaced.
+
+lines:
+  - presence-development
+  - presence-publication
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - positioning-statement
+  - capability-profile
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - release-candidate
+  - claim-register
+  - presence-release
+
+acceptance:
+  - candidate.assemble.identity-recorded
+  - release.record.baseline-ready
+  - change.candidate.assemble.baseline-referenced
+
+operations:
+  - Operations links each Run to the release it started from through the Artifact instances.
+
+rules:
+  - Provenance is carried in Artifact contracts and recorded by Operations.
+
+gaps:
+  - GAP-004

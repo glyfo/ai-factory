@@ -1,0 +1,21 @@
+id: presence-development
+version: 1.0.0
+
+input_artifacts:
+  - positioning-statement
+  - capability-profile
+  - brand-profile
+
+output_artifacts:
+  - release-candidate
+  - claim-register
+
+stages:
+  - claims.register
+  - presence.plan
+  - presence.write
+  - presence.design
+  - presence.build
+  - presence.test
+  - presence.review
+  - candidate.assemble

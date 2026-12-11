@@ -1,0 +1,11 @@
+id: authority-gap-report
+version: 1.0.0
+description: Gaps between business capabilities and published knowledge and evidence.
+format: json
+contract:
+  required_fields:
+    - knowledge_gaps
+    - evidence_gaps
+    - unsupported_claims
+    - outdated_assets
+    - inconsistencies

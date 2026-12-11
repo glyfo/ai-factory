@@ -1,0 +1,20 @@
+id: knowledge.package
+version: 1.0.0
+objective: Package an approved draft as a knowledge asset with identity and provenance.
+
+input_artifacts:
+  - knowledge-draft
+  - editorial-approval
+  - verification-report
+
+output_artifacts:
+  - knowledge-asset
+
+execution:
+  mode: deterministic
+  executor: logic
+
+acceptance:
+  identity-stable: The asset has a stable identity and a version.
+  provenance-complete: The asset lists its sources, its approval and its review date.
+  metadata-present: The asset carries the metadata needed to find and interpret it.

@@ -1,0 +1,10 @@
+id: research-dossier
+version: 1.0.0
+description: Sources and findings gathered for a topic, with reliability, dates, open questions and conflicts.
+format: json
+contract:
+  required_fields:
+    - sources
+    - findings
+    - open_questions
+    - conflicts

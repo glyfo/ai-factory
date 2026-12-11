@@ -11,6 +11,10 @@
 - Keep model and provider names out of Stage contracts. Put runtime choices in an Operations implementation or its configuration.
 - Add or update a test when a change affects a contract, reference, dependency, or acceptance criterion.
 
+## Use cases
+
+A use case is a complete Factory plus a document. Follow the [use case standard](docs/use-cases/README.md). Do not add an incomplete Factory to `factories/`. Record a limitation you find in the [gap register](docs/architecture/gap-register.md) with its evidence, and do not change the specification to fit one example.
+
 ## Versions and releases
 
 The repository has one version, in `VERSION`. The specification, definitions, tooling and docs share it. Change `VERSION`, the `README.md` version line, the newest `CHANGELOG.md` heading and the `Version:` line in `docs/specification.md` in the same commit. The validator fails if they disagree.

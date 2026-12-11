@@ -1,0 +1,10 @@
+id: release-approval
+version: 1.0.0
+description: Decision to publish a release candidate, with the approving role.
+format: json
+contract:
+  required_fields:
+    - candidate_id
+    - decision
+    - role
+    - recorded_at

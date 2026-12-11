@@ -1,0 +1,6 @@
+id: claim.verification
+version: 1.0.0
+description: Trace each claim to a source, record its support status and refuse to present unsupported claims as fact.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

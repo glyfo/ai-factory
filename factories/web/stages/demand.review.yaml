@@ -1,0 +1,17 @@
+id: demand.review
+version: 1.0.0
+objective: Record the business approval and priorities of a demand plan.
+
+input_artifacts:
+  - demand-plan-draft
+
+output_artifacts:
+  - demand-development-plan
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the approving business role are recorded.
+  priorities-set: Every approved action has a priority.

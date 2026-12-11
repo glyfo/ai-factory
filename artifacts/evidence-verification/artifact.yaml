@@ -1,0 +1,9 @@
+id: evidence-verification
+version: 1.0.0
+description: Result of checking each fact against its record.
+format: json
+contract:
+  required_fields:
+    - facts_checked
+    - accuracy
+    - rejected_facts

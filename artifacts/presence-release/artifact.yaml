@@ -1,0 +1,13 @@
+id: presence-release
+version: 1.0.0
+description: Record of one published version of a digital presence and everything a later change needs as its starting point.
+format: json
+contract:
+  required_fields:
+    - release_id
+    - version
+    - assets
+    - publication_reference
+    - verification_reference
+    - rollback_reference
+    - claim_register_reference

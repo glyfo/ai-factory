@@ -1,0 +1,19 @@
+id: evidence.extract
+version: 1.0.0
+objective: Extract the publishable facts of a business activity from its record.
+
+input_artifacts:
+  - business-activity-record
+
+output_artifacts:
+  - evidence-facts
+
+execution:
+  mode: guided
+
+skills:
+  - evidence.curation
+
+acceptance:
+  fact-source: Every fact cites the record it comes from.
+  metric-integrity: Every metric keeps its original value, unit and period.

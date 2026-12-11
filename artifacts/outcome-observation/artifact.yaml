@@ -1,0 +1,10 @@
+id: outcome-observation
+version: 1.0.0
+description: Observed business results for a published release over a period, with their source.
+format: json
+contract:
+  required_fields:
+    - indicators
+    - period
+    - source
+    - release_reference

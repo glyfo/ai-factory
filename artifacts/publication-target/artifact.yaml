@@ -1,0 +1,8 @@
+id: publication-target
+version: 1.0.0
+description: Destination where a release is published and the policy that governs access to it.
+format: json
+contract:
+  required_fields:
+    - destination
+    - access_policy

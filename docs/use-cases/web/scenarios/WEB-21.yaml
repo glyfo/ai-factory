@@ -1,0 +1,41 @@
+id: WEB-21
+title: Evaluate agentic discoverability and authorized interaction
+validation: representable
+expected: Discoverability, understandability and actionability are rated separately, and interaction is offered only where authorized.
+
+lines:
+  - presence-assessment
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - business-strategy
+  - outcome-observation
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - agentic-readiness-report
+  - improvement-proposals
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - agentic.assess.three-dimensions
+  - agentic.assess.authorization-respected
+  - change.apply.plan-applied
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Interfaces and protocols are implementation choices and stay outside the definition.
+
+rules:
+  - Capabilities such as structured data or agent interfaces are not core entities.
+
+gaps:
+  - GAP-008

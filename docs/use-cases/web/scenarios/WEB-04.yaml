@@ -1,0 +1,46 @@
+id: WEB-04
+title: Produce and publish a knowledge asset
+validation: representable
+expected: A knowledge asset is produced, approved and published with a stable identity and a review date.
+
+lines:
+  - knowledge-production
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - business-strategy
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - knowledge-opportunity
+  - knowledge-inventory
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - knowledge-asset
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - knowledge.research.source-reliability
+  - knowledge.plan.original-contribution
+  - knowledge.verify.claims-traced
+  - knowledge.approve.decision-recorded
+  - knowledge.package.identity-stable
+  - change.apply.identity-stable
+
+operations:
+  - Operations selects one opportunity from a report or proposal and materializes the knowledge-opportunity.
+  - Operations materializes the knowledge-inventory from published assets.
+  - Operations assembles the change-material from approved assets and facts.
+
+rules:
+  - Knowledge is a separate asset with its own identity, so it has its own Line.
+
+gaps:
+  - GAP-001
+  - GAP-003

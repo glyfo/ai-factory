@@ -68,5 +68,7 @@ The fourteen invariants in the [README](../README.md#factory-specification-invar
 
 ## Open questions
 
+The use cases add evidence to these questions. See the [gap register](architecture/gap-register.md) and the [proposal for 0.8.0](architecture/proposal-0.8.0.md).
+
 - **Cardinality.** When a Line needs per-element execution (for example, one clip per scene with independent retries), adopt cardinality: an Artifact reference ending in `[]` is an ordered collection; a Stage that declares an input as one and receives a collection runs once per element, and its outputs are collected in order. At most one input can trigger repetition, a repeated Stage cannot declare collection outputs, an empty collection fails the Stage, and each execution has its own attempts and acceptance.
 - A Stage cannot appear twice in one Line.

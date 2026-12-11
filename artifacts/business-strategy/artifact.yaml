@@ -1,0 +1,11 @@
+id: business-strategy
+version: 1.0.0
+description: Company objectives, target market, differentiation and maturity that guide a digital presence.
+format: json
+contract:
+  required_fields:
+    - company
+    - objectives
+    - target_market
+    - differentiation
+    - maturity

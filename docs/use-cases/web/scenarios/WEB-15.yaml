@@ -1,0 +1,33 @@
+id: WEB-15
+title: Preserve unaffected assets during incremental changes
+validation: representable
+expected: Assets outside the change plan keep identity, version and content, and the regression check proves it.
+
+lines:
+  - presence-evolution
+
+input_artifacts:
+  - brand-profile
+  - change-request
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - release-candidate
+  - claim-register
+
+acceptance:
+  - change.plan.preservation-stated
+  - change.apply.unaffected-preserved
+  - change.test.regression-checked
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+
+rules:
+  - A Line cannot receive and produce the same Artifact type.
+
+gaps:
+  - GAP-004

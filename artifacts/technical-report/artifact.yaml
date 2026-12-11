@@ -1,0 +1,9 @@
+id: technical-report
+version: 1.0.0
+description: Technical evidence about a build: checks with method, measured result and evidence.
+format: json
+contract:
+  required_fields:
+    - subject
+    - checks
+    - result

@@ -1,0 +1,10 @@
+id: demand-development-plan
+version: 1.0.0
+description: Approved plan to develop qualified demand, with priorities and a measurement approach.
+format: json
+contract:
+  required_fields:
+    - actions
+    - priorities
+    - indicators
+    - approved_by

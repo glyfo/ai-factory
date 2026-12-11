@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.5
+
+Preparation for 0.8.0: use cases validate the specification and expose its limits. The definition format is unchanged.
+
+### Added
+
+- Web Factory, the first reference use case: nine Lines, 42 Stages, 15 Skills and 50 Artifact contracts, built from the business value of a company's digital presence.
+- Use case standard (`docs/use-cases/README.md`), the Web Factory document, 22 scenarios, a graph document that a test keeps equal to the validator output, and candidate use cases.
+- `docs/architecture/`: assessment of 0.7.4, gap register (15 gaps), architecture decisions, validation report and a proposal for 0.8.0.
+- Tests for Factory conformance (`tests/test_factories.py`) and scenario representability (`tests/use_cases/`).
+- Validator rules: a Line must be listed by its Factory, a Stage or Line must be inside a Factory directory, and a Skill or Artifact must be used by a Stage.
+
+### Changed
+
+- Specification section 10 describes use cases and the five kinds of validation. Conformance includes every real Factory.
+- The test helper that copies the repository leaves out real definitions, so fixture tests stay isolated.
+- README and layout describe the use cases.
+
 ## 0.7.4
 
 The repository is now the specification alone. The definition format is unchanged.

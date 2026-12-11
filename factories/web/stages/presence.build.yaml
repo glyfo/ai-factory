@@ -1,0 +1,20 @@
+id: presence.build
+version: 1.0.0
+objective: Assemble the digital presence from its plan, content and design system.
+
+input_artifacts:
+  - presence-plan
+  - presence-content
+  - design-system
+
+output_artifacts:
+  - presence-build
+
+execution:
+  mode: deterministic
+  executor: logic
+
+acceptance:
+  build-completeness: Every page in the plan is present in the build with a stable identity.
+  build-reproducible: The build can be regenerated from its source reference.
+  structure-exposed: Structured data and machine-readable interfaces match the plan.

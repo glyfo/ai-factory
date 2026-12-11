@@ -1,0 +1,17 @@
+id: positioning.approve
+version: 1.0.0
+objective: Record the business approval of a market position.
+
+input_artifacts:
+  - positioning-proposal
+
+output_artifacts:
+  - positioning-statement
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the approving business role are recorded.
+  position-adopted: The approved statement is the position the business adopts, with any change the approver requested.

@@ -1,0 +1,21 @@
+id: presence.test
+version: 1.0.0
+objective: Evaluate a build for accessibility, performance, integrity and discoverability.
+
+input_artifacts:
+  - presence-build
+  - presence-plan
+
+output_artifacts:
+  - technical-report
+
+execution:
+  mode: guided
+
+skills:
+  - web.auditing
+  - quality.assessment
+
+acceptance:
+  required-checks: Every check the plan requires appears in the report with its method, result and evidence.
+  measures-recorded: Accessibility, performance, integrity and discoverability checks record a measured value.

@@ -1,0 +1,12 @@
+id: presence-plan
+version: 1.0.0
+description: Structure of a digital presence: pages, navigation, discoverability, interactions and evidence gaps.
+format: json
+contract:
+  required_fields:
+    - pages
+    - navigation
+    - page_goals
+    - discoverability
+    - interactions
+    - evidence_gaps

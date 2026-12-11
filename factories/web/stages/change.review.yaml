@@ -1,0 +1,20 @@
+id: change.review
+version: 1.0.0
+objective: Record the business decision about whether a change meets its request.
+
+input_artifacts:
+  - change-plan
+  - presence-build
+  - technical-report
+  - claim-register
+
+output_artifacts:
+  - business-approval
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the reviewing business role are recorded.
+  change-fit: The review states whether the change meets the request and keeps the position consistent.

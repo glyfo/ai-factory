@@ -1,0 +1,21 @@
+id: knowledge.research
+version: 1.0.0
+objective: Gather and evaluate the sources for a knowledge opportunity.
+
+input_artifacts:
+  - knowledge-opportunity
+  - knowledge-inventory
+
+output_artifacts:
+  - research-dossier
+
+execution:
+  mode: exploratory
+
+skills:
+  - editorial.research
+
+acceptance:
+  source-reliability: Every source records its origin, date and reliability.
+  gaps-recorded: Open questions and conflicting sources are listed.
+  inventory-checked: The dossier states what the inventory already covers on the topic.

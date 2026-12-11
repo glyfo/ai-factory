@@ -1,0 +1,11 @@
+id: editorial-plan
+version: 1.0.0
+description: Thesis, outline, audience, objective and original contribution of a planned knowledge asset.
+format: json
+contract:
+  required_fields:
+    - thesis
+    - outline
+    - audience
+    - business_objective
+    - original_contribution

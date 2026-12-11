@@ -1,0 +1,21 @@
+id: evidence.package
+version: 1.0.0
+objective: Package approved evidence with identity, provenance and authorization expiry.
+
+input_artifacts:
+  - evidence-draft
+  - evidence-approval
+  - evidence-verification
+  - publication-clearance
+
+output_artifacts:
+  - evidence-asset
+
+execution:
+  mode: deterministic
+  executor: logic
+
+acceptance:
+  identity-stable: The asset has a stable identity and a version.
+  provenance-complete: The asset references its records, verification, clearance and approval.
+  expiry-recorded: The asset records when its authorization expires.

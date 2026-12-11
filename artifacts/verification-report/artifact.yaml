@@ -1,0 +1,10 @@
+id: verification-report
+version: 1.0.0
+description: Checks of a draft: claim traceability, source fidelity, uniqueness and freshness.
+format: json
+contract:
+  required_fields:
+    - subject
+    - checks
+    - overlaps
+    - result

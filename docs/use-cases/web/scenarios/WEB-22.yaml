@@ -1,0 +1,37 @@
+id: WEB-22
+title: Migrate or retire the complete digital presence
+validation: representable
+expected: The whole presence is migrated or retired in one planned change that keeps a history reference for every asset.
+
+lines:
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - change.plan.scope-stated
+  - change.apply.retirement-safe
+  - release.record.identity-recorded
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations treats the whole inventory as one composite change.
+
+rules:
+  - A whole-presence change is one composite change because collections are not supported.
+
+gaps:
+  - GAP-002
+  - GAP-012

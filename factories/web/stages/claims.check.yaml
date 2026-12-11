@@ -1,0 +1,20 @@
+id: claims.check
+version: 1.0.0
+objective: Check the claims that a change adds or modifies against the approved change material.
+
+input_artifacts:
+  - presence-build
+  - change-material
+
+output_artifacts:
+  - claim-register
+
+execution:
+  mode: guided
+
+skills:
+  - claim.verification
+
+acceptance:
+  changed-claims-verified: Every claim added or changed by the build is checked against the change material.
+  unsupported-flagged: Claims without support are marked and not asserted as fact.

@@ -272,6 +272,17 @@ def validate(root: Path = ROOT) -> list[str]:
                 if path.parent.parent == factory_dir and stage.get("id") not in used_stages:
                     errors.append(f"Stage '{stage.get('id')}': not used by any Line")
 
+    factory_dirs = {path.parent: definition.get("id") for path, definition in factories}
+    for kind, definitions in (("Line", lines), ("Stage", stages)):
+        for path, definition in definitions:
+            directory = path.parent.parent
+            if directory not in factory_dirs:
+                errors.append(f"{kind} '{definition.get('id')}': {relative(path, root)} is not inside a Factory directory with a factory.yaml")
+    for path, line in lines:
+        owner = factory_dirs.get(path.parent.parent)
+        if owner in factory_map and line.get("id") not in strings(factory_map[owner], "lines"):
+            errors.append(f"Line '{line.get('id')}': not listed by Factory '{owner}'")
+
     for line_id, line in line_map.items():
         location, line_stages = f"Line '{line_id}'", strings(line, "stages")
         check_references(strings(line, "input_artifacts"), artifact_ids, "Artifact", location, errors)
@@ -310,6 +321,12 @@ def validate(root: Path = ROOT) -> list[str]:
         execution = stage.get("execution")
         if isinstance(execution, dict) and execution.get("mode") == "deterministic" and execution.get("executor", "logic") != "logic":
             errors.append(f"{location}: deterministic mode requires executor 'logic'")
+    used_artifacts = {a for stage in stage_map.values() for field in ("input_artifacts", "output_artifacts") for a in strings(stage, field)}
+    used_skills = {k for stage in stage_map.values() for k in strings(stage, "skills")}
+    for artifact_id in sorted(artifact_ids - used_artifacts):
+        errors.append(f"Artifact '{artifact_id}': not used by any Stage")
+    for skill_id in sorted(skill_ids - used_skills):
+        errors.append(f"Skill '{skill_id}': not used by any Stage")
     for skill_id in skill_ids & set(stage_map):
         errors.append(f"Skill '{skill_id}': id collides with Stage '{skill_id}'")
     for path, skill in skills:

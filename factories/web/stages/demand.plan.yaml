@@ -1,0 +1,22 @@
+id: demand.plan
+version: 1.0.0
+objective: Propose actions that develop qualified demand and say how their effect will be observed.
+
+input_artifacts:
+  - demand-segments
+  - outcome-evaluation
+
+output_artifacts:
+  - demand-plan-draft
+
+execution:
+  mode: adaptive
+
+skills:
+  - outcome.analysis
+
+acceptance:
+  hypotheses-stated: Every proposed action states the demand hypothesis it tests.
+  indicators-defined: Every action names the indicators that will show its effect and the period to observe.
+  no-guaranteed-outcome: The plan does not promise market results.
+  learning-applied: The plan states what it takes from the outcome evaluation.

@@ -1,0 +1,6 @@
+id: editorial.structure
+version: 1.0.0
+description: Plan an editorial piece around a thesis, an audience and an original contribution.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

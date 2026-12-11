@@ -1,0 +1,6 @@
+id: web.auditing
+version: 1.0.0
+description: Check a web presence for accessibility, performance, security posture, search visibility and links.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

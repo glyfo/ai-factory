@@ -1,0 +1,22 @@
+id: change.plan
+version: 1.0.0
+objective: Plan a change to a published digital presence by asset identity.
+
+input_artifacts:
+  - change-request
+  - change-material
+  - presence-baseline
+
+output_artifacts:
+  - change-plan
+
+execution:
+  mode: adaptive
+
+skills:
+  - change.analysis
+
+acceptance:
+  scope-stated: The plan lists every asset it creates, changes, consolidates or retires by identity.
+  preservation-stated: The plan lists the assets that must remain unchanged.
+  checks-listed: The plan lists the checks to repeat after the change.

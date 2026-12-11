@@ -1,0 +1,17 @@
+id: release.approve
+version: 1.0.0
+objective: Record the decision to publish a release candidate.
+
+input_artifacts:
+  - release-candidate
+
+output_artifacts:
+  - release-approval
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the approving role are recorded.
+  evidence-attached: The approver confirms that the technical report and the business approval are attached.

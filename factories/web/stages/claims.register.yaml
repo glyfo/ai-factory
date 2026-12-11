@@ -1,0 +1,21 @@
+id: claims.register
+version: 1.0.0
+objective: Register the claims a market position makes and the support each one has.
+
+input_artifacts:
+  - positioning-statement
+  - capability-profile
+
+output_artifacts:
+  - claim-register
+
+execution:
+  mode: guided
+
+skills:
+  - claim.verification
+
+acceptance:
+  claim-completeness: Every claim the position makes is listed once.
+  support-status: Every claim has a status of supported, needs-evidence or unsupported, with its source.
+  unsupported-not-asserted: No claim without support is marked as publishable fact.

@@ -1,0 +1,6 @@
+id: change.analysis
+version: 1.0.0
+description: Turn a requested change or a finding into a scoped, checkable set of edits.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

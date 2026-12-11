@@ -1,0 +1,28 @@
+id: WEB-19
+title: Recover a previously accepted release
+validation: representable
+expected: An earlier accepted candidate is approved and published again, and a new presence-release is recorded.
+
+lines:
+  - presence-publication
+
+input_artifacts:
+  - release-candidate
+  - publication-target
+
+output_artifacts:
+  - presence-release
+
+acceptance:
+  - release.approve.decision-recorded
+  - release.publish.approved-only
+  - release.record.baseline-ready
+
+operations:
+  - Operations supplies a previously accepted release-candidate instance and starts a new Run.
+
+rules:
+  - Publication is its own Line, so a release can be republished without rebuilding it.
+
+gaps:
+  - GAP-004

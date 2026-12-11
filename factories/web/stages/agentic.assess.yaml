@@ -1,0 +1,20 @@
+id: agentic.assess
+version: 1.0.0
+objective: Assess how well people and AI systems can discover, understand and act on a digital presence.
+
+input_artifacts:
+  - presence-baseline
+
+output_artifacts:
+  - agentic-readiness-report
+
+execution:
+  mode: guided
+
+skills:
+  - semantic.markup
+  - web.auditing
+
+acceptance:
+  three-dimensions: The report rates discoverability, understandability and actionability separately.
+  authorization-respected: Interactions are assessed only through interfaces the business has authorized.

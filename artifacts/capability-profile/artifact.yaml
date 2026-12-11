@@ -1,0 +1,11 @@
+id: capability-profile
+version: 1.0.0
+description: Authoritative facts about the business capabilities, products and services.
+format: json
+contract:
+  required_fields:
+    - capabilities
+    - offerings
+    - facts
+    - owner
+    - effective_date

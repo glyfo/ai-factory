@@ -1,0 +1,22 @@
+id: change.candidate.assemble
+version: 1.0.0
+objective: Assemble a verified release candidate from an approved change.
+
+input_artifacts:
+  - presence-build
+  - technical-report
+  - business-approval
+  - change-plan
+  - presence-baseline
+
+output_artifacts:
+  - release-candidate
+
+execution:
+  mode: deterministic
+  executor: logic
+
+acceptance:
+  approvals-referenced: The candidate references the technical report and the business approval.
+  baseline-referenced: The candidate references the baseline release it was built from.
+  rollback-defined: The candidate identifies the release to restore if publication fails.

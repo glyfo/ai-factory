@@ -1,0 +1,10 @@
+id: improvement-proposals
+version: 1.0.0
+description: Proposed improvements, each with its rationale, business value, priority and the Line that would act on it.
+format: json
+contract:
+  required_fields:
+    - proposals
+    - rationale
+    - priority
+    - target_line

@@ -1,0 +1,10 @@
+id: claim-register
+version: 1.0.0
+description: Every claim made by a set of assets, with its source and support status.
+format: json
+contract:
+  required_fields:
+    - claims
+    - support_status
+    - sources
+    - evidence_needs

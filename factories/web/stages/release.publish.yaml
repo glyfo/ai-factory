@@ -1,0 +1,24 @@
+id: release.publish
+version: 1.0.0
+objective: Publish an approved release candidate to its declared destination.
+
+input_artifacts:
+  - release-candidate
+  - release-approval
+  - publication-target
+
+output_artifacts:
+  - publication-record
+
+execution:
+  mode: deterministic
+  executor: logic
+
+skills:
+  - release.management
+
+acceptance:
+  approved-only: Only a candidate with a recorded approval is published.
+  baseline-current: Publication is refused when the baseline named in the candidate is no longer the current release.
+  target-respected: Publication touches only the declared destination.
+  rollback-available: The record keeps the reference needed to restore the previous release.

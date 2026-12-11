@@ -1,0 +1,10 @@
+id: publication-clearance
+version: 1.0.0
+description: Decision about which facts can be published and how, given authorization and confidentiality.
+format: json
+contract:
+  required_fields:
+    - cleared_facts
+    - restrictions
+    - role
+    - decision

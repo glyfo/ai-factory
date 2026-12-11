@@ -1,0 +1,13 @@
+id: market-intelligence
+version: 1.0.0
+
+input_artifacts:
+  - business-strategy
+  - market-signal
+
+output_artifacts:
+  - market-opportunity-report
+
+stages:
+  - market.analyze
+  - opportunity.identify

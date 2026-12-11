@@ -1,0 +1,19 @@
+id: candidate.assemble
+version: 1.0.0
+objective: Assemble a verified release candidate from an approved build.
+
+input_artifacts:
+  - presence-build
+  - technical-report
+  - business-approval
+
+output_artifacts:
+  - release-candidate
+
+execution:
+  mode: deterministic
+  executor: logic
+
+acceptance:
+  approvals-referenced: The candidate references the technical report and the business approval.
+  identity-recorded: The candidate lists every asset with its identity and version.

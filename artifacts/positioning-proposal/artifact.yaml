@@ -1,0 +1,10 @@
+id: positioning-proposal
+version: 1.0.0
+description: Proposed market position: audience, need, differentiators and the proof each one needs.
+format: json
+contract:
+  required_fields:
+    - audience
+    - need
+    - differentiators
+    - proof_needs

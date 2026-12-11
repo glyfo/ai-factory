@@ -1,0 +1,6 @@
+id: brand.composition
+version: 1.0.0
+description: Apply an approved brand profile to produced material.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

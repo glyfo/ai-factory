@@ -1,0 +1,43 @@
+id: WEB-09
+title: Improve a commercial interaction
+validation: representable
+expected: A plan with indicators and an observation period leads to a verified change in the published interaction.
+
+lines:
+  - demand-development
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - market-opportunity-report
+  - business-strategy
+  - outcome-evaluation
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - demand-development-plan
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - demand.plan.indicators-defined
+  - demand.review.priorities-set
+  - change.plan.checks-listed
+  - release.verify.state-matches
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations derives the change-request from an approved action of the demand plan.
+
+rules:
+  - Demand development plans and the presence changes are separate productions.
+
+gaps:
+  - GAP-001
+  - GAP-003

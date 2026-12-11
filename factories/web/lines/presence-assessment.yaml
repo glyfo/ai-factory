@@ -1,0 +1,21 @@
+id: presence-assessment
+version: 1.0.0
+
+input_artifacts:
+  - presence-baseline
+  - business-strategy
+  - outcome-observation
+
+output_artifacts:
+  - presence-assessment-report
+  - agentic-readiness-report
+  - outcome-evaluation
+  - authority-gap-report
+  - improvement-proposals
+
+stages:
+  - presence.assess
+  - agentic.assess
+  - outcomes.evaluate
+  - authority.gaps.identify
+  - improvements.propose

@@ -1,0 +1,10 @@
+id: business-approval
+version: 1.0.0
+description: Decision of a business role about whether an asset serves its business purpose.
+format: json
+contract:
+  required_fields:
+    - decision
+    - role
+    - rationale
+    - reviewed_items

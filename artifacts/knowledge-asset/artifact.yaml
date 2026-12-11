@@ -1,0 +1,13 @@
+id: knowledge-asset
+version: 1.0.0
+description: Approved knowledge asset with stable identity, provenance and a review date.
+format: json
+contract:
+  required_fields:
+    - id
+    - version
+    - content
+    - source_references
+    - approval_reference
+    - review_by
+    - metadata

@@ -1,0 +1,10 @@
+id: outcome-evaluation
+version: 1.0.0
+description: Interpretation of observed results against business objectives, with confounding factors and confidence.
+format: json
+contract:
+  required_fields:
+    - indicators
+    - interpretation
+    - confounders
+    - confidence

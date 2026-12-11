@@ -1,0 +1,11 @@
+id: change-request
+version: 1.0.0
+description: Authorized request to change a digital presence, with its reason and scope.
+format: json
+contract:
+  required_fields:
+    - requester_role
+    - description
+    - reason
+    - scope
+    - kind

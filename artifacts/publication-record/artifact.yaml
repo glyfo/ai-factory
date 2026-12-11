@@ -1,0 +1,10 @@
+id: publication-record
+version: 1.0.0
+description: Record of one publication: what was published, where, when and how to restore the previous state.
+format: json
+contract:
+  required_fields:
+    - candidate_id
+    - destination
+    - published_at
+    - rollback_reference

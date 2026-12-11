@@ -1,0 +1,6 @@
+id: market.research
+version: 1.0.0
+description: Turn market observations into findings and opportunities that cite their evidence.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

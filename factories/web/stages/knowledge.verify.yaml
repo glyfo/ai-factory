@@ -1,0 +1,22 @@
+id: knowledge.verify
+version: 1.0.0
+objective: Verify a knowledge draft against its sources and the existing inventory.
+
+input_artifacts:
+  - knowledge-draft
+  - research-dossier
+  - knowledge-inventory
+
+output_artifacts:
+  - verification-report
+
+execution:
+  mode: guided
+
+skills:
+  - claim.verification
+
+acceptance:
+  claims-traced: Every claim in the draft is traced to a source or marked unsupported.
+  uniqueness-decided: The report states the overlap with existing assets and whether to proceed, consolidate or reject.
+  freshness-set: The report proposes a review date for the asset.

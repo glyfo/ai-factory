@@ -1,0 +1,20 @@
+id: release.record
+version: 1.0.0
+objective: Record the published release and what a later change needs as its starting point.
+
+input_artifacts:
+  - release-candidate
+  - publication-record
+  - publication-verification
+
+output_artifacts:
+  - presence-release
+
+execution:
+  mode: deterministic
+  executor: logic
+
+acceptance:
+  identity-recorded: The release lists every asset with its identity and version.
+  verification-referenced: The release references the publication record and its verification.
+  baseline-ready: The release holds what a later Run needs to start from it.

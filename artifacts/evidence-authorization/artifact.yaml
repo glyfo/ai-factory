@@ -1,0 +1,10 @@
+id: evidence-authorization
+version: 1.0.0
+description: Permission from the party concerned to publish facts about an activity, with scope, limits and expiry.
+format: json
+contract:
+  required_fields:
+    - party
+    - scope
+    - restrictions
+    - expires_at

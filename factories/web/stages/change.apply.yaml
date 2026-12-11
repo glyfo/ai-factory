@@ -1,0 +1,26 @@
+id: change.apply
+version: 1.0.0
+objective: Apply a change plan to the published digital presence and produce a new build.
+
+input_artifacts:
+  - change-plan
+  - change-material
+  - presence-baseline
+  - brand-profile
+
+output_artifacts:
+  - presence-build
+
+execution:
+  mode: adaptive
+
+skills:
+  - copy.writing
+  - brand.composition
+  - information.architecture
+
+acceptance:
+  plan-applied: Every edit in the change plan appears in the build.
+  unaffected-preserved: Assets outside the change plan keep their identity, version and content.
+  identity-stable: Changed assets keep their identity and receive a new version.
+  retirement-safe: Retired assets keep a tombstone, a redirect where one applies and a reference to their history.

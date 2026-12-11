@@ -1,0 +1,8 @@
+id: evidence-draft
+version: 1.0.0
+description: Written evidence such as a case study or testimonial, using only cleared facts.
+format: json
+contract:
+  required_fields:
+    - content
+    - fact_references

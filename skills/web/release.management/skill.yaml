@@ -1,0 +1,6 @@
+id: release.management
+version: 1.0.0
+description: Publish a version to a declared destination and keep what is needed to restore the previous one.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

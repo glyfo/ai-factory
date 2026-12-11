@@ -1,0 +1,25 @@
+id: presence.plan
+version: 1.0.0
+objective: Plan the pages, navigation, discoverability and evidence gaps of a digital presence.
+
+input_artifacts:
+  - positioning-statement
+  - claim-register
+  - capability-profile
+  - brand-profile
+
+output_artifacts:
+  - presence-plan
+
+execution:
+  mode: adaptive
+
+skills:
+  - information.architecture
+  - semantic.markup
+
+acceptance:
+  objective-coverage: Every business objective in the position is served by at least one page.
+  page-purpose: Every page states one purpose and one primary audience.
+  discoverability-planned: The plan states how people and AI systems discover and understand each page, and where authorized interaction is offered.
+  evidence-gaps-listed: Every claim that needs evidence appears as an evidence gap in the plan.

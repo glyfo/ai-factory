@@ -1,0 +1,11 @@
+id: change-plan
+version: 1.0.0
+description: Planned changes by asset identity, assets that must stay unchanged, and checks to repeat.
+format: json
+contract:
+  required_fields:
+    - affected_assets
+    - edits
+    - preserved_assets
+    - checks
+    - kind

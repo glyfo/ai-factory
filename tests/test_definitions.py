@@ -26,7 +26,13 @@ class DefinitionValidationTests(unittest.TestCase):
         """Copy the repository and overlay the conformance fixture on it."""
         temporary_directory = tempfile.TemporaryDirectory()
         destination = Path(temporary_directory.name) / "ai-factory"
-        shutil.copytree(ROOT, destination, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "fixtures"))
+        skipped = {".git", ".venv", "__pycache__", "fixtures"}
+        definitions = {"factories", "skills", "artifacts"}
+
+        def ignore(directory: str, names: list[str]) -> set[str]:
+            return {name for name in names if name in skipped or (Path(directory) == ROOT and name in definitions)}
+
+        shutil.copytree(ROOT, destination, ignore=ignore)
         shutil.copytree(FIXTURE, destination, dirs_exist_ok=True)
         return temporary_directory, destination
 
@@ -123,6 +129,33 @@ class DefinitionValidationTests(unittest.TestCase):
     def test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode(self) -> None:
         errors = self.mutate(f"{STAGES}/package.build.yaml", "executor: logic", "executor: agent")
         self.assertIn("Stage 'package.build': deterministic mode requires executor 'logic'", errors)
+
+    def test_validator_rejects_a_line_its_factory_does_not_list(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        source = repository / LINE
+        (repository / "factories/example/lines/unlisted.yaml").write_text(source.read_text(encoding="utf-8").replace("id: document-to-package", "id: unlisted"), encoding="utf-8")
+        self.assertIn("Line 'unlisted': not listed by Factory 'example'", VALIDATOR.validate(repository))
+
+    def test_validator_rejects_a_stage_outside_a_factory_directory(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        (repository / "factories/stray/stages").mkdir(parents=True)
+        source = repository / f"{STAGES}/brief.extract.yaml"
+        (repository / "factories/stray/stages/stray.step.yaml").write_text(source.read_text(encoding="utf-8").replace("id: brief.extract", "id: stray.step"), encoding="utf-8")
+        self.assertTrue(any("Stage 'stray.step': factories/stray/stages/stray.step.yaml is not inside a Factory directory" in error for error in VALIDATOR.validate(repository)))
+
+    def test_validator_rejects_a_skill_and_an_artifact_no_stage_uses(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        (repository / "skills/unused").mkdir()
+        (repository / "skills/unused/skill.yaml").write_text("id: unused.skill\nversion: 1.0.0\ndescription: Unused.\nimplementation:\n  type: instructional\n  entrypoint: SKILL.md\n", encoding="utf-8")
+        (repository / "skills/unused/SKILL.md").write_text("# Unused\n", encoding="utf-8")
+        (repository / "artifacts/unused").mkdir()
+        (repository / "artifacts/unused/artifact.yaml").write_text("id: unused-artifact\nversion: 1.0.0\ndescription: Unused.\nformat: json\ncontract:\n  required_fields:\n    - field\n", encoding="utf-8")
+        errors = VALIDATOR.validate(repository)
+        self.assertIn("Skill 'unused.skill': not used by any Stage", errors)
+        self.assertIn("Artifact 'unused-artifact': not used by any Stage", errors)
 
     def test_validator_rejects_an_unknown_executor(self) -> None:
         errors = self.mutate(f"{STAGES}/plan.review.yaml", "executor: human", "executor: robot")

@@ -1,0 +1,10 @@
+id: presence-assessment-report
+version: 1.0.0
+description: Findings about integrity, freshness, consistency, claims and duplication across a digital presence.
+format: json
+contract:
+  required_fields:
+    - inventory_coverage
+    - findings
+    - severity_summary
+    - action_required

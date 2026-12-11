@@ -1,0 +1,48 @@
+id: WEB-10
+title: Refresh outdated content
+validation: representable
+expected: An expired asset is refreshed as a new version of the same identity and published.
+
+lines:
+  - presence-assessment
+  - knowledge-production
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - business-strategy
+  - outcome-observation
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - knowledge-opportunity
+  - knowledge-inventory
+  - change-material
+
+output_artifacts:
+  - presence-assessment-report
+  - improvement-proposals
+  - knowledge-asset
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - presence.assess.freshness-checked
+  - knowledge.verify.freshness-set
+  - change.apply.identity-stable
+
+operations:
+  - Content expiration is an operational trigger that activates the assessment Run.
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations assembles the change-material from approved assets and facts.
+
+rules:
+  - Triggers are operational and are not in the definition.
+
+gaps:
+  - GAP-001
+  - GAP-003
+  - GAP-004

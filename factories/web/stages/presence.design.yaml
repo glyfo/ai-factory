@@ -1,0 +1,21 @@
+id: presence.design
+version: 1.0.0
+objective: Define the visual rules of a digital presence from its plan and brand profile.
+
+input_artifacts:
+  - presence-plan
+  - brand-profile
+
+output_artifacts:
+  - design-system
+
+execution:
+  mode: adaptive
+
+skills:
+  - brand.composition
+
+acceptance:
+  brand-consistency: Colors and typography follow the brand profile.
+  layout-coverage: Every page type in the plan has a layout.
+  accessibility-by-design: Contrast and type sizes meet the accessibility level the plan states.

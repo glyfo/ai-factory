@@ -1,0 +1,28 @@
+id: web
+name: Web Factory
+version: 1.0.0
+purpose: Build, maintain and increase the business value of a company's digital presence: positioning, visibility, authority, trust, demand, engagement and market intelligence.
+outputs:
+  - market-opportunity-report
+  - positioning-statement
+  - release-candidate
+  - claim-register
+  - knowledge-asset
+  - evidence-asset
+  - demand-development-plan
+  - presence-assessment-report
+  - agentic-readiness-report
+  - outcome-evaluation
+  - authority-gap-report
+  - improvement-proposals
+  - presence-release
+lines:
+  - market-intelligence
+  - positioning-definition
+  - presence-development
+  - knowledge-production
+  - evidence-production
+  - demand-development
+  - presence-assessment
+  - presence-evolution
+  - presence-publication

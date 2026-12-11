@@ -1,0 +1,45 @@
+id: WEB-11
+title: Consolidate overlapping content
+validation: representable
+expected: One consolidated asset replaces several overlapping ones, and the replaced ones are retired with a redirect and history.
+
+lines:
+  - presence-assessment
+  - knowledge-production
+  - presence-evolution
+  - presence-publication
+
+input_artifacts:
+  - business-strategy
+  - outcome-observation
+  - brand-profile
+  - change-request
+  - publication-target
+
+materialized_artifacts:
+  - presence-baseline
+  - knowledge-opportunity
+  - knowledge-inventory
+  - change-material
+
+output_artifacts:
+  - presence-assessment-report
+  - knowledge-asset
+  - release-candidate
+  - presence-release
+
+acceptance:
+  - knowledge.verify.uniqueness-decided
+  - change.plan.scope-stated
+  - change.apply.retirement-safe
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations assembles the change-material from approved assets and facts.
+
+rules:
+  - Each Run produces one asset, so a consolidation of many assets is one composite change.
+
+gaps:
+  - GAP-001
+  - GAP-002

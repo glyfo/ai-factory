@@ -1,0 +1,23 @@
+id: knowledge.write
+version: 1.0.0
+objective: Write a knowledge asset from its plan and its research.
+
+input_artifacts:
+  - editorial-plan
+  - research-dossier
+  - brand-profile
+
+output_artifacts:
+  - knowledge-draft
+
+execution:
+  mode: adaptive
+
+skills:
+  - copy.writing
+  - brand.composition
+
+acceptance:
+  plan-fidelity: The draft follows the thesis and outline of the plan.
+  source-fidelity: Every claim matches the source it references.
+  editorial-quality: The text is clear, accurate and complete for its audience.

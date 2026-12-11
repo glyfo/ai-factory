@@ -1,0 +1,6 @@
+id: positioning.definition
+version: 1.0.0
+description: Define a market position from an audience, a need and what differs from alternatives.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

@@ -1,0 +1,18 @@
+id: evidence.review
+version: 1.0.0
+objective: Record the decision about whether a draft represents the activity fairly.
+
+input_artifacts:
+  - evidence-draft
+  - publication-clearance
+
+output_artifacts:
+  - evidence-approval
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the reviewing role are recorded.
+  fair-representation: The reviewer confirms that the draft represents the activity fairly and within its clearance.

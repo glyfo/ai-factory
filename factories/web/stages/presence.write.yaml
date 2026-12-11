@@ -1,0 +1,24 @@
+id: presence.write
+version: 1.0.0
+objective: Write the content of every page of a presence plan from supported claims.
+
+input_artifacts:
+  - presence-plan
+  - claim-register
+  - brand-profile
+
+output_artifacts:
+  - presence-content
+
+execution:
+  mode: adaptive
+
+skills:
+  - copy.writing
+  - brand.composition
+
+acceptance:
+  plan-coverage: Every page in the plan has content and metadata.
+  claim-fidelity: Every factual statement references a supported claim in the claim register.
+  gaps-visible: Claims without support are omitted or marked as gaps, never written as fact.
+  tone-consistency: The copy follows the tone of the brand profile.

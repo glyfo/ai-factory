@@ -1,0 +1,20 @@
+id: demand.segment
+version: 1.0.0
+objective: Identify the market segments with qualified demand for the business capabilities.
+
+input_artifacts:
+  - market-opportunity-report
+  - business-strategy
+
+output_artifacts:
+  - demand-segments
+
+execution:
+  mode: adaptive
+
+skills:
+  - market.research
+
+acceptance:
+  segment-evidence: Every segment cites the opportunities and observations that support it.
+  objective-link: Every segment states the business objective it serves.

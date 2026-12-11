@@ -1,0 +1,19 @@
+id: knowledge-production
+version: 1.0.0
+
+input_artifacts:
+  - knowledge-opportunity
+  - knowledge-inventory
+  - business-strategy
+  - brand-profile
+
+output_artifacts:
+  - knowledge-asset
+
+stages:
+  - knowledge.research
+  - knowledge.plan
+  - knowledge.write
+  - knowledge.verify
+  - knowledge.approve
+  - knowledge.package

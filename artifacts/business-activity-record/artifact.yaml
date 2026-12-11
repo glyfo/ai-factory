@@ -1,0 +1,10 @@
+id: business-activity-record
+version: 1.0.0
+description: Authorized record of a completed business activity, project or measured result.
+format: json
+contract:
+  required_fields:
+    - activity
+    - outcome_metrics
+    - source_reference
+    - authorization_status

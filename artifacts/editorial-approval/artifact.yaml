@@ -1,0 +1,9 @@
+id: editorial-approval
+version: 1.0.0
+description: Editorial and business decision about publishing a knowledge asset.
+format: json
+contract:
+  required_fields:
+    - decision
+    - role
+    - rationale

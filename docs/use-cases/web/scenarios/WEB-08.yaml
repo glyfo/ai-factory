@@ -1,0 +1,35 @@
+id: WEB-08
+title: Discover an organic visibility opportunity
+validation: representable
+expected: An opportunity is proposed with its business value and priority, interpreted against objectives and not as raw traffic.
+
+lines:
+  - presence-assessment
+
+input_artifacts:
+  - business-strategy
+  - outcome-observation
+
+materialized_artifacts:
+  - presence-baseline
+
+output_artifacts:
+  - agentic-readiness-report
+  - outcome-evaluation
+  - authority-gap-report
+  - improvement-proposals
+
+acceptance:
+  - agentic.assess.three-dimensions
+  - outcomes.evaluate.context-interpreted
+  - improvements.propose.priority-justified
+
+operations:
+  - Operations resolves the presence-baseline from the latest accepted presence-release.
+  - Operations supplies the outcome-observation from external measurement systems.
+
+rules:
+  - Observed indicators are inputs, not Artifacts the Factory can declare achieved.
+
+gaps:
+  - GAP-003

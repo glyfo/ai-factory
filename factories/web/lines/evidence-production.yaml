@@ -1,0 +1,18 @@
+id: evidence-production
+version: 1.0.0
+
+input_artifacts:
+  - business-activity-record
+  - evidence-authorization
+  - brand-profile
+
+output_artifacts:
+  - evidence-asset
+
+stages:
+  - evidence.extract
+  - evidence.verify
+  - evidence.authorize
+  - evidence.compose
+  - evidence.review
+  - evidence.package

@@ -1,0 +1,20 @@
+id: release.verify
+version: 1.0.0
+objective: Verify that the published state equals the release candidate.
+
+input_artifacts:
+  - publication-record
+  - release-candidate
+
+output_artifacts:
+  - publication-verification
+
+execution:
+  mode: guided
+
+skills:
+  - web.auditing
+
+acceptance:
+  state-matches: The published state equals the release candidate.
+  availability-confirmed: Availability and discoverability are checked after publication and the results are recorded.

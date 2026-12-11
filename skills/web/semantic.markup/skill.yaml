@@ -1,0 +1,6 @@
+id: semantic.markup
+version: 1.0.0
+description: Structure public information so that people and AI systems can find, interpret and, where authorized, act on it.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

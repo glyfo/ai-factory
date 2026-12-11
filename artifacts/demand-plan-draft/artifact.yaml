@@ -1,0 +1,10 @@
+id: demand-plan-draft
+version: 1.0.0
+description: Proposed actions to develop qualified demand, each with a hypothesis, indicators and an observation period.
+format: json
+contract:
+  required_fields:
+    - actions
+    - hypotheses
+    - indicators
+    - observation_period

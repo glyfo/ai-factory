@@ -1,0 +1,10 @@
+id: agentic-readiness-report
+version: 1.0.0
+description: Rating of how well people and AI systems can discover, understand and act on a presence.
+format: json
+contract:
+  required_fields:
+    - discoverability
+    - understandability
+    - actionability
+    - findings
