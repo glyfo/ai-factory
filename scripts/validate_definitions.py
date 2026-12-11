@@ -124,7 +124,7 @@ def validate_value(value: object, schema: dict[str, Any], location: str, errors:
 
 
 def validate_shapes(root: Path, definitions: list[tuple[Path, dict[str, object]]], name: str, errors: list[str]) -> None:
-    schema = json.loads((root / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
     for path, definition in definitions:
         validate_value(definition, schema, relative(path, root), errors)
 
@@ -232,7 +232,8 @@ def check_version(root: Path, errors: list[str]) -> None:
 def validate(root: Path = ROOT) -> list[str]:
     """Return repository invariant violations for *root*."""
     errors: list[str] = []
-    check_version(root, errors)
+    if (root / "README.md").is_file():
+        check_version(root, errors)
     artifacts = load_yaml_files(root, "artifacts/**/artifact.yaml", errors)
     skills = load_yaml_files(root, "skills/**/skill.yaml", errors)
     factories = load_yaml_files(root, "factories/**/factory.yaml", errors)
@@ -247,8 +248,6 @@ def validate(root: Path = ROOT) -> list[str]:
     line_map = definition_map(lines, root, errors)
     stage_map = definition_map(stages, root, errors)
     artifact_ids, skill_ids = set(artifact_map), set(skill_map)
-    if not factory_map:
-        errors.append("No Factory definitions found")
 
     for factory_id, factory in factory_map.items():
         location = f"Factory '{factory_id}'"
@@ -324,8 +323,12 @@ def validate(root: Path = ROOT) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    arguments = sys.argv[1:] if argv is None else argv
-    errors = validate()
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    root = ROOT
+    if "--root" in arguments:
+        index = arguments.index("--root")
+        root = Path(arguments[index + 1]).resolve()
+    errors = validate(root)
     if errors:
         print("Definition validation failed:", file=sys.stderr)
         for error in errors:
@@ -333,8 +336,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if "--graph" in arguments:
         stage_errors: list[str] = []
-        stage_map = definition_map(load_yaml_files(ROOT, "factories/**/stages/*.yaml", stage_errors), ROOT, stage_errors)
-        for _, line in load_yaml_files(ROOT, "factories/**/lines/*.yaml", stage_errors):
+        stage_map = definition_map(load_yaml_files(root, "factories/**/stages/*.yaml", stage_errors), root, stage_errors)
+        for _, line in load_yaml_files(root, "factories/**/lines/*.yaml", stage_errors):
             print("\n".join(graph_lines(line, stage_map)))
         return 0
     print("Definition validation passed.")

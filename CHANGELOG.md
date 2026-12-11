@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.4
+
+The repository is now the specification alone. The definition format is unchanged.
+
+### Removed
+
+- The Media Factory and the Web Factory, with their Lines, Stages, Skills and Artifacts, and `docs/use-cases/`. They stay in git history and in the tags up to `v0.7.3`. Reference use cases and examples return in 0.8.0.
+
+### Changed
+
+- `docs/specification.md` is a clean normative document, with examples that equal the conformance fixture.
+- Tests run on `tests/fixtures/example/`, a minimal Factory, instead of a real Factory. A repository with no Factory is valid.
+- The validator accepts `--root <path>`, reads schemas from its own repository, and checks versions only when a `README.md` exists.
+- README and docs use neutral examples instead of Media Factory ids.
+
 ## 0.7.3
 
 The repository has one version. No definition, schema or rule changed.

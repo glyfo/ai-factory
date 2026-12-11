@@ -48,7 +48,7 @@ execution:
 
 ```yaml
 acceptance:
-  brand-consistency: The visual style follows the brand profile.
+  style-consistency: The plan follows the style guide.
   scene-completeness: Every scene states its subject, action, composition and duration.
 ```
 
@@ -100,7 +100,7 @@ execution:
 | `edit` | The person produces a corrected Artifact instance. It is a new instance. The original is kept. Acceptance applies to the corrected instance. |
 | Record | The Attempt records the role, the answer, and the reason. |
 
-While a gate waits, the Run stays `running` with a `wait_reason` from the [Operations contract](operations.md). The gate decides the result of its own Stage. Operations still decides whether the Run continues. Examples: `assets.review` in the Media Factory and `site.release` in the Web Factory.
+While a gate waits, the Run stays `running` with a `wait_reason` from the [Operations contract](operations.md). The gate decides the result of its own Stage. Operations still decides whether the Run continues.
 
 ## Attempt
 
@@ -165,8 +165,8 @@ Each criterion can declare who verifies it, keyed by criterion id.
 
 ```yaml
 verification:
-  brand-consistency: semantic
-  scene-approval: human
+  style-consistency: semantic
+  plan-approval: human
 ```
 
 | Source | Meaning |

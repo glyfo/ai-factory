@@ -1,0 +1,15 @@
+id: document-to-package
+version: 1.0.0
+
+input_artifacts:
+  - source-document
+  - style-guide
+
+output_artifacts:
+  - package
+
+stages:
+  - brief.extract
+  - plan.design
+  - plan.review
+  - package.build

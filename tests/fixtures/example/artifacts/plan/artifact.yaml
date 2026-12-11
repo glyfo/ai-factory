@@ -1,0 +1,7 @@
+id: plan
+version: 1.0.0
+description: Structure of a deliverable.
+format: json
+contract:
+  required_fields:
+    - content

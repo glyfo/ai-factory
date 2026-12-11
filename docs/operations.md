@@ -10,14 +10,14 @@ A Run is the operational record for one execution of a versioned Line. Its statu
 
 ```yaml
 id: run-001
-factory: media
-line: newsletter-to-video
+factory: example
+line: document-to-package
 line_version: 1.0.0
 status: running
-wait_reason: asset_approval
+wait_reason: plan_approval
 ```
 
-`wait_reason` is optional. Its value is `asset_approval`, `release_approval`, or `human_review` when the Run needs a person before it can continue. A waiting Run remains `running`. `done` and `failed` are the only terminal Run states.
+`wait_reason` is optional. Its value is an approval reason such as `plan_approval` or `release_approval`, or `human_review`, when the Run needs a person before it can continue. A waiting Run remains `running`. `done` and `failed` are the only terminal Run states.
 
 A Stage definition has no operational state. Its execution inside a Run moves from `pending` to `running`, then to `done` or `failed`. An unsuccessful attempt can retry while the recovery policy permits it. Operations records every attempt.
 
@@ -26,14 +26,14 @@ A Stage definition has no operational state. Its execution inside a Run moves fr
 An Artifact definition describes a reusable type and contract. An Artifact instance records one produced result.
 
 ```yaml
-id: video-blueprint-001
-type: video-blueprint
+id: plan-001
+type: plan
 type_version: 1.0.0
-location: artifacts://run-001/video-blueprint.json
+location: artifacts://run-001/plan.json
 produced_by:
-  factory_version: 0.1.0
-  line: newsletter-to-video
-  stage: video.blueprint.design
+  factory_version: 1.0.0
+  line: document-to-package
+  stage: plan.design
   run: run-001
 validation:
   status: passed
@@ -46,19 +46,19 @@ Validate instances against `schemas/artifact-instance.schema.json`. Store an imm
 Stages exchange Artifact instance references, never content. A Run carries the instance `id` and `location` of each Artifact. A consumer Stage resolves the location when it needs the content.
 
 - A reference is immutable. A changed result is a new instance, never an overwritten one. A human `edit` follows the same rule.
-- Run state and Attempts hold references and validation status, not Artifact content. A video and a small JSON file weigh the same in the Run.
+- Run state and Attempts hold references and validation status, not Artifact content. A large file and a small JSON file weigh the same in the Run.
 - A consumer accepts an instance only when its type, contract version, and validation status meet the consumer's requirements.
 
 ## Evidence records
 
-Evidence can record quality, cost, failures, benchmarks, and human feedback. Evidence a Stage produces, such as `quality-report`, is an Artifact in AI Factory Definition. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. It is not a Core Domain entity. `schemas/evidence.schema.json` gives Operations a consistent record format.
+Evidence can record quality, cost, failures, benchmarks, and human feedback. Evidence a Stage produces, such as a review report, is an Artifact in AI Factory Definition. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. It is not a Core Domain entity. `schemas/evidence.schema.json` gives Operations a consistent record format.
 
 ```yaml
-id: quality-report-001
-artifact: video-blueprint-001
+id: review-report-001
+artifact: plan-001
 kind: quality_report
 recorded_at: 2026-12-03T12:00:00Z
-location: artifacts://run-001/quality-report.json
+location: artifacts://run-001/review-report.json
 ```
 
 Use evidence to compare an implementation with a Stage's acceptance criteria. Promote a new definition only after the evidence supports its quality, security, and reliability requirements.
@@ -67,9 +67,9 @@ Use evidence to compare an implementation with a Stage's acceptance criteria. Pr
 
 A Skill can use deterministic validation, semantic evaluation, human review, or a combination of these capabilities. The capability produces evidence. It does not add an entity to AI Factory Definition and does not change Run or Stage-execution state.
 
-For example, `quality.evaluate` produces a `quality-report` Artifact. It can combine measurable checks with semantic judgments about source fidelity, brand consistency, or scene suitability. Factory Operations applies the Stage acceptance criteria and recovery policy to the report. Operations alone decides whether a Stage execution or Run continues, retries, completes, or fails.
+For example, a quality-assessment Skill produces a report Artifact. It can combine measurable checks with semantic judgments about source fidelity or style consistency. Factory Operations applies the Stage acceptance criteria and recovery policy to the report. Operations alone decides whether a Stage execution or Run continues, retries, completes, or fails.
 
-| Quality-report result | Operations action | Stage execution | Run |
+| Report result | Operations action | Stage execution | Run |
 | --- | --- | --- | --- |
 | `passed` | Accept the report. | `done` | Continue or become `done` after all required Stages finish. |
 | `failed`, recoverable | Retry the Stage. | `running` | `running` |

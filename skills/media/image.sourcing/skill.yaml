@@ -1,6 +1,0 @@
-id: image.sourcing
-version: 0.2.0
-description: Generate or select images and record their source and rights.
-implementation:
-  type: hybrid
-  entrypoint: SKILL.md

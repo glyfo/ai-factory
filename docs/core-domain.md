@@ -28,7 +28,7 @@ Definitions use semantic versions. A contract change that can break a consumer o
 
 A Line lists its Stages. The production graph follows from the Artifacts each Stage consumes and produces. The validator rejects inputs with no provider or more than one, and cycles. Sequential, parallel and convergent work are shapes of that graph.
 
-A Line cannot receive and produce the same Artifact type, because consumers would have two providers. Model a new version of an Artifact the Line receives as a distinct type, as in the [website use case](use-cases/website.md).
+A Line cannot receive and produce the same Artifact type, because consumers would have two providers. Model a new version of an Artifact the Line receives as a distinct type.
 
 Artifact contracts provide the boundary between Lines and Factories. A consumer checks type, contract version, validation status, freshness, permissions, and its own acceptance requirements before reuse.
 
@@ -42,7 +42,7 @@ Use frontier intelligence for discovery and open problems. Use specialized model
 
 Factory Engineering discovers production methods, compares alternatives, validates results, codifies knowledge, and releases approved definitions. Factory Operations runs approved definitions. Factory Evolution uses production evidence to improve a future definition.
 
-Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence a Stage produces is an Artifact, for example `quality-report`. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. A Run and its attempts are Factory Operations records that preserve provenance without expanding AI Factory Definition.
+Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence a Stage produces is an Artifact, for example a quality report. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. A Run and its attempts are Factory Operations records that preserve provenance without expanding AI Factory Definition.
 
 ## Boundaries
 

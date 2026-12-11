@@ -1,0 +1,7 @@
+id: approved-plan
+version: 1.0.0
+description: Plan approved by a reviewing role.
+format: json
+contract:
+  required_fields:
+    - content

@@ -1,0 +1,6 @@
+id: outline.structure
+version: 1.0.0
+description: Arrange points into an ordered outline with one idea per section.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

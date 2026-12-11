@@ -1,0 +1,7 @@
+id: style-guide
+version: 1.0.0
+description: Rules for the form of a deliverable.
+format: json
+contract:
+  required_fields:
+    - content

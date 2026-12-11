@@ -1,6 +1,0 @@
-id: keyframe.selection
-version: 0.2.0
-description: Choose or produce one representative still from a video.
-implementation:
-  type: hybrid
-  entrypoint: SKILL.md

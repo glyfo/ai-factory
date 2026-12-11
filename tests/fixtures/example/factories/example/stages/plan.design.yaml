@@ -1,0 +1,20 @@
+id: plan.design
+version: 1.0.0
+objective: Design the structure of a deliverable from a brief and a style guide.
+
+input_artifacts:
+  - brief
+  - style-guide
+
+output_artifacts:
+  - plan
+
+execution:
+  mode: adaptive
+
+skills:
+  - outline.structure
+
+acceptance:
+  brief-coverage: Every section of the plan traces to a point in the brief.
+  style-consistency: The plan follows the style guide.

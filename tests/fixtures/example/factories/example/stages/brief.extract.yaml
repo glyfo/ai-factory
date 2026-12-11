@@ -1,0 +1,18 @@
+id: brief.extract
+version: 1.0.0
+objective: Extract the key points of a source document into a brief.
+
+input_artifacts:
+  - source-document
+
+output_artifacts:
+  - brief
+
+execution:
+  mode: guided
+
+skills:
+  - text.extract
+
+acceptance:
+  source-coverage: Every key point of the document appears in the brief with a source reference.

@@ -1,0 +1,7 @@
+id: package
+version: 1.0.0
+description: Final deliverable with its manifest.
+format: directory
+contract:
+  required_fields:
+    - content

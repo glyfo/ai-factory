@@ -1,0 +1,16 @@
+id: plan.review
+version: 1.0.0
+objective: Record the approval of a plan by a reviewing role.
+
+input_artifacts:
+  - plan
+
+output_artifacts:
+  - approved-plan
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision on the plan is recorded with the reviewing role.

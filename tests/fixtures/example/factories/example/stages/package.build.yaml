@@ -1,0 +1,18 @@
+id: package.build
+version: 1.0.0
+objective: Assemble the deliverable and its manifest from an approved plan and its brief.
+
+input_artifacts:
+  - brief
+  - approved-plan
+
+output_artifacts:
+  - package
+
+execution:
+  mode: deterministic
+  executor: logic
+
+acceptance:
+  package-complete: The package contains every section of the approved plan and a manifest.
+  manifest-traceable: The manifest references the approval of the plan.

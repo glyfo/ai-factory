@@ -1,0 +1,7 @@
+id: source-document
+version: 1.0.0
+description: Document that a Line receives.
+format: text
+contract:
+  required_fields:
+    - content

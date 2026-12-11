@@ -1,6 +1,0 @@
-id: web.auditing
-version: 0.1.0
-description: Check a website for accessibility, performance, search visibility and broken links.
-implementation:
-  type: instructional
-  entrypoint: SKILL.md

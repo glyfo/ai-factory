@@ -1,6 +1,0 @@
-id: story.structure
-version: 0.2.0
-description: Structure content into beats with a beginning, development and close, each mapped to a source point.
-implementation:
-  type: instructional
-  entrypoint: SKILL.md

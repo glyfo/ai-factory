@@ -1,0 +1,7 @@
+id: brief
+version: 1.0.0
+description: Key points extracted from a source document.
+format: json
+contract:
+  required_fields:
+    - content

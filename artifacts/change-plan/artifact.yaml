@@ -1,9 +1,0 @@
-id: change-plan
-version: 1.0.0
-description: Planned edits to a published website: affected pages and checks to repeat.
-format: json
-contract:
-  required_fields:
-    - affected_pages
-    - edits
-    - checks

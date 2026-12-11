@@ -1,0 +1,8 @@
+id: example
+name: Example Factory
+version: 1.0.0
+purpose: Turn a source document into a reviewed package. Conformance fixture, not a use case.
+outputs:
+  - package
+lines:
+  - document-to-package

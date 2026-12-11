@@ -1,8 +1,0 @@
-id: site-content
-version: 1.0.0
-description: Approved copy and media references for every page of a site plan.
-format: json
-contract:
-  required_fields:
-    - pages
-    - metadata
