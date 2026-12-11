@@ -1,12 +1,26 @@
 # Changelog
 
-## 0.7.2
+## 0.7.3
 
-Documentation only. The definition format stays [v0.7.1](docs/specs/v0.7.1.md); no schema, validator, Stage, Skill or Artifact changed.
+The repository has one version. No definition, schema or rule changed.
+
+### Added
+
+- `VERSION` file. The validator checks that `VERSION`, `README.md`, `CHANGELOG.md` and `docs/specification.md` agree.
+- Tests that compare the graph and the Stage table in the specification with the definitions.
+- Release procedure in `CONTRIBUTING.md` and the specification (§17).
 
 ### Changed
 
-- `docs/specs/v0.7.1.md` is a normative document: implementer instructions, baseline notes and the work order are removed.
+- `docs/specs/v0.7.1.md` is now `docs/specification.md`. It has no version in its name and describes the current version.
+
+## 0.7.2
+
+Documentation only. The definition format stays [v0.7.1](docs/specification.md); no schema, validator, Stage, Skill or Artifact changed.
+
+### Changed
+
+- `docs/specification.md` is a normative document: implementer instructions, baseline notes and the work order are removed.
 - `docs/observability.md`: fixed a broken anchor, and marked the metrics that depend on proposed fields (`fallback`, `verification`) as proposed.
 - `README.md`: removed the composite package mention and a stray name.
 
@@ -16,7 +30,7 @@ Documentation only. The definition format stays [v0.7.1](docs/specs/v0.7.1.md); 
 
 ## 0.7.1
 
-0.7.0 was never released. This entry covers all changes since 0.6.0. The specification is [docs/specs/v0.7.1.md](docs/specs/v0.7.1.md).
+0.7.0 was never released. This entry covers all changes since 0.6.0. The specification is [docs/specification.md](docs/specification.md).
 
 ### Added
 

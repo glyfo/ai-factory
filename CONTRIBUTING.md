@@ -11,6 +11,12 @@
 - Keep model and provider names out of Stage contracts. Put runtime choices in an Operations implementation or its configuration.
 - Add or update a test when a change affects a contract, reference, dependency, or acceptance criterion.
 
+## Versions and releases
+
+The repository has one version, in `VERSION`. The specification, definitions, tooling and docs share it. Change `VERSION`, the `README.md` version line, the newest `CHANGELOG.md` heading and the `Version:` line in `docs/specification.md` in the same commit. The validator fails if they disagree.
+
+To release: merge to `main`, tag `v<VERSION>`, push the tag, and create a GitHub release with the changelog entry as notes. Never move or reuse a tag. Fix a mistake in a new patch version.
+
 ## Validate a change
 
 Run both commands before opening a pull request.

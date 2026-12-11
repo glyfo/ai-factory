@@ -205,9 +205,34 @@ def graph_lines(line: dict[str, object], stages: dict[str, dict[str, object]]) -
     return lines
 
 
+def check_version(root: Path, errors: list[str]) -> None:
+    """Check that every place that states the repository version agrees."""
+    version_file = root / "VERSION"
+    if not version_file.is_file():
+        errors.append("VERSION: missing")
+        return
+    version = version_file.read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        errors.append(f"VERSION: '{version}' is not MAJOR.MINOR.PATCH")
+        return
+    sources = (
+        ("README.md", rf"^Version {re.escape(version)}\.", "states a different version"),
+        ("docs/specification.md", rf"^Version: {re.escape(version)}$", "states a different version"),
+    )
+    for name, pattern, message in sources:
+        path = root / name
+        if not path.is_file() or not re.search(pattern, path.read_text(encoding="utf-8"), re.M):
+            errors.append(f"{name}: {message} than VERSION '{version}'")
+    changelog = root / "CHANGELOG.md"
+    newest = re.search(r"^## (\S+)", changelog.read_text(encoding="utf-8"), re.M) if changelog.is_file() else None
+    if not newest or newest.group(1) != version:
+        errors.append(f"CHANGELOG.md: newest entry is not VERSION '{version}'")
+
+
 def validate(root: Path = ROOT) -> list[str]:
     """Return repository invariant violations for *root*."""
     errors: list[str] = []
+    check_version(root, errors)
     artifacts = load_yaml_files(root, "artifacts/**/artifact.yaml", errors)
     skills = load_yaml_files(root, "skills/**/skill.yaml", errors)
     factories = load_yaml_files(root, "factories/**/factory.yaml", errors)

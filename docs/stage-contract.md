@@ -1,6 +1,6 @@
 # Stage contract
 
-Status: draft, version 1. Adopted in v0.7.1: `execution.executor` and the acceptance mapping. Everything under "Proposed extensions" is not in the schema. This reference defines how a Stage executes, how it uses Skills, and what Operations records about one attempt. It adds no entity to AI Factory Definition. It does not define a runtime, provider, protocol, or storage layout.
+Status: draft, version 1. Adopted in 0.7.1: `execution.executor` and the acceptance mapping. Everything under "Proposed extensions" is not in the schema. This reference defines how a Stage executes, how it uses Skills, and what Operations records about one attempt. It adds no entity to AI Factory Definition. It does not define a runtime, provider, protocol, or storage layout.
 
 ## Principle
 
@@ -216,7 +216,7 @@ exploratory (agent) → codifying → hybrid (logic + fallback) → deterministi
 
 ### Validation rules
 
-For the validator, when the fields are present. Rule 4 is implemented in v0.7.1.
+For the validator, when the fields are present. Rule 4 is implemented.
 
 1. `executor: agent` requires `model`. *(proposed)*
 2. `executor: logic` or `human` does not allow `model`. *(proposed)*

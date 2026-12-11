@@ -2,7 +2,7 @@
 
 **Transform intelligence into reusable production systems.**
 
-Version 0.7.2. Architecture specification. The definition format is [v0.7.1](docs/specs/v0.7.1.md).
+Version 0.7.3. Architecture specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, for example `v0.7.3`; `main` can be ahead of the latest release.
 
 AI Factory is an architecture for designing and evolving AI-powered production systems. It turns validated production knowledge into reusable definitions, contracts, and Skills.
 
@@ -425,8 +425,9 @@ ai-factory/
 ├── artifacts/       Artifact type definitions and contracts
 ├── schemas/         JSON Schema contracts for definitions and Operations records
 ├── docs/            Definition and Operations-contract references
-│   ├── specs/       Versioned specifications, starting at v0.7.1
+│   ├── specification.md   The normative specification
 │   └── use-cases/   Reference use cases
+├── VERSION          The single repository version
 ├── scripts/         Definition validator
 └── tests/           Validation tests
 ```

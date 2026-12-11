@@ -1,8 +1,10 @@
-# AI Factory v0.7.1 Specification
+# AI Factory Specification
 
-Repository: `glyfo/ai-factory`. Released as v0.7.1; release 0.7.2 changed documentation only. Location: `docs/specs/v0.7.1.md`.
+Version: 0.7.3
 
-This is the normative description of the v0.7.1 definition format. `CHANGELOG.md` lists the changes since 0.6.0. Version 0.7.0 was never released, so the repository goes from 0.6.0 to 0.7.1. Sections 5, 6, 12 and 14 also record the migration from 0.6.0.
+Repository: `glyfo/ai-factory`. This is the only specification file. It always describes the version in `VERSION`.
+
+This is the normative description of the definition format. The format was introduced in 0.7.1 and has not changed since. `CHANGELOG.md` lists the changes between versions. Version 0.7.0 was never released. Sections 5, 6, 12 and 14 also record the migration from 0.6.0.
 
 ## 0. Conventions
 
@@ -193,9 +195,9 @@ Git history keeps everything deleted here.
 
 In `docs/stage-contract.md`:
 
-- Mark `execution.executor` as adopted in v0.7.1 (§3).
+- Mark `execution.executor` as adopted in 0.7.1 (§3).
 - Mark `model`, `fallback`, `verification` and the structured `when` as **Proposed, not in the schema**. Keep their text. Move them under one heading "Proposed extensions".
-- Update every example to the v0.7.1 field names and the acceptance mapping. With the mapping, `verification` (when adopted) can key on criterion ids. Remove `schema-valid` from the examples.
+- Update every example to the field names in this document and the acceptance mapping. With the mapping, `verification` (when adopted) can key on criterion ids. Remove `schema-valid` from the examples.
 - Rename "Trace" to "Attempt" (§8).
 - Keep validation rule 4 (`deterministic` requires `logic`). Mark rules 1, 2, 3 and 5 as belonging to the proposed extensions.
 - Replace the Versioning table with the rule in §3, and keep the sentence that links to "Contracts and versions".
@@ -271,7 +273,7 @@ Implementation notes:
 
 ## 11. Deferred: cardinality
 
-Not implemented in v0.7.1, because no live Stage produces or consumes a collection: `asset-set` is one composite Artifact. Add to `docs/core-domain.md`, under "Open questions":
+Not implemented in this version, because no live Stage produces or consumes a collection: `asset-set` is one composite Artifact. Add to `docs/core-domain.md`, under "Open questions":
 
 > When a Line needs per-element execution (for example, one clip per scene with independent retries), adopt cardinality: an Artifact reference ending in `[]` is an ordered collection; a Stage that declares an input as one and receives a collection runs once per element, and its outputs are collected in order. At most one input can trigger repetition, a repeated Stage cannot declare collection outputs, an empty collection fails the Stage, and each execution has its own attempts and acceptance.
 
@@ -321,7 +323,7 @@ Note for local runs: the tests copy the repository, so a read-only checkout make
 
 ## 14. Documentation
 
-- `README.md`: version 0.7.1. Update Line, Stage, Skill and Artifact sections and examples to this document. Add the Stage and Skill table and test. Invariants, keeping fourteen:
+- `README.md`: states the version in `VERSION`. Update Line, Stage, Skill and Artifact sections and examples to this document. Add the Stage and Skill table and test. Invariants, keeping fourteen:
   - 1: "Every Factory declares a purpose and output Artifact types that its Lines produce."
   - 6: "Every Skill has a reusable responsibility independent of any single Stage, and its id never collides with a Stage id."
   - 8: "Production dependencies follow from the Artifacts each Stage consumes and produces."
@@ -330,7 +332,7 @@ Note for local runs: the tests copy the repository, so a read-only checkout make
 - `docs/observability.md`: §8.
 - `docs/operations.md`: §9, and update any example that references deleted Artifacts.
 - `CONTRIBUTING.md`: update any instruction that mentions `inputs`, `outputs`, `depends_on` or Skills with Stage ids.
-- `CHANGELOG.md`: create with a 0.7.1 entry. Added (from `eae421b`): production profile, video blueprint, asset review gate, quality evaluation, deliverables package, `--graph`. Changed: field renames, inferred graph, acceptance mapping, `execution.executor`, optional `skills` and `input_artifacts`, Skill renames, Attempt record name. Removed: `depends_on`, `when`, six Stages, six Artifacts, four Skills, the `newsletter` Factory output. Add one line: "0.7.0 was never released; this entry covers all changes since 0.6.0."
+- `CHANGELOG.md`: one entry per release, newest first. The 0.7.1 entry lists everything since 0.6.0.
 
 ## 15. Scope and use cases
 
@@ -359,13 +361,26 @@ Design rules the use case demonstrates:
 - `site.release` is a human gate. `site.build` is `deterministic` with `executor: logic`.
 - Parallelism (`content.write` and `design.define`) comes from the Artifacts. Per-page repetition would need cardinality (§11).
 
-## 17. Conformance
+## 17. Repository version
+
+The repository has one version. The specification, the definitions, the tooling and the documentation share it. There is no separate "format version", and no file name carries a version.
+
+- `VERSION` holds the version, as `MAJOR.MINOR.PATCH`. It is the single source of truth.
+- `README.md` states `Version <VERSION>.` near the top.
+- The newest `## <version>` heading in `CHANGELOG.md` equals `VERSION`.
+- This document has a line `Version: <VERSION>`.
+- The validator rejects a repository where any of these disagree.
+- A release is a tag `v<VERSION>` on `main`, a GitHub release with the changelog entry as notes, and nothing else. Never move or reuse a tag.
+- Bump the version in the same commit as the change that needs it. Format changes are minor, documentation and tooling fixes are patch.
+- Tests check that the graph in §4 and the Stage table in §12 equal the definitions, so this document cannot drift from the repository.
+
+## 18. Conformance
 
 - Validation and tests pass.
 - No definition uses `inputs`, `outputs`, `depends_on`, `when` or `schema-valid`.
-- No file outside `docs/specs/` and `CHANGELOG.md` mentions a deleted Stage, Artifact or Skill id: `storyboard`, `image` (as an Artifact), `motion-specification`, `video-clip`, `voice-audio`, `media-assets`, `motion.image`, `voice.generate`, `asset.review`.
+- No file outside `docs/specification.md` and `CHANGELOG.md` mentions a deleted Stage, Artifact or Skill id: `storyboard`, `image` (as an Artifact), `motion-specification`, `video-clip`, `voice-audio`, `media-assets`, `motion.image`, `voice.generate`, `asset.review`.
 - `--graph` output matches §4.
 - No Stage and Skill share an id. No Stage file is unused.
 - Every acceptance entry is an id with one sentence.
-- `README.md` and `CHANGELOG.md` state 0.7.1.
+- The version agrees across `VERSION`, `README.md`, `CHANGELOG.md` and this document (§17).
 - `requirements.txt` still declares no dependencies.

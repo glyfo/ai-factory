@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -98,6 +99,33 @@ class DefinitionValidationTests(unittest.TestCase):
         self.assertTrue(any("does not match required pattern" in error for error in errors))
         errors = self.mutate("factories/media/stages/video.render.yaml", "acceptance:\n  media-integrity: The video plays end to end.\n  delivery-format-valid: The video properties match the declared delivery format.\n", "acceptance:\n")
         self.assertTrue(any("acceptance" in error for error in errors))
+
+    def test_validator_rejects_a_version_that_disagrees_across_files(self) -> None:
+        errors = self.mutate("README.md", "Version 0.7.3.", "Version 0.7.2.")
+        self.assertTrue(any(error.startswith("README.md: states a different version") for error in errors))
+        errors = self.mutate("CHANGELOG.md", "## 0.7.3", "## 0.7.2")
+        self.assertTrue(any(error.startswith("CHANGELOG.md: newest entry") for error in errors))
+        errors = self.mutate("docs/specification.md", "Version: 0.7.3", "Version: 0.7.2")
+        self.assertTrue(any(error.startswith("docs/specification.md: states a different version") for error in errors))
+
+    def test_specification_graph_matches_the_definitions(self) -> None:
+        specification = (ROOT / "docs/specification.md").read_text(encoding="utf-8")
+        block = specification.split("Expected output for the current Line:\n\n```text\n", 1)[1].split("```", 1)[0]
+        result = subprocess.run([sys.executable, "scripts/validate_definitions.py", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
+        self.assertIn(block, result.stdout)
+
+    def test_specification_stage_table_matches_the_definitions(self) -> None:
+        specification = (ROOT / "docs/specification.md").read_text(encoding="utf-8")
+        section = specification.split("## 12. ", 1)[1].split("## 13. ", 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith("| `")]
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            cells = [cell.strip() for cell in row.strip("|").split("|")]
+            stage = VALIDATOR.parse_yaml((ROOT / f"factories/media/stages/{cells[0].strip('`')}.yaml").read_text(encoding="utf-8"))
+            skills = [] if cells[1] == "none" else re.findall(r"`([^`]+)`", cells[1])
+            self.assertEqual(stage.get("skills", []), skills, cells[0])
+            self.assertEqual(stage["execution"].get("executor"), cells[2].strip("`") or None, cells[0])
+            self.assertEqual(stage["acceptance"], dict(re.findall(r"`([a-z-]+)`: (.+?)(?= `[a-z-]+`: |$)", cells[3])), cells[0])
 
     def test_graph_prints_the_inferred_production_graph(self) -> None:
         result = subprocess.run([sys.executable, "scripts/validate_definitions.py", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
