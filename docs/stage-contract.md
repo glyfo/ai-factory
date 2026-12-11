@@ -1,6 +1,6 @@
 # Stage contract
 
-Status: draft, version 1. This reference defines how a Stage executes, how it uses Skills, and what Operations records about one attempt. It adds no entity to AI Factory Definition. It does not define a runtime, provider, protocol, or storage layout.
+Status: draft, version 1. Adopted in v0.7.1: `execution.executor` and the acceptance mapping. Everything under "Proposed extensions" is not in the schema. This reference defines how a Stage executes, how it uses Skills, and what Operations records about one attempt. It adds no entity to AI Factory Definition. It does not define a runtime, provider, protocol, or storage layout.
 
 ## Principle
 
@@ -14,31 +14,25 @@ Stage  →  executor (who acts)  →  skills (what it uses)
 
 | Term | Meaning |
 | --- | --- |
-| Stage | The contract. Declares objective, inputs, outputs, acceptance, executor, and Skills. |
+| Stage | The contract. Declares objective, input Artifacts, output Artifacts, acceptance, executor, and Skills. |
 | Executor | The role that acts in a Stage: `logic`, `agent`, or `human`. A role, not an entity. |
 | Skill | The reusable atom an executor uses. Passive: it never decides or advances a Stage. |
-| Trace | The ordered list of executors that acted in one attempt, with the attempt's verdict. |
+| Attempt | The ordered list of executors that acted in one attempt, with the attempt's verdict. |
 
 ## Executor
 
 ```yaml
 execution:
-  mode: adaptive
-  executor: agent
-  model: pinned-model-placeholder
-  fallback: human
-skills:
-  - evidence.patterns
+  mode: guided
+  executor: human
 ```
 
 | Field | Meaning | Values |
 | --- | --- | --- |
 | `mode` | How much freedom the executor has. | `exploratory`, `adaptive`, `guided`, `deterministic` |
 | `executor` | Who acts in the Stage. | `logic`, `agent`, `human` |
-| `model` | Pinned model for this Stage version. | Required when `executor` is `agent`. |
-| `fallback` | Who acts when the executor cannot cover the case or is not confident. | `agent`, `human` |
 
-All fields are optional. A Stage that declares none of them stays valid.
+`executor` is optional. A Stage that does not declare it stays valid.
 
 | Executor | Use |
 | --- | --- |
@@ -46,7 +40,19 @@ All fields are optional. A Stage that declares none of them stays valid.
 | `agent` | A model decides. Output can vary. |
 | `human` | A person decides, in a named role. |
 
-A hybrid Stage is `logic` with a `fallback`. It is not a separate executor.
+`mode: deterministic` with an `executor` requires `logic`.
+
+## Acceptance
+
+`acceptance` maps a criterion id to one sentence. The id is what Operations records. The sentence is what a person, model, or script evaluates.
+
+```yaml
+acceptance:
+  brand-consistency: The visual style follows the brand profile.
+  scene-completeness: Every scene states its subject, action, composition and duration.
+```
+
+Every output is always validated against its Artifact contract. Do not write that as a criterion.
 
 ## Executor and Skills
 
@@ -72,18 +78,93 @@ Rules:
 - A Skill never decides, and never advances or concludes a Stage.
 - Operations alone decides whether a Stage execution continues, retries, completes, or fails.
 - A tool an agent calls is an executable Skill. A Skill encapsulates any external API.
+- A Stage and a Skill never share an id. A Stage is a production step. A Skill is a capability.
 
-## Acceptance and verification
+## Human gate
 
-`acceptance` lists the criteria a result must meet. Each criterion can declare who verifies it in an optional `verification` mapping.
+A gate is not a new entity. It is a Stage whose `executor` is `human`.
 
 ```yaml
-acceptance:
-  - schema-valid
-  - brand-consistency
-  - scene-approval
+execution:
+  mode: guided
+  executor: human
+```
+
+| Aspect | Rule |
+| --- | --- |
+| Who | A role, never a person. The role comes from the Stage definition. |
+| What the person receives | The Stage's input Artifacts and its instructional Skills as a checklist, when it lists any. |
+| What the person can answer | `approve`, `reject`, or `edit`. |
+| `approve` | The result is accepted as produced. |
+| `reject` | The result is refused. Operations applies the recovery policy. |
+| `edit` | The person produces a corrected Artifact instance. It is a new instance. The original is kept. Acceptance applies to the corrected instance. |
+| Record | The Attempt records the role, the answer, and the reason. |
+
+While a gate waits, the Run stays `running` with a `wait_reason` from the [Operations contract](operations.md). The gate decides the result of its own Stage. Operations still decides whether the Run continues. Examples: `assets.review` in the Media Factory and `site.release` in the Web Factory.
+
+## Attempt
+
+An Attempt belongs to Factory Operations, not to the definition. One attempt has one Attempt record. A retry creates a new Attempt in the same Stage execution. "Trace" is reserved for the OpenTelemetry meaning: the record of a whole Run (see [Observability](observability.md#export)).
+
+```text
+Run
+ └─ Stage execution
+     └─ Attempt   (one attempt)
+         ├─ executor: logic    result: not_covered
+         ├─ executor: agent    result: review    confidence: 0.64    skills: policy.lookup
+         └─ executor: human    result: reject    reason: policy lapsed
+         verdict: accepted
+```
+
+Each executor entry records:
+
+| Field | Meaning |
+| --- | --- |
+| `executor` | Who acted: `logic`, `agent`, or `human`. |
+| `result` | What it produced, or `not_covered` when it could not resolve the case. |
+| `reason` | Why, when it applies. |
+| `confidence` | Only when the executor is `agent`. |
+| `skills` | The Skills it used. |
+
+An Attempt shows how much of an attempt was logic, agent, and human work. Run, Stage execution, and Attempt are Operations records. They follow the Run lifecycle in the [Operations contract](operations.md).
+
+## Versioning
+
+| Change | Version |
+| --- | --- |
+| Skills or execution (guidance), with the contract unchanged | Minor or patch |
+| A new criterion that previously accepted results still pass | Minor |
+| Input Artifacts, output Artifacts, or tightened acceptance | Major |
+
+This keeps the principle in [Contracts and versions](core-domain.md#contracts-and-versions): the contract tells a consumer what it receives, and the method behind it can change.
+
+## Proposed extensions
+
+Not in the schema or the validator. The text is kept as a design draft.
+
+### Model and fallback
+
+```yaml
+execution:
+  mode: adaptive
+  executor: agent
+  model: pinned-model-placeholder
+  fallback: human
+```
+
+| Field | Meaning | Values |
+| --- | --- | --- |
+| `model` | Pinned model for this Stage version. | Required when `executor` is `agent`. |
+| `fallback` | Who acts when the executor cannot cover the case or is not confident. | `agent`, `human` |
+
+A hybrid Stage is `logic` with a `fallback`. It is not a separate executor. The fallback is a second executor. It acts only when the first cannot cover the case, or when an agent's confidence is too low to accept. Operations records both executors in the Attempt. A fallback never changes the contract. The acceptance criteria apply to whichever executor produced the result. A gate can also be a Stage whose `fallback` is `human`.
+
+### Verification
+
+Each criterion can declare who verifies it, keyed by criterion id.
+
+```yaml
 verification:
-  schema-valid: deterministic
   brand-consistency: semantic
   scene-approval: human
 ```
@@ -94,14 +175,12 @@ verification:
 | `semantic` | A model judges. The verdict can vary and carries a confidence. |
 | `human` | A person judges, in a named role. |
 
-Rules:
+- Every key in `verification` is a criterion id in `acceptance`.
+- A criterion without an entry has an unspecified source.
+- The verification source is independent of the executor.
+- Operations records the verdict of each criterion with its source in the Attempt.
 
-- Every key in `verification` is a criterion listed in `acceptance`.
-- A criterion without an entry has an unspecified source. This keeps existing Stages valid.
-- The verification source is independent of the executor. An `agent` Stage can have a `deterministic` criterion.
-- Operations records the verdict of each criterion with its source in the Trace. A verdict without a source cannot be interpreted.
-
-## Conditional execution
+### Conditional execution
 
 A Stage can declare `when` to run only if a condition on an input Artifact holds. One condition, no combinations.
 
@@ -120,63 +199,9 @@ when:
 | `op` | `eq`, `ne`, `lt`, `lte`, `gt`, `gte`, or `exists`. |
 | `value` | A scalar. Omitted for `exists`. |
 
-A Stage whose `when` is false is skipped, not failed. Operations records the skip in the Run. A skipped Stage produces no Artifacts, so a consumer that needs its output must not depend on it unconditionally. No current Stage uses `when`. A free-text `when` is not executable and is replaced by this form.
+A Stage whose `when` is false is skipped, not failed. A skipped Stage produces no Artifacts, so a consumer that needs its output must not depend on it unconditionally. Combinations (`and`, `or`) and `in` with a list are out of scope, because the restricted definition format has no inline lists.
 
-## Human gate
-
-A gate is not a new entity. It is a Stage whose `executor` is `human`, or whose `fallback` is `human`.
-
-```yaml
-execution:
-  mode: guided
-  executor: human
-skills:
-  - release.review
-```
-
-| Aspect | Rule |
-| --- | --- |
-| Who | A role, never a person. The role comes from the Stage definition. |
-| What the person receives | The Stage's input Artifacts and its instructional Skills as a checklist. |
-| What the person can answer | `approve`, `reject`, or `edit`. |
-| `approve` | The result is accepted as produced. |
-| `reject` | The result is refused. Operations applies the recovery policy. |
-| `edit` | The person produces a corrected Artifact instance. It is a new instance. The original is kept. Acceptance applies to the corrected instance. |
-| Record | The Trace records the role, the answer, and the reason. |
-
-While a gate waits, the Run stays `running` with a `wait_reason` from the [Operations contract](operations.md). The gate decides the result of its own Stage. Operations still decides whether the Run continues.
-
-## Fallback
-
-The fallback is a second executor. It acts only when the first cannot cover the case, or when an agent's confidence is too low to accept. Operations records both executors in the Trace. A fallback never changes the contract. The acceptance criteria apply to whichever executor produced the result.
-
-## Trace
-
-A Trace belongs to Factory Operations, not to the definition. One attempt has one Trace. A retry creates a new Trace in the same Stage execution.
-
-```text
-Run
- └─ Stage execution
-     └─ Trace   (one attempt)
-         ├─ executor: logic    result: not_covered
-         ├─ executor: agent    result: review    confidence: 0.64    skills: policy.lookup
-         └─ executor: human    result: reject    reason: policy lapsed
-         verdict: accepted
-```
-
-Each Trace line records:
-
-| Field | Meaning |
-| --- | --- |
-| `executor` | Who acted: `logic`, `agent`, or `human`. |
-| `result` | What it produced, or `not_covered` when it could not resolve the case. |
-| `reason` | Why, when it applies. |
-| `confidence` | Only when the executor is `agent`. |
-| `skills` | The Skills it used. |
-
-A Trace shows how much of an attempt was logic, agent, and human work. Run, Stage execution, and Trace are Operations records. They follow the Run lifecycle in the [Operations contract](operations.md).
-
-## Maturity
+### Maturity
 
 A Stage matures when evidence supports a more deterministic executor.
 
@@ -187,32 +212,22 @@ exploratory (agent) → codifying → hybrid (logic + fallback) → deterministi
 - Maturity changes only through a new Stage version.
 - Moving from `executor: agent` to `executor: logic` with `fallback: agent` is a new Stage version.
 - When acceptance falls, the Stage returns to the previous step in a new version.
-- Traces are the evidence. A Trace that always ends in the fallback shows the first executor does not cover the cases.
+- Attempts are the evidence. An Attempt that always ends in the fallback shows the first executor does not cover the cases.
 
-## Versioning
+### Validation rules
 
-| Change | Version |
-| --- | --- |
-| Executor, model, fallback, or Skills, with inputs, outputs, and acceptance unchanged | Minor or patch |
-| Inputs, outputs, or acceptance criteria | Major |
+For the validator, when the fields are present. Rule 4 is implemented in v0.7.1.
 
-This keeps the principle in [Contracts and versions](core-domain.md#contracts-and-versions): the contract tells a consumer what it receives, and the method behind it can change.
-
-## Validation rules
-
-For the validator, when the fields are present:
-
-1. `executor: agent` requires `model`.
-2. `executor: logic` or `human` does not allow `model`.
-3. `fallback` differs from `executor`, and `human` has no fallback.
-4. `mode: deterministic` requires `executor: logic`.
-5. `executor: logic` requires at least one `executable` or `hybrid` Skill.
+1. `executor: agent` requires `model`. *(proposed)*
+2. `executor: logic` or `human` does not allow `model`. *(proposed)*
+3. `fallback` differs from `executor`, and `human` has no fallback. *(proposed)*
+4. `mode: deterministic` requires `executor: logic`. *(implemented)*
+5. `executor: logic` requires at least one `executable` or `hybrid` Skill. *(proposed)*
 
 ## Open points
 
-- `docs/core-domain.md` says the Stage contract does not expose the model. This draft treats `model` as execution configuration pinned by Stage version. That sentence needs a rewrite.
+- `docs/core-domain.md` previously said the Stage contract does not expose the model. `model` stays a proposal. If adopted, it is execution configuration pinned by Stage version.
 - Not in version 1: several resolvers per Stage, ordered resolution, confidence thresholds, a reliability target, observed determinism metrics, and a link to a generated implementation Artifact.
-- Schema changes are pending: `execution.executor`, `model`, `fallback`, the `verification` mapping, and `when` as an object instead of a string. The validator rules above are not implemented yet.
-- `when` allows one condition. Combinations (`and`, `or`) and `in` with a list are not in version 1, because the restricted definition format has no inline lists.
-- A human `edit` creates a new instance. Whether acceptance reruns on it, or the gate's `approve` covers it, is decided here as: acceptance reruns.
-- Trace storage, event format, and the three views (by Run, by Stage across Runs, by Artifact) belong to a separate observability reference.
+- Schema changes pending for the proposed extensions: `model`, `fallback`, `verification`, and `when` as an object.
+- A human `edit` creates a new instance. Whether acceptance reruns on it is decided here as: acceptance reruns.
+- Attempt storage, event format, and the three views (by Run, by Stage across Runs, by Artifact) belong to the [observability reference](observability.md).

@@ -1,0 +1,35 @@
+# Changelog
+
+## 0.7.1
+
+0.7.0 was never released. This entry covers all changes since 0.6.0. The specification is [docs/specs/v0.7.1.md](docs/specs/v0.7.1.md).
+
+### Added
+
+- Media Factory production design: production profile, video blueprint, asset review gate, quality evaluation, deliverables package.
+- `--graph` option in the validator, which prints the graph inferred from Artifacts.
+- Validator rules: single provider per input, unconsumed Line inputs, unproduced Factory outputs, unused Stage files, Stage and Skill id collisions.
+- `execution.executor` (`logic`, `agent`, `human`).
+- Web Factory use case: `website-production`, `website-maintenance` and `website-audit` Lines, with documentation in `docs/use-cases/website.md`.
+- OpenTelemetry mapping in `docs/observability.md`.
+
+### Changed
+
+- `inputs`/`outputs` renamed to `input_artifacts`/`output_artifacts` in Stages and Lines.
+- The production graph is inferred from Artifacts.
+- Acceptance is a mapping of criterion id to one sentence.
+- `skills` and `input_artifacts` are optional in Stages.
+- Seven Skills renamed: `narrative.design` to `story.structure`, `image.generate` to `image.sourcing`, `video.compose` to `scene.sequencing`, `video.render` to `media.encoding`, `thumbnail.generate` to `keyframe.selection`, `subtitles.generate` to `caption.timing`, `quality.evaluate` to `quality.assessment`.
+- The attempt record is named Attempt, not Trace. Trace means an OpenTelemetry trace.
+- Evidence wording: Artifact when a Stage produces it, Operations record otherwise.
+- Stage contract draft: `model`, `fallback`, `verification` and structured `when` are marked as proposed.
+- Media Factory 0.2.0, all Stages 1.1.0.
+
+### Removed
+
+- `depends_on` and `when` from Stages.
+- Six Stages: `narrative.design`, `storyboard.design`, `assets.generate`, `motion.generate`, `audio.generate`, `video.compose`.
+- Six Artifacts: `storyboard`, `image`, `motion-specification`, `video-clip`, `voice-audio`, `media-assets`.
+- Four Skills: `asset.review`, `deliverables.package`, `motion.image`, `voice.generate`.
+- `newsletter` from the Media Factory outputs.
+- The composite Artifact example.

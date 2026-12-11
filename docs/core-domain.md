@@ -20,13 +20,15 @@ Factory, Line, and Stage form the organizational hierarchy. Skills and Artifacts
 
 ## Contracts and versions
 
-A Stage contract declares its objective, inputs, outputs, execution mode, Skills, dependencies, and acceptance criteria. It can also declare its executor, fallback, and pinned model as execution configuration; see the [Stage contract](stage-contract.md). The contract tells a consumer what it receives. It does not expose the producer's reasoning, provider, or tool chain, and a consumer does not depend on the executor or model.
+A Stage has a contract and guidance. The **contract** is its objective, input Artifacts, output Artifacts, and acceptance criteria. Consumers depend on it. The **guidance** is its Skills and execution (mode and executor). An implementation can change the guidance while it meets the contract. See the [Stage contract](stage-contract.md). The contract tells a consumer what it receives. It does not expose the producer's reasoning, provider, or tool chain, and a consumer does not depend on the executor or model.
 
-Definitions use semantic versions. A backward-compatible change can use a minor or patch version. A contract change that a consumer cannot accept needs a new major version. Producers retain the type version, validation result, and provenance with each Artifact instance.
+Definitions use semantic versions. A contract change that can break a consumer or reject a previously accepted result is major (remove or change an input or output, tighten acceptance). A guidance change, or a new criterion that previously accepted results still pass, is minor. A wording change is patch. A change to the definition file format is covered by the specification version, not by definition versions. Producers retain the type version, validation result, and provenance with each Artifact instance.
 
 ## Composition
 
-A Line can express sequential, parallel, convergent, and conditional work. Stage `depends_on` links a Stage to its required predecessor Stages. A `when` value records an optional execution condition. The runtime evaluates `when`; the repository checks that dependencies resolve and form an acyclic graph.
+A Line lists its Stages. The production graph follows from the Artifacts each Stage consumes and produces. The validator rejects inputs with no provider or more than one, and cycles. Sequential, parallel and convergent work are shapes of that graph.
+
+A Line cannot receive and produce the same Artifact type, because consumers would have two providers. Model a new version of an Artifact the Line receives as a distinct type, as in the [website use case](use-cases/website.md).
 
 Artifact contracts provide the boundary between Lines and Factories. A consumer checks type, contract version, validation status, freshness, permissions, and its own acceptance requirements before reuse.
 
@@ -40,7 +42,7 @@ Use frontier intelligence for discovery and open problems. Use specialized model
 
 Factory Engineering discovers production methods, compares alternatives, validates results, codifies knowledge, and releases approved definitions. Factory Operations runs approved definitions. Factory Evolution uses production evidence to improve a future definition.
 
-Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence is an Artifact. A Run and its trace are Factory Operations records that preserve provenance without expanding AI Factory Definition.
+Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence a Stage produces is an Artifact, for example `quality-report`. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. A Run and its attempts are Factory Operations records that preserve provenance without expanding AI Factory Definition.
 
 ## Boundaries
 
@@ -55,11 +57,16 @@ Evidence can include quality reports, cost reports, failure reports, benchmarks,
 | Gate | Acceptance or release policy |
 | Task | Internal execution unit |
 | Run | Operational execution record |
-| Evidence | Artifact |
+| Evidence | Artifact when a Stage produces it; Operations record otherwise. |
 | Business output | Declared output Artifact |
 | Deliverable | Artifact used for delivery |
 | Workflow | Line execution structure |
 
 ## Invariants
 
-The fourteen invariants in the [README](../README.md#factory-specification-invariants) apply to every implementation. The repository validator checks definition shape, identifier uniqueness, reference resolution, explicit Stage dependencies, dependency cycles, upstream Artifact provenance, Line outputs, and Factory output declarations. Factory Operations must enforce Artifact compatibility, freshness, permissions, and instance provenance.
+The fourteen invariants in the [README](../README.md#factory-specification-invariants) apply to every implementation. The repository validator checks definition shape, identifier uniqueness, reference resolution, Artifact providers inferred from each Line, dependency cycles, unconsumed Line inputs, unused Stage files, Stage and Skill id collisions, Line outputs, and Factory output declarations. Factory Operations must enforce Artifact compatibility, freshness, permissions, and instance provenance.
+
+## Open questions
+
+- **Cardinality.** When a Line needs per-element execution (for example, one clip per scene with independent retries), adopt cardinality: an Artifact reference ending in `[]` is an ordered collection; a Stage that declares an input as one and receives a collection runs once per element, and its outputs are collected in order. At most one input can trigger repetition, a repeated Stage cannot declare collection outputs, an empty collection fails the Stage, and each execution has its own attempts and acceptance.
+- A Stage cannot appear twice in one Line.

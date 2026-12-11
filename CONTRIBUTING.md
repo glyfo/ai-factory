@@ -5,7 +5,9 @@
 - Keep IDs stable. A renamed ID needs an explicit migration for every consumer.
 - Use semantic versions for Factories, Lines, Stages, Skills, and Artifact types.
 - Define an Artifact before a Line or Stage references it.
-- Give every Stage an objective, inputs, outputs, execution mode, acceptance criteria, and any required dependencies.
+- Give every Stage an objective, output Artifacts, an execution mode, and acceptance criteria as an id and one sentence each. Declare input Artifacts instead of dependencies: the graph is inferred.
+- Name a Stage as a production step and a Skill as a capability. They never share an id.
+- Keep the repository a specification. Do not add runtime code, provider adapters, or generated Artifact instances.
 - Keep model and provider names out of Stage contracts. Put runtime choices in an Operations implementation or its configuration.
 - Add or update a test when a change affects a contract, reference, dependency, or acceptance criterion.
 

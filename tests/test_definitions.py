@@ -117,6 +117,33 @@ class DefinitionValidationTests(unittest.TestCase):
             "subtitles.generate", "deliverables.package",
         ])
 
+    def test_web_factory_connects_three_lines_through_artifacts(self) -> None:
+        result = subprocess.run([sys.executable, "scripts/validate_definitions.py", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for expected in (
+            "website-production 0.1.0\n",
+            "website-maintenance 0.1.0\n",
+            "website-audit 0.1.0\n",
+            "  site.build     <- site.plan, content.write, design.define\n",
+            "  change.propose  <- site.audit\n",
+        ):
+            self.assertIn(expected, result.stdout)
+
+    def test_web_lines_share_stages_and_artifacts(self) -> None:
+        lines = {
+            name: VALIDATOR.parse_yaml((ROOT / f"factories/web/lines/{name}.yaml").read_text(encoding="utf-8"))
+            for name in ("website-production", "website-maintenance", "website-audit")
+        }
+        self.assertTrue({"site.evaluate", "site.release"} <= set(lines["website-production"]["stages"]) & set(lines["website-maintenance"]["stages"]))
+        self.assertIn("change-request", lines["website-audit"]["output_artifacts"])
+        self.assertIn("change-request", lines["website-maintenance"]["input_artifacts"])
+        quality = VALIDATOR.parse_yaml((ROOT / "factories/web/stages/site.evaluate.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(quality["output_artifacts"], ["quality-report"])
+
+    def test_validator_requires_a_provider_for_the_maintenance_baseline(self) -> None:
+        errors = self.mutate("factories/web/lines/website-maintenance.yaml", "  - site-baseline\n", "  - site-release\n")
+        self.assertIn("Line 'website-maintenance': Stage 'change.plan' input Artifact 'site-baseline' has no Line input or upstream producer", errors)
+
     def test_premium_artifact_contracts_are_defined(self) -> None:
         for artifact_id in (
             "production-profile", "video-blueprint", "asset-set", "approved-asset-set",

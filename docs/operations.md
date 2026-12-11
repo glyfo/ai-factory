@@ -46,13 +46,12 @@ Validate instances against `schemas/artifact-instance.schema.json`. Store an imm
 Stages exchange Artifact instance references, never content. A Run carries the instance `id` and `location` of each Artifact. A consumer Stage resolves the location when it needs the content.
 
 - A reference is immutable. A changed result is a new instance, never an overwritten one. A human `edit` follows the same rule.
-- Run state and Traces hold references and validation status, not Artifact content. A video and a small JSON file weigh the same in the Run.
+- Run state and Attempts hold references and validation status, not Artifact content. A video and a small JSON file weigh the same in the Run.
 - A consumer accepts an instance only when its type, contract version, and validation status meet the consumer's requirements.
-- A skipped Stage, because its `when` was false, produces no instance.
 
 ## Evidence records
 
-Evidence can record quality, cost, failures, benchmarks, and human feedback. Evidence is an Artifact in AI Factory Definition. `schemas/evidence.schema.json` gives Operations a consistent record format.
+Evidence can record quality, cost, failures, benchmarks, and human feedback. Evidence a Stage produces, such as `quality-report`, is an Artifact in AI Factory Definition. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. It is not a Core Domain entity. `schemas/evidence.schema.json` gives Operations a consistent record format.
 
 ```yaml
 id: quality-report-001
