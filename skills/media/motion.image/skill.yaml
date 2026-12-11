@@ -1,6 +1,0 @@
-id: motion.image
-version: 0.1.0
-description: Animate a static image according to a motion specification.
-implementation:
-  type: instructional
-  entrypoint: SKILL.md

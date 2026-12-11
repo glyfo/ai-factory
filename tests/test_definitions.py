@@ -83,7 +83,7 @@ class DefinitionValidationTests(unittest.TestCase):
     def test_validator_rejects_a_missing_skill_entrypoint(self) -> None:
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)
-        path = repository / "skills/media/motion.image/SKILL.md"
+        path = repository / "skills/foundation/text.extract/SKILL.md"
         path.unlink()
         self.assertTrue(any("missing implementation entrypoint 'SKILL.md'" in error for error in VALIDATOR.validate(repository)))
 
