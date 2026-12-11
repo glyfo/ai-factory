@@ -1,0 +1,10 @@
+id: change-request
+version: 1.0.0
+description: Requested change to a published website, with its reason and scope.
+format: json
+contract:
+  required_fields:
+    - site_reference
+    - description
+    - reason
+    - scope

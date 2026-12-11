@@ -1,0 +1,14 @@
+id: website-audit
+version: 0.1.0
+
+input_artifacts:
+  - site-release
+  - brand-profile
+
+output_artifacts:
+  - site-audit-report
+  - change-request
+
+stages:
+  - site.audit
+  - change.propose

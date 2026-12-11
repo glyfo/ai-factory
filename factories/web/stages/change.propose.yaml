@@ -1,0 +1,19 @@
+id: change.propose
+version: 0.1.0
+objective: Turn audit findings into a change request for the published website.
+
+input_artifacts:
+  - site-audit-report
+
+output_artifacts:
+  - change-request
+
+execution:
+  mode: adaptive
+
+skills:
+  - change.analysis
+
+acceptance:
+  finding-traceability: Every requested change traces to at least one finding.
+  scope-stated: The request states the pages it affects.

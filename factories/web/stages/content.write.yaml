@@ -1,0 +1,22 @@
+id: content.write
+version: 0.1.0
+objective: Write the content of every page in a site plan.
+
+input_artifacts:
+  - site-plan
+  - brand-profile
+
+output_artifacts:
+  - site-content
+
+execution:
+  mode: adaptive
+
+skills:
+  - copy.writing
+  - brand.composition
+
+acceptance:
+  page-completeness: Every page in the site plan has content.
+  fact-support: Every factual claim traces to the company brief or is marked for confirmation.
+  tone-consistency: The copy follows the tone of the brand profile.

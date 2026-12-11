@@ -1,0 +1,20 @@
+id: site.audit
+version: 0.1.0
+objective: Audit a published website for accessibility, performance, search visibility and links.
+
+input_artifacts:
+  - site-release
+  - brand-profile
+
+output_artifacts:
+  - site-audit-report
+
+execution:
+  mode: guided
+
+skills:
+  - web.auditing
+
+acceptance:
+  audit-coverage: Every published page appears in the report.
+  finding-evidence: Every finding records its page, criterion and evidence.

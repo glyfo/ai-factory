@@ -1,0 +1,20 @@
+id: change.plan
+version: 0.1.0
+objective: Turn a change request into a plan of edits for a published website.
+
+input_artifacts:
+  - change-request
+  - site-baseline
+
+output_artifacts:
+  - change-plan
+
+execution:
+  mode: adaptive
+
+skills:
+  - change.analysis
+
+acceptance:
+  scope-stated: The plan lists every page and content item the change affects.
+  checks-listed: The plan lists the checks to repeat after the change.

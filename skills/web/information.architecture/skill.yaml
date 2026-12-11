@@ -1,0 +1,6 @@
+id: information.architecture
+version: 0.1.0
+description: Organize content and goals into pages and navigation that people can follow.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

@@ -1,0 +1,20 @@
+id: site.plan
+version: 0.1.0
+objective: Plan the pages and navigation of a website from a company brief.
+
+input_artifacts:
+  - company-brief
+  - brand-profile
+
+output_artifacts:
+  - site-plan
+
+execution:
+  mode: adaptive
+
+skills:
+  - information.architecture
+
+acceptance:
+  goal-coverage: Every website goal in the company brief is served by at least one page.
+  page-purpose: Every page states one purpose and one primary audience.

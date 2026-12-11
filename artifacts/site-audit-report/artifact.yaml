@@ -1,0 +1,9 @@
+id: site-audit-report
+version: 1.0.0
+description: Findings from an audit of a published website.
+format: json
+contract:
+  required_fields:
+    - site_reference
+    - findings
+    - severity_summary

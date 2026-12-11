@@ -1,0 +1,9 @@
+id: site-baseline
+version: 1.0.0
+description: Published website used as the starting point for a change.
+format: json
+contract:
+  required_fields:
+    - release_reference
+    - build_reference
+    - published_url

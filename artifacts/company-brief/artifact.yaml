@@ -1,0 +1,10 @@
+id: company-brief
+version: 1.0.0
+description: Validated description of a company, its audiences and the goals of its website.
+format: json
+contract:
+  required_fields:
+    - company
+    - audiences
+    - goals
+    - offerings

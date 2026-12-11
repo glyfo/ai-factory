@@ -1,0 +1,9 @@
+id: site-plan
+version: 1.0.0
+description: Structure of a website: pages, their purpose and navigation.
+format: json
+contract:
+  required_fields:
+    - pages
+    - navigation
+    - page_goals

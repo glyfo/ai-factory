@@ -1,0 +1,9 @@
+id: design-system
+version: 1.0.0
+description: Visual rules applied to a website: tokens, components and layout.
+format: json
+contract:
+  required_fields:
+    - tokens
+    - components
+    - layouts

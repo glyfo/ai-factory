@@ -1,0 +1,21 @@
+id: site.evaluate
+version: 0.1.0
+objective: Evaluate a website build for accessibility, performance, search visibility, links and brand consistency.
+
+input_artifacts:
+  - site-build
+  - brand-profile
+
+output_artifacts:
+  - quality-report
+
+execution:
+  mode: guided
+
+skills:
+  - quality.assessment
+  - web.auditing
+
+acceptance:
+  quality-policy-evaluated: Every check the quality policy requires appears in the report with its method, result and evidence.
+  brand-checked: The report records the brand consistency of every page.

@@ -1,0 +1,9 @@
+id: site-build
+version: 1.0.0
+description: Buildable website: source and generated output.
+format: json
+contract:
+  required_fields:
+    - source_reference
+    - output_reference
+    - pages

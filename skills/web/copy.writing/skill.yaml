@@ -1,0 +1,6 @@
+id: copy.writing
+version: 0.1.0
+description: Write and revise page copy that follows an approved tone and reflects only supported facts.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md
