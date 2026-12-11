@@ -2,7 +2,7 @@
 
 **Transform intelligence into reusable production systems.**
 
-Version 0.7.1. Architecture specification.
+Version 0.7.2. Architecture specification. The definition format is [v0.7.1](docs/specs/v0.7.1.md).
 
 AI Factory is an architecture for designing and evolving AI-powered production systems. It turns validated production knowledge into reusable definitions, contracts, and Skills.
 

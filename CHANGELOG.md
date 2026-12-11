@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.2
+
+Documentation only. The definition format stays [v0.7.1](docs/specs/v0.7.1.md); no schema, validator, Stage, Skill or Artifact changed.
+
+### Changed
+
+- `docs/specs/v0.7.1.md` is a normative document: implementer instructions, baseline notes and the work order are removed.
+- `docs/observability.md`: fixed a broken anchor, and marked the metrics that depend on proposed fields (`fallback`, `verification`) as proposed.
+- `README.md`: removed the composite package mention and a stray name.
+
+### Removed
+
+- `docs/evaluations/factory-composition-evaluation.md`, a temporary proposal that overlapped the Web Factory use case.
+
 ## 0.7.1
 
 0.7.0 was never released. This entry covers all changes since 0.6.0. The specification is [docs/specs/v0.7.1.md](docs/specs/v0.7.1.md).
