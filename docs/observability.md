@@ -37,7 +37,7 @@ A retry creates a new Attempt in the same Stage execution. Records are append-on
 | Run | Factory, Line, and their versions; status; `wait_reason`; input Artifact instances; start, end, total cost. |
 | Stage execution | Stage and version; status; number of attempts. |
 | Attempt | Attempt number; ordered executor entries; verdict per criterion with its source; the Artifact instances read and produced; start, end, cost, tokens. |
-| Executor entry | `executor`; `result` or `not_covered`; `reason`; `confidence` for an agent; Skills used; pinned model for an agent; role for a human. |
+| Executor entry | `executor`; `result` or `not_covered`; `reason`; `confidence` for an agent; Skills used; role for a human. |
 
 Records hold Artifact references, never content, as defined in [Artifact exchange](operations.md#artifact-exchange).
 
@@ -50,7 +50,7 @@ Feedback is a judgment about an Attempt or an Artifact instance. It is Evidence.
 | Target | An Attempt or an Artifact instance. |
 | Score or label | A value on a declared scale. |
 | Author | A role or an evaluator. Never a personal identity. |
-| Source | `deterministic`, `semantic`, or `human`, as in [Acceptance and verification](stage-contract.md#acceptance-and-verification). |
+| Source | `deterministic`, `semantic`, or `human`, as in [Verification](stage-contract.md#verification), which is a proposed extension. |
 | Comment | Optional text. |
 
 Feedback does not change a Run or Stage-execution state. Operations applies the acceptance criteria and recovery policy.
@@ -68,7 +68,7 @@ An implementation must be able to answer from the records alone. The presentatio
 | View | Question |
 | --- | --- |
 | By Run | What happened, in what order, who decided each part, and why did the Run advance, wait, retry, or fail? |
-| By Stage across Runs | For a Stage version: acceptance rate, which criteria fail, share of work by executor, fallback rate, cost, and duration. |
+| By Stage across Runs | For a Stage version: acceptance rate, which criteria fail, share of work by executor, cost, and duration. |
 | By Artifact | Backward lineage: which Stage, Run, inputs, and versions produced it. Forward lineage: which Stages consumed it. |
 
 ## Metrics from Attempts
@@ -77,8 +77,8 @@ An implementation must be able to answer from the records alone. The presentatio
 | --- | --- |
 | Acceptance rate | Share of attempts accepted, per Stage version. |
 | Executor share | Share of entries by `logic`, `agent`, and `human`. A rising `logic` share shows maturity. |
-| Fallback rate | Share of attempts where the first executor did not resolve the case. A high rate says the first executor does not cover the cases. |
-| Criterion failure | Which acceptance criterion fails most, with its verification source. |
+| Fallback rate | Only when `fallback` is adopted (proposed). Share of attempts where the first executor did not resolve the case. A high rate says the first executor does not cover the cases. |
+| Criterion failure | Which acceptance criterion fails most, with its verification source when `verification` is adopted (proposed). |
 | Cost and duration | Per attempt, Stage version, and Run. |
 
 ## Export

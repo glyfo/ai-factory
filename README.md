@@ -221,7 +221,7 @@ Test: *if it is replaced, does the accepted output of the Line change?* Yes: Sta
 
 ## Artifact
 
-An Artifact is any materialized production input or output. It can be a document, structured data, image, video, audio file, source code, dataset, model weight, report, package, composite package, or verifiable external reference.
+An Artifact is any materialized production input or output. It can be a document, structured data, image, video, audio file, source code, dataset, model weight, report, package, or verifiable external reference.
 
 ```yaml
 id: video-blueprint
@@ -368,7 +368,7 @@ A Skill can combine deterministic validation, semantic evaluation, and human rev
 
 For example, `quality.evaluate` can inspect a timeline with deterministic checks, assess source fidelity or brand consistency with semantic evaluation, and request human review when the selected policy requires it. The Skill produces a `quality-report` Artifact. Factory Operations uses that Artifact with the Stage acceptance criteria to continue, retry, or fail the Run.
 
-An evaluator cannot change a Run or Stage-execution state. Jev or another decision model can implement part of a Skill without becoming part of the Factory Specification.
+An evaluator cannot change a Run or Stage-execution state. A decision model can implement part of a Skill without becoming part of the Factory Specification.
 
 ## Principles
 
