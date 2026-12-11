@@ -1,5 +1,5 @@
 id: thumbnail.generate
-version: 0.1.0
+version: 1.0.0
 objective: Produce a promotional still image for a rendered video.
 inputs:
   - video

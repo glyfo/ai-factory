@@ -1,10 +1,10 @@
-# Core Domain reference
+# AI Factory Definition reference
 
 ## Scope
 
-AI Factory defines a production domain. It does not define a model provider, agent framework, runtime, orchestration engine, storage system, or deployment platform.
+AI Factory defines reusable production specifications. It does not define a model provider, agent framework, runtime, orchestration engine, storage system, or deployment platform.
 
-The Core Domain contains Factory, Line, Stage, Skill, and Artifact. A new entity needs a distinct responsibility that the existing five entities cannot represent.
+AI Factory Definition contains Factory, Line, Stage, Skill, and Artifact. Together, they form the Factory Specification model. A new entity needs a distinct responsibility that the existing five entities cannot represent.
 
 ## Entity responsibilities
 
@@ -20,7 +20,7 @@ Factory, Line, and Stage form the organizational hierarchy. Skills and Artifacts
 
 ## Contracts and versions
 
-A Stage contract declares its objective, inputs, outputs, execution mode, Skills, dependencies, and acceptance criteria. The contract tells a consumer what it receives. It does not expose the producer's reasoning, model, provider, or tool chain.
+A Stage contract declares its objective, inputs, outputs, execution mode, Skills, dependencies, and acceptance criteria. It can also declare its executor, fallback, and pinned model as execution configuration; see the [Stage contract](stage-contract.md). The contract tells a consumer what it receives. It does not expose the producer's reasoning, provider, or tool chain, and a consumer does not depend on the executor or model.
 
 Definitions use semantic versions. A backward-compatible change can use a minor or patch version. A contract change that a consumer cannot accept needs a new major version. Producers retain the type version, validation result, and provenance with each Artifact instance.
 
@@ -32,7 +32,7 @@ Artifact contracts provide the boundary between Lines and Factories. A consumer 
 
 ## Execution
 
-A Stage can move from exploratory work to adaptive, guided, or deterministic execution without changing its production responsibility. Use a new contract version only when its observable inputs or outputs become incompatible.
+A Stage can move from exploratory work to adaptive, guided, or deterministic execution without changing its production responsibility. Factory Evolution proposes that change as a new Stage version. Operations never changes the mode of an approved Stage during a Run. Use a new contract version only when its observable inputs or outputs become incompatible.
 
 Use frontier intelligence for discovery and open problems. Use specialized models, small models, scripts, APIs, or human review when they meet the measured requirements at lower cost. A Stage does not need to become deterministic.
 
@@ -40,7 +40,7 @@ Use frontier intelligence for discovery and open problems. Use specialized model
 
 Factory Engineering discovers production methods, compares alternatives, validates results, codifies knowledge, and releases approved definitions. Factory Operations runs approved definitions. Factory Evolution uses production evidence to improve a future definition.
 
-Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence is an Artifact. A run and its trace are operational records that preserve provenance without expanding the Core Domain.
+Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence is an Artifact. A Run and its trace are Factory Operations records that preserve provenance without expanding AI Factory Definition.
 
 ## Boundaries
 
@@ -51,7 +51,7 @@ Evidence can include quality reports, cost reports, failure reports, benchmarks,
 | Capability | Skill implementation |
 | Tool | Skill or execution dependency |
 | Contract | Artifact or Stage specification |
-| Evaluator | Acceptance mechanism |
+| Evaluator | Skill capability or Operations mechanism that produces acceptance evidence |
 | Gate | Acceptance or release policy |
 | Task | Internal execution unit |
 | Run | Operational execution record |
@@ -62,4 +62,4 @@ Evidence can include quality reports, cost reports, failure reports, benchmarks,
 
 ## Invariants
 
-The fourteen invariants in the [README](../README.md#domain-invariants) apply to every implementation. The repository validator checks definition shape, identifier uniqueness, reference resolution, explicit Stage dependencies, dependency cycles, Line outputs, and Factory output declarations. Runtime systems must enforce artifact compatibility, freshness, permissions, and instance provenance.
+The fourteen invariants in the [README](../README.md#factory-specification-invariants) apply to every implementation. The repository validator checks definition shape, identifier uniqueness, reference resolution, explicit Stage dependencies, dependency cycles, upstream Artifact provenance, Line outputs, and Factory output declarations. Factory Operations must enforce Artifact compatibility, freshness, permissions, and instance provenance.

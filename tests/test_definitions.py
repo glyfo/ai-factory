@@ -39,8 +39,39 @@ class DefinitionValidationTests(unittest.TestCase):
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)
         path = repository / "factories/media/stages/content.extract.yaml"
-        path.write_text(path.read_text(encoding="utf-8") + "\ndepends_on:\n  - narrative.design\n", encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8") + "\ndepends_on:\n  - video.blueprint.design\n", encoding="utf-8")
         self.assertIn("Line 'newsletter-to-video': Stage dependencies contain a cycle", VALIDATOR.validate(repository))
+
+    def test_validator_rejects_a_stage_input_without_an_upstream_producer(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        path = repository / "factories/media/stages/content.extract.yaml"
+        path.write_text(
+            path.read_text(encoding="utf-8").replace("  - newsletter\n", "  - video\n", 1),
+            encoding="utf-8",
+        )
+        self.assertIn(
+            "Line 'newsletter-to-video': Stage 'content.extract' input Artifact 'video' has no Line input or upstream producer",
+            VALIDATOR.validate(repository),
+        )
+
+    def test_newsletter_to_video_is_one_profile_driven_production_line(self) -> None:
+        line = VALIDATOR.parse_yaml((ROOT / "factories/media/lines/newsletter-to-video.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(line["version"], "1.0.0")
+        self.assertEqual(line["inputs"], ["newsletter", "brand-profile", "production-profile"])
+        self.assertEqual(line["outputs"], ["video", "thumbnail", "subtitles", "video-package"])
+        self.assertEqual(line["stages"], [
+            "content.extract", "video.blueprint.design", "assets.produce", "assets.review",
+            "timeline.compose", "quality.evaluate", "video.render", "thumbnail.generate",
+            "subtitles.generate", "deliverables.package",
+        ])
+
+    def test_premium_artifact_contracts_are_defined(self) -> None:
+        for artifact_id in (
+            "production-profile", "video-blueprint", "asset-set", "approved-asset-set",
+            "quality-report", "video-package",
+        ):
+            self.assertTrue((ROOT / "artifacts" / artifact_id / "artifact.yaml").is_file())
 
     def test_validator_rejects_a_missing_stage_objective(self) -> None:
         temporary_directory, repository = self.copy_repository()
@@ -52,9 +83,9 @@ class DefinitionValidationTests(unittest.TestCase):
     def test_validator_rejects_a_missing_skill_entrypoint(self) -> None:
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)
-        path = repository / "skills/media/motion.image/run.py"
+        path = repository / "skills/media/motion.image/SKILL.md"
         path.unlink()
-        self.assertTrue(any("missing implementation entrypoint 'run.py'" in error for error in VALIDATOR.validate(repository)))
+        self.assertTrue(any("missing implementation entrypoint 'SKILL.md'" in error for error in VALIDATOR.validate(repository)))
 
 
 if __name__ == "__main__":

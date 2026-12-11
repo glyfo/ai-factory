@@ -1,6 +1,6 @@
 # Reference material
 
-These sources guide implementation choices. They do not add Core Domain entities.
+These sources guide implementation choices. They do not add AI Factory Definition entities.
 
 | Topic | Resource | Use in AI Factory |
 | --- | --- | --- |

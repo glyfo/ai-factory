@@ -6,7 +6,7 @@
 - Use semantic versions for Factories, Lines, Stages, Skills, and Artifact types.
 - Define an Artifact before a Line or Stage references it.
 - Give every Stage an objective, inputs, outputs, execution mode, acceptance criteria, and any required dependencies.
-- Keep model and provider names out of Stage contracts. Put runtime choices in a Skill package or runtime configuration.
+- Keep model and provider names out of Stage contracts. Put runtime choices in an Operations implementation or its configuration.
 - Add or update a test when a change affects a contract, reference, dependency, or acceptance criterion.
 
 ## Validate a change

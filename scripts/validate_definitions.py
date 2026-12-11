@@ -162,6 +162,21 @@ def has_cycle(stage_ids: list[str], stages: dict[str, dict[str, object]]) -> boo
     return any(stage_id in stages and visit(stage_id) for stage_id in stage_ids)
 
 
+def upstream_stage_ids(stage_id: str, stages: dict[str, dict[str, object]]) -> set[str]:
+    """Return every transitive dependency of a Stage in one Line."""
+    upstream: set[str] = set()
+
+    def visit(current_stage_id: str) -> None:
+        for dependency in strings(stages[current_stage_id], "depends_on"):
+            if dependency not in stages or dependency in upstream:
+                continue
+            upstream.add(dependency)
+            visit(dependency)
+
+    visit(stage_id)
+    return upstream
+
+
 def validate(root: Path = ROOT) -> list[str]:
     """Return repository invariant violations for *root*."""
     errors: list[str] = []
@@ -214,6 +229,20 @@ def validate(root: Path = ROOT) -> list[str]:
         line_stage_map = {stage_id: stage_map[stage_id] for stage_id in line_stages if stage_id in stage_map}
         if has_cycle(line_stages, line_stage_map):
             errors.append(f"{location}: Stage dependencies contain a cycle")
+        line_inputs = set(strings(line, "inputs"))
+        for stage_id, stage in line_stage_map.items():
+            upstream_outputs = {
+                artifact_id
+                for upstream_stage_id in upstream_stage_ids(stage_id, line_stage_map)
+                for artifact_id in strings(line_stage_map[upstream_stage_id], "outputs")
+            }
+            available_inputs = line_inputs | upstream_outputs
+            for artifact_id in strings(stage, "inputs"):
+                if artifact_id not in available_inputs:
+                    errors.append(
+                        f"{location}: Stage '{stage_id}' input Artifact '{artifact_id}' "
+                        "has no Line input or upstream producer"
+                    )
 
     for stage_id, stage in stage_map.items():
         location = f"Stage '{stage_id}'"

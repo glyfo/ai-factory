@@ -2,9 +2,9 @@
 
 **Transform intelligence into reusable production systems.**
 
-Version 0.6.0. Architecture proposal.
+Version 0.7.0. Architecture specification.
 
-AI Factory is an architecture for designing, building, executing, and evolving AI-powered production systems. It uses advanced intelligence to discover a production method, turns validated knowledge into definitions and Skills, and runs known work with the least costly strategy that meets its requirements.
+AI Factory is an architecture for designing and evolving AI-powered production systems. It turns validated production knowledge into reusable definitions, contracts, and Skills.
 
 The architecture does not depend on a business domain, model provider, AI model, or execution runtime.
 
@@ -21,9 +21,9 @@ AI Factory Definition has five entities. Together, they describe what a Factory 
 | --- | --- | --- |
 | Factory | Organizes production around a purpose. | Media Factory |
 | Line | Coordinates Stages that produce Artifacts. | Newsletter to Video |
-| Stage | Transforms input Artifacts into output Artifacts. | Storyboard Design |
+| Stage | Transforms input Artifacts into output Artifacts. | Video Blueprint Design |
 | Skill | Packages reusable knowledge or execution. | `motion.image` |
-| Artifact | Materializes a production input or output. | `storyboard.json` |
+| Artifact | Materializes a production input or output. | `video-blueprint.json` |
 
 ```text
 Factory
@@ -86,7 +86,7 @@ pending → running
 An unsuccessful attempt can retry while the recovery policy permits it. The Stage execution becomes `failed` only when Operations cannot recover it. A Run becomes `done` only when every required Stage execution is `done`. A Run becomes `failed` when a required Stage execution cannot recover, or when its final release decision rejects the result.
 
 ```text
-Line: newsletter-to-video v0.1.0
+Line: newsletter-to-video v1.0.0
   ├── Run: run-001
   ├── Run: run-002
   └── Run: run-003
@@ -108,6 +108,7 @@ outputs:
   - video
   - thumbnail
   - subtitles
+  - video-package
 lines:
   - newsletter-to-video
 ```
@@ -120,52 +121,57 @@ A Line coordinates one or more Stages to produce declared Artifacts. It can run 
 
 ```yaml
 id: newsletter-to-video
-version: 0.1.0
+version: 1.0.0
 inputs:
   - newsletter
   - brand-profile
+  - production-profile
 outputs:
   - video
   - thumbnail
   - subtitles
+  - video-package
 stages:
   - content.extract
-  - narrative.design
-  - storyboard.design
-  - assets.generate
-  - motion.generate
-  - audio.generate
-  - video.compose
+  - video.blueprint.design
+  - assets.produce
+  - assets.review
+  - timeline.compose
+  - quality.evaluate
   - video.render
   - thumbnail.generate
   - subtitles.generate
+  - deliverables.package
 ```
 
 Stages declare `depends_on` for an explicit production graph. A Stage can declare `when` when an execution condition applies. The validator rejects dependencies outside the Line and dependency cycles.
 
 ## Stage
 
-A Stage is the unit of production transformation. It declares an objective, inputs, outputs, execution strategy, Skills, dependencies, and acceptance criteria.
+A Stage is the unit of production transformation. It declares an objective, inputs, outputs, execution mode, Skills, dependencies, and acceptance criteria.
 
 ```yaml
-id: storyboard.design
-version: 0.1.0
-objective: Transform a narrative and brand profile into visual scenes.
+id: video.blueprint.design
+version: 1.0.0
+objective: Create a narrative and video blueprint from a content brief and production profile.
 inputs:
-  - narrative
+  - content-brief
   - brand-profile
+  - production-profile
 outputs:
-  - storyboard
+  - narrative
+  - video-blueprint
 execution:
   mode: adaptive
 skills:
+  - narrative.design
   - visual.storytelling
   - brand.composition
 depends_on:
-  - narrative.design
+  - content.extract
 acceptance:
   - schema-valid
-  - narrative-consistency
+  - source-coverage
   - brand-consistency
   - scene-completeness
 ```
@@ -181,15 +187,15 @@ A Stage is not an agent. A frontier model, specialized model, small language mod
 
 ## Skill
 
-A Skill packages reusable instructions, knowledge, code, models, tools, examples, validations, or a combination of them. A Skill can be instructional, executable, or hybrid. A capability is not a separate AI Factory Definition entity. An executable capability belongs in, or is referenced by, a Skill.
+A Skill packages reusable instructions, knowledge, examples, validations, and an interface to any external capability it needs. A capability is not a separate AI Factory Definition entity. A runtime implements external tools, models, code, and provider configuration outside this repository.
 
 ```yaml
 id: motion.image
 version: 0.1.0
 description: Animate a static image according to a motion specification.
 implementation:
-  type: executable
-  entrypoint: run.py
+  type: instructional
+  entrypoint: SKILL.md
 ```
 
 A Stage owns a production result. A Skill enables work needed to produce that result. For example, `brand.composition` can support video, advertisement, presentation, and proposal Stages without knowing the complete Line.
@@ -199,17 +205,18 @@ A Stage owns a production result. A Skill enables work needed to produce that re
 An Artifact is any materialized production input or output. It can be a document, structured data, image, video, audio file, source code, dataset, model weight, report, package, composite package, or verifiable external reference.
 
 ```yaml
-id: storyboard
-version: 0.1.0
-description: Structured visual representation of a narrative.
+id: video-blueprint
+version: 1.0.0
+description: Structured production plan for a video.
 format: json
 contract:
   required_fields:
+    - narrative
     - scenes
-    - visual_style
+    - production_requirements
 ```
 
-Artifact definitions describe a reusable type and contract. Artifact instances represent a concrete result. The [operations reference](docs/operations.md) defines the instance and evidence record formats.
+Artifact definitions describe a reusable type and contract. Artifact instances represent a concrete result. The [Factory Operations contract](docs/operations.md) defines the instance and evidence record formats.
 
 An Artifact can act as an input, intermediate result, output, reference, or evidence. These are contextual roles. A newsletter can be the output of a research Line and the input of video, podcast, social, and evaluation Lines without changing its type.
 
@@ -246,40 +253,43 @@ Factories can also compose across domains. A Research Report can feed a Media Fa
 
 ## Reference production Line
 
-The Media Factory implements `newsletter-to-video` as a production graph.
+The Media Factory implements `newsletter-to-video` v1.0.0 as a production graph. Update this diagram whenever the Line definition changes.
 
-```text
-Newsletter
-    │
-content.extract
-    │
-Content Brief
-    │
-narrative.design
-    │
-Narrative
- ┌──┴───────────────────┐
- │                      │
-storyboard.design   audio.generate
- │                      │
-assets.generate         Voice Audio
- │
-image + motion specification
- │
-motion.generate
- │
-Video Clip
- └──────────┬───────────┘
-            │
-       video.compose
-            │
-         Timeline
-            │
-        video.render
-            │
-         Video
-        ┌───┴────┐
-thumbnail.generate  subtitles.generate
+```mermaid
+flowchart TD
+  Newsletter --> Extract[content.extract]
+  Extract --> Brief[Content Brief]
+  Brief --> Blueprint[video.blueprint.design]
+  Brand[Brand Profile] --> Blueprint
+  Profile[Production Profile] --> Blueprint
+  Blueprint --> Narrative[Narrative]
+  Blueprint --> VideoBlueprint[Video Blueprint]
+  VideoBlueprint --> Produce[assets.produce]
+  Brand --> Produce
+  Produce --> AssetSet[Asset Set]
+  AssetSet --> Review[assets.review]
+  Review --> ApprovedAssets[Approved Asset Set]
+  VideoBlueprint --> Compose[timeline.compose]
+  ApprovedAssets --> Compose
+  Compose --> Timeline
+  VideoBlueprint --> Quality[quality.evaluate]
+  ApprovedAssets --> Quality
+  Timeline --> Quality
+  Quality --> QualityReport[Quality Report]
+  Timeline --> Render[video.render]
+  QualityReport --> Render
+  Render --> Video
+  Video --> Thumbnail[thumbnail.generate]
+  Brand --> Thumbnail
+  Thumbnail --> ThumbnailArtifact[Thumbnail]
+  Video --> Subtitles[subtitles.generate]
+  Narrative --> Subtitles
+  Subtitles --> SubtitlesArtifact[Subtitles]
+  Video --> Package[deliverables.package]
+  ThumbnailArtifact --> Package
+  SubtitlesArtifact --> Package
+  QualityReport --> Package
+  Package --> VideoPackage[Video Package]
 ```
 
 The final video and each intermediate Artifact can feed another Line.
@@ -335,6 +345,14 @@ flowchart LR
   end
 ```
 
+## Semantic evaluation capabilities
+
+A Skill can combine deterministic validation, semantic evaluation, and human review when a Stage needs all three. These are implementation capabilities, not AI Factory Definition entities or new production primitives.
+
+For example, `quality.evaluate` can inspect a timeline with deterministic checks, assess source fidelity or brand consistency with semantic evaluation, and request human review when the selected policy requires it. The Skill produces a `quality-report` Artifact. Factory Operations uses that Artifact with the Stage acceptance criteria to continue, retry, or fail the Run.
+
+An evaluator cannot change a Run or Stage-execution state. Jev or another decision model can implement part of a Skill without becoming part of the Factory Specification.
+
 ## Principles
 
 - Start with the desired Artifact, then discover the required transformations and choose an execution strategy.
@@ -367,35 +385,34 @@ flowchart LR
 
 The [AI Factory Definition reference](docs/core-domain.md) defines the Factory Specification boundaries and versioning rules in more detail.
 
-## Implementation strategy
+## Adoption strategy
 
-Start with the Media Factory and validate production requirements before adding platform abstractions.
+Start with the Media Factory. Keep runtime implementation in a separate repository or package.
 
 | Phase | Objective |
 | --- | --- |
-| 01 | Define the five Factory Specification entities and their contracts. |
-| 02 | Implement and validate the Newsletter to Video Line. |
-| 03 | Build reusable native Skills. |
-| 04 | Evaluate Artifact contracts and Stage acceptance criteria. |
-| 05 | Compare execution strategies, quality, and cost. |
-| 06 | Use operations evidence to evolve production definitions. |
+| 01 | Define and validate Factory, Line, Stage, Skill, and Artifact contracts. |
+| 02 | Define the Factory Operations contract for Runs, attempts, Artifact instances, evidence, and release decisions. |
+| 03 | Have an Operations implementation record Stage executions and quality evidence. |
+| 04 | Add an evaluator only after a specific production need, its inputs, outputs, and calibration method are defined. |
+| 05 | Aggregate operational evidence in Factory Evolution and propose a new versioned Stage or Line definition. |
 
-The architecture and execution economics require experimental validation. Do not add a platform abstraction before a production requirement supports it.
+Operations never changes an approved definition during a Run. Factory Evolution proposes a new version from evidence. Factory Engineering validates and releases that version.
 
 ## Repository layout
 
 ```text
 ai-factory/
 ├── factories/       Factory, Line, and Stage definitions
-├── skills/          Reusable instructions and executable integrations
+├── skills/          Reusable Skill definitions and instructions
 ├── artifacts/       Artifact type definitions and contracts
-├── schemas/         JSON Schema contracts for definitions and operations records
-├── docs/            Domain, operations, reference, and planning documents
-├── scripts/         Local validation
+├── schemas/         JSON Schema contracts for definitions and Operations records
+├── docs/            Definition and Operations-contract references
+├── scripts/         Definition validator
 └── tests/           Validation tests
 ```
 
-Runtime infrastructure, orchestration, generated Artifact instances, and storage remain outside this repository. Each runtime can organize those concerns independently.
+This repository does not contain a runtime. It does not contain orchestration, model adapters, generated Artifact instances, Run storage, or provider configuration. A separate Factory Operations repository or package implements those concerns against these contracts.
 
 ## Validate the repository
 
@@ -407,10 +424,6 @@ python3 -m unittest discover -s tests -v
 ```
 
 To add a Factory, define its Artifact types, create the Factory and Line definitions, define their Stages and Skills, then run both checks. Read [the contribution guide](CONTRIBUTING.md) before opening a pull request.
-
-## Relationship with Atom
-
-AI Factory defines production. Atom can provide technical operations through a compatible Skill interface. A Skill can call Atom without making AI Factory Definition depend on Atom's internal architecture.
 
 ## References and license
 
