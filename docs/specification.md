@@ -4,7 +4,7 @@ Version: 0.7.5
 
 Repository: `glyfo/ai-factory`. This is the only specification file. It always describes the version in `VERSION`.
 
-This is the normative description of the definition format. The format was introduced in 0.7.1 and has not changed since. `CHANGELOG.md` lists the changes between versions. The repository contains the specification, schemas, a read-only validator, tests and reference use cases. The examples in this document are the conformance fixture in `tests/fixtures/example/`, and a test keeps them equal. The use cases are real Factories in `factories/` (§10).
+This is the normative description of the definition format. The definition format was introduced in 0.7.1 and has not changed since. Version 0.7.5 only added validator rules (§6). `CHANGELOG.md` lists the changes between versions. The repository contains the specification, schemas, a read-only validator, tests and reference use cases. The examples in this document are the conformance fixture in `tests/fixtures/example/`, and a test keeps them equal. The use cases are real Factories in `factories/` (§10).
 
 ## 0. Conventions
 

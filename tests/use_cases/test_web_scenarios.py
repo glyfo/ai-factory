@@ -79,7 +79,11 @@ class WebScenarioTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "scripts/validate_definitions.py", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         document = (ROOT / "docs/use-cases/web/graph.md").read_text(encoding="utf-8")
-        self.assertIn(result.stdout, document)
+        blocks = re.split(r"(?m)^(?=\S)", result.stdout)
+        web_blocks = [block for block in blocks if block.split(" ", 1)[0] in WEB["lines"]]
+        self.assertEqual(len(web_blocks), len(WEB["lines"]))
+        for block in web_blocks:
+            self.assertIn(block, document)
 
     def test_the_use_case_document_lists_every_scenario_with_its_class(self) -> None:
         document = (ROOT / "docs/use-cases/web.md").read_text(encoding="utf-8")

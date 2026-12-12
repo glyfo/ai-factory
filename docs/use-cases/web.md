@@ -37,6 +37,24 @@ Technical outputs such as a built site or a published page are means. The value 
 | Demand plans | `demand-development-plan` | Approved with indicators and an observation period. | Demand |
 | Assessments | `presence-assessment-report`, `authority-gap-report`, `agentic-readiness-report`, `outcome-evaluation`, `improvement-proposals` | Evidence for decisions. | All |
 
+The strategic digital assets the Factory supports, and where each one is produced.
+
+| Strategic digital asset | Artifact | Line |
+| --- | --- | --- |
+| Corporate identity and positioning | `positioning-statement`, `brand-profile` | `positioning-definition` |
+| Product and service representations | `presence-plan`, `presence-content` | `presence-development`, `presence-evolution` |
+| Solution and industry pages | `presence-plan`, `presence-content` | `presence-development`, `presence-evolution` |
+| Blog and editorial content | `knowledge-asset` | `knowledge-production` |
+| Research and specialized knowledge | `research-dossier`, `knowledge-asset` | `knowledge-production` |
+| Case studies and customer success stories | `evidence-asset` | `evidence-production` |
+| Verified testimonials and business outcomes | `evidence-asset` | `evidence-production` |
+| Methodologies and capability demonstrations | `knowledge-asset` for a methodology, `evidence-asset` for a demonstration | `knowledge-production`, `evidence-production` |
+| Landing pages and commercial experiences | `presence-plan` interactions, `demand-development-plan` | `presence-development`, `demand-development`, `presence-evolution` |
+| Documentation and structured business information | `presence-content` structured data | `presence-development`, `presence-evolution` |
+| Human and authorized agent interaction | `presence-plan` interactions, `agentic-readiness-report` | `presence-development`, `presence-assessment` |
+
+A presence without a plan for knowledge, evidence, authority and discoverability is not strategically complete, and `presence.plan` records each missing piece as an evidence gap or a discoverability plan. Missing evidence is a business gap and is never filled with a claim the facts do not support.
+
 The facts of the business (`business-strategy`, `capability-profile`, `business-activity-record`, `evidence-authorization`) and the observations (`market-signal`, `outcome-observation`) come from outside the Factory. The Factory never invents them.
 
 ## 4. Complete product lifecycle
