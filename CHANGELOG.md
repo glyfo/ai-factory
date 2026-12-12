@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.17
+
+AI Factory Core holds no implementation of the package format. No requirement, schema, validation rule or Factory definition changed.
+
+### Removed
+
+- `conformance/aifact.py`, the tool that read, validated, packed, unpacked and accepted packages, and the tests that ran it. Reading and producing packages is the work of an implementation, such as Atom, and not of Core. It stays in git history and in the tags `v0.7.15` and `v0.7.16`.
+
+### Changed
+
+- The requirements PKG-001 to PKG-014 are traced as `implementation`, except the ones that Core can check without a tool: the format and the layout of the example packages (PKG-001 to PKG-004), the contract of a Factory carried by an example (PKG-006) and the forms of origin (PKG-013). `spec/artifact-package.md` has a section on implementations that says what Core has and what it does not.
+- `conformance/tests/test_packages.py` checks the material Core owns: the example packages as fixtures (first entry, manifest schema, inventory digests, same files as the working directory), the origin schema, the contracts on their own and the schema subset of the validator.
+- The packaging determinism is no longer tested by Core. The examples stay as fixtures, and an implementation is expected to pack them to the same bytes.
+
+### Compatibility
+
+Documentation, tests and one removed script. Instances and packages written against 0.7.16 are unchanged. Anyone who ran `conformance/aifact.py` needs an implementation of the format instead.
+
 ## 0.7.16
 
 Closes the limits that 0.7.15 left open in the package tooling. No requirement and no validation rule changed, and no Factory definition changed.

@@ -1,6 +1,6 @@
 # Artifact package
 
-Status: explanatory. The requirements are PKG-001 to PKG-014 of the [Core Specification](specification.md#9-artifact-package), and the manifest has a schema, `schemas/aifact-manifest.schema.json`. The reference tool is `conformance/aifact.py`.
+Status: explanatory. The requirements are PKG-001 to PKG-014 of the [Core Specification](specification.md#9-artifact-package), and the manifest has a schema, `schemas/aifact-manifest.schema.json`. AI Factory Core holds no implementation of the format: see [Implementations](#implementations).
 
 An AIFact package carries one Artifact: its contract, its content and optional evidence, in a ZIP archive with the extension `.aifact`. It exists so that an Artifact can be made by one system and used by another without the first one being available, and without a Factory having produced it.
 
@@ -34,7 +34,7 @@ brand-note.aifact
   evidence/                   optional: records that are not trusted until verified
 ```
 
-The minimum is `mimetype`, `manifest.json`, `contract/artifact.yaml` and one file in `content/`. A working directory has the same layout without the `mimetype` file and without compression, so it can be edited and versioned in Git. `python3 conformance/aifact.py seal <directory>` writes the inventory, and `pack` and `unpack` convert between the two.
+The minimum is `mimetype`, `manifest.json`, `contract/artifact.yaml` and one file in `content/`. A working directory has the same layout without the `mimetype` file and without compression, so it can be edited and versioned in Git. An implementation writes the inventory of a working directory and converts it to a package and back.
 
 ## Manifest
 
@@ -67,14 +67,14 @@ The inventory lists every file except `mimetype` and `manifest.json`. The manife
 
 The content is in its native format. The contract states what a valid result is and not how it was made.
 
-| Pattern | Examples | Contract check by the reference tool |
+| Pattern | Examples | Contract check an implementation can make |
 | --- | --- | --- |
 | Structured | JSON, YAML, CSV, XML | JSON: `required_fields` of the contract and `contract/schema.json` |
 | Narrative | Markdown, plain text | Format only |
 | Hybrid | Markdown with frontmatter, Markdown with JSON beside it | The entrypoint |
 | Native binary and software | SVG, HTML, PDF, images, audio, video, source code | Format only |
 
-The tool evaluates a small subset of JSON Schema (`type` with string, integer, number, boolean, null, array and object, `required`, `properties`, `additionalProperties`, `items`, `enum`, `const`, `pattern`, `minLength`, `maxLength`, `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`, `oneOf`, `anyOf`, `allOf` and `not`). A keyword outside it is reported as not evaluated and is never passed silently. Semantic and quality requirements are acceptance, and a consumer evaluates them.
+The validator of Core, which reads definitions, evaluates a small subset of JSON Schema (`type` with string, integer, number, boolean, null, array and object, `required`, `properties`, `additionalProperties`, `items`, `enum`, `const`, `pattern`, `minLength`, `maxLength`, `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`, `oneOf`, `anyOf`, `allOf` and `not`). An implementation that evaluates less than the whole of JSON Schema has to report a keyword it does not evaluate and never pass it silently. Semantic and quality requirements are acceptance, and a consumer evaluates them.
 
 ## Validation layers
 
@@ -104,7 +104,7 @@ A valid package is not an accepted Artifact, an accepted Artifact does not show 
 
 ## Consumers
 
-A consumer needs the Artifact id, the contract version, where the content is, its integrity, its own acceptance requirements and the origin, and a package holds all of them. Compatibility is decided by id and major version, and a consumer can ask for a minimum version and for the origins it accepts. `python3 conformance/aifact.py accept <package> --id <id> --major <n>` shows the check. Reuse is decided the same way: a compatible, valid package is used before another one is produced.
+A consumer needs the Artifact id, the contract version, where the content is, its integrity, its own acceptance requirements and the origin, and a package holds all of them. Compatibility is decided by id and major version, and a consumer can ask for a minimum version and for the origins it accepts. Reuse is decided the same way: a compatible, valid package is used before another one is produced.
 
 ## Limits
 
@@ -115,7 +115,7 @@ A consumer needs the Artifact id, the contract version, where the content is, it
 | All entries | 512 MiB |
 | Compression ratio of an entry | 100 |
 
-A tool may lower them. The reference tool counts the bytes it reads, applies the limits to a directory as well as to an archive, and rejects the entry names, links and methods that PKG-009 lists. It writes entries stored, in path order, with a fixed date and fixed attributes, so the same content packs to the same bytes.
+An implementation may lower them. It counts the bytes it reads and not the sizes the archive declares, and it applies the limits to a directory as well as to an archive. To pack the same content to the same bytes, it writes entries stored, in path order, with a fixed date and fixed attributes (PKG-008).
 
 ## The extension
 
@@ -131,3 +131,7 @@ A tool may lower them. The reference tool counts the bytes it reads, applies the
 | EPUB and OpenDocument | ZIP with a leading `mimetype` | The same identification technique. |
 
 The mappings are informative. No other format is a dependency.
+
+## Implementations
+
+The format is defined here and implemented elsewhere. AI Factory Core has the requirements, the schemas, the validator of definitions and the example packages in `reference/packages/`, and it has no code that reads, validates, packs, unpacks or accepts a package. That belongs to an implementation, such as Atom, and the examples are the fixtures it can be tested with. The commands of an implementation are its own. An implementation is checked against the requirements PKG-001 to PKG-014 and against these fixtures, and a requirement that only an implementation can meet is traced as `implementation` in the [traceability](../conformance/traceability.md).

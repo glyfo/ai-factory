@@ -1,6 +1,6 @@
 # reference/packages/
 
-Example AIFact packages. Each one is a working directory and the `.aifact` file packed from it, and a test checks that the file is exactly what the directory packs to. They show the format, not a business: the content is neutral and invented.
+Example AIFact packages. Each one is a working directory and the `.aifact` file packed from it, and a test checks that the file holds the same files, with the digests of its inventory. They are fixtures for an implementation of the format and they show the format, not a business: the content is neutral and invented.
 
 | Package | Content | Origin | What it shows |
 | --- | --- | --- | --- |
@@ -14,8 +14,4 @@ Example AIFact packages. Each one is a working directory and the `.aifact` file 
 
 The two Factory packages carry the same contract as `reference/artifacts/`, and a test keeps them equal. Their instance record shows an origin, and the Run named in it is an example: no Run was executed.
 
-```text
-python3 conformance/aifact.py validate reference/packages/plain-note.aifact
-python3 conformance/aifact.py inspect reference/packages/plain-note.aifact
-python3 conformance/aifact.py accept reference/packages/business-strategy.aifact --id business-strategy --major 2
-```
+To read, validate, pack or accept a package, use an implementation of the format. Core has none: see [artifact-package.md](../../spec/artifact-package.md#implementations).
