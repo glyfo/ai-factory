@@ -84,11 +84,41 @@ def validate_value(value: object, schema: dict[str, Any], location: str, errors:
     if expected_type in types and not isinstance(value, types[expected_type]):
         errors.append(f"{location}: expected {expected_type}")
         return
+    numeric = isinstance(value, (int, float)) and not isinstance(value, bool)
     if expected_type == "integer" and (isinstance(value, bool) or not isinstance(value, int)):
         errors.append(f"{location}: expected integer")
         return
-    if isinstance(value, int) and not isinstance(value, bool) and value < schema.get("minimum", value):
-        errors.append(f"{location}: must be at least {schema['minimum']}")
+    if expected_type == "number" and not numeric:
+        errors.append(f"{location}: expected number")
+        return
+    if expected_type == "boolean" and not isinstance(value, bool):
+        errors.append(f"{location}: expected boolean")
+        return
+    if expected_type == "null" and value is not None:
+        errors.append(f"{location}: expected null")
+        return
+    if "const" in schema and (value != schema["const"] or type(value) is not type(schema["const"])):
+        errors.append(f"{location}: must be {schema['const']!r}")
+    if numeric:
+        if value < schema.get("minimum", value):
+            errors.append(f"{location}: must be at least {schema['minimum']}")
+        if value > schema.get("maximum", value):
+            errors.append(f"{location}: must be at most {schema['maximum']}")
+    for keyword, combine in (("allOf", all), ("anyOf", any)):
+        branches_for = schema.get(keyword)
+        if isinstance(branches_for, list):
+            results = []
+            for branch in branches_for:
+                branch_errors_for: list[str] = []
+                validate_value(value, branch, location, branch_errors_for)
+                results.append(not branch_errors_for)
+            if not combine(results):
+                errors.append(f"{location}: must match {'every' if keyword == 'allOf' else 'at least one'} of the allowed forms")
+    if isinstance(schema.get("not"), dict):
+        negated: list[str] = []
+        validate_value(value, schema["not"], location, negated)
+        if not negated:
+            errors.append(f"{location}: must not match the excluded form")
     branches = schema.get("oneOf")
     if isinstance(branches, list):
         matching = 0
@@ -101,6 +131,8 @@ def validate_value(value: object, schema: dict[str, Any], location: str, errors:
     if isinstance(value, str):
         if len(value) < schema.get("minLength", 0):
             errors.append(f"{location}: must not be empty")
+        if len(value) > schema.get("maxLength", len(value)):
+            errors.append(f"{location}: must be at most {schema['maxLength']} characters")
         pattern = schema.get("pattern")
         if pattern and not re.fullmatch(pattern, value):
             errors.append(f"{location}: does not match required pattern")
@@ -109,6 +141,10 @@ def validate_value(value: object, schema: dict[str, Any], location: str, errors:
     if isinstance(value, list):
         if len(value) < schema.get("minItems", 0):
             errors.append(f"{location}: must contain at least {schema['minItems']} item(s)")
+        if len(value) > schema.get("maxItems", len(value)):
+            errors.append(f"{location}: must contain at most {schema['maxItems']} item(s)")
+        if schema.get("uniqueItems") is True and len({json.dumps(item, sort_keys=True) for item in value}) != len(value):
+            errors.append(f"{location}: items must be unique")
         if isinstance(schema.get("items"), dict):
             for index, item in enumerate(value):
                 validate_value(item, schema["items"], f"{location}[{index}]", errors)

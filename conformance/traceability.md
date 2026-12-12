@@ -113,7 +113,7 @@ The validator and the tests also check rules that belong to this repository and 
 | The entry fields that a contract declares agree with its required fields. | `test_declared_entry_fields_agree_with_the_required_fields` |
 | Every example package equals its working directory, validates in every layer and covers every kind of content and origin. | `test_every_example_package_equals_its_working_directory_and_validates_in_every_layer`, `test_the_examples_cover_every_kind_of_content_and_every_origin` |
 | The producer of a package is not needed to consume it. | `test_the_producer_is_not_needed_for_the_package_to_be_consumed` |
-| The schema subset of the validator supports integers, minimums and alternatives. | `test_the_schema_subset_supports_integer_minimum_and_oneof` |
+| The schema subset of the validator supports integers, minimums and alternatives. | `test_the_schema_subset_supports_integer_minimum_and_oneof`, `test_the_schema_subset_supports_the_value_keywords_and_the_combinators` |
 | The command line of the package tool reports with exit codes. | `test_the_command_line_reports_failure_and_acceptance_with_exit_codes` |
 | Binary and composite content, unevaluated schema keywords and untrusted evidence are reported. | `test_binary_and_composite_content_is_supported_without_a_structure_check`, `test_schema_keywords_the_tool_does_not_evaluate_are_reported_and_never_passed_silently`, `test_evidence_inside_a_package_is_reported_and_not_trusted` |
 | The graph can be limited to one Factory. | `test_the_graph_can_be_limited_to_one_factory` |

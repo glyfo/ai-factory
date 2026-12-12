@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.16
+
+Closes the limits that 0.7.15 left open in the package tooling. No requirement and no validation rule changed, and no Factory definition changed.
+
+### Changed
+
+- **Schema subset.** The validator and the package tool evaluate more of JSON Schema: `number`, `boolean` and `null` types, `const`, `maximum`, `maxLength`, `maxItems`, `uniqueItems`, `anyOf`, `allOf` and `not`, besides the keywords of 0.7.15. A keyword outside the subset is still reported as not evaluated and never passed silently.
+- **CI runs on Linux and macOS.** The examples under `reference/packages/` are packed on one system and checked on the other, so the claim that the same content packs to the same bytes is tested on both.
+- The specification no longer names the repository in its header. It states only the version.
+
+### Not done
+
+- The name `.aifact` was searched in extension databases, PyPI, npm, GitHub and public trademark search results, and no use was found. The official trademark registers (USPTO, EUIPO and others) were not queried, so the name is not cleared. A formal search is a decision for whoever publishes the format.
+- The tool still evaluates a subset of JSON Schema, not all of it.
+
 ## 0.7.15
 
 Artifacts can be packaged and produced without a Factory. An Artifact is a unit of production that has a contract, and a Factory is one mechanism to produce it, not a prerequisite. No Factory definition, Line, Stage or Skill changed, and every existing Artifact instance is still valid.

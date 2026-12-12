@@ -424,6 +424,29 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("missing required field 'contract'", result.stderr)
 
+    def test_the_schema_subset_supports_the_value_keywords_and_the_combinators(self) -> None:
+        validate = AIFACT.VALIDATOR.validate_value
+        cases = [
+            ({"type": "number", "minimum": 0, "maximum": 1}, [0.5, 1, 0], [1.5, -1, "1", True]),
+            ({"type": "boolean"}, [True, False], [1, "true", None]),
+            ({"type": "null"}, [None], [0, ""]),
+            ({"const": "a"}, ["a"], ["b", 1]),
+            ({"type": "string", "maxLength": 3}, ["abc"], ["abcd"]),
+            ({"type": "array", "maxItems": 2, "uniqueItems": True}, [[1, 2], []], [[1, 1], [1, 2, 3]]),
+            ({"anyOf": [{"type": "string"}, {"type": "integer"}]}, ["a", 1], [None, 1.5]),
+            ({"allOf": [{"type": "string"}, {"minLength": 2}]}, ["ab"], ["a", 1]),
+            ({"not": {"type": "string"}}, [1, None], ["a"]),
+        ]
+        for schema, good, bad in cases:
+            for value in good:
+                errors: list[str] = []
+                validate(value, schema, "x", errors)
+                self.assertEqual(errors, [], (schema, value))
+            for value in bad:
+                errors = []
+                validate(value, schema, "x", errors)
+                self.assertTrue(errors, (schema, value))
+
     def test_the_schema_subset_supports_integer_minimum_and_oneof(self) -> None:
         schema = {"type": "object", "properties": {"n": {"type": "integer", "minimum": 1}, "v": {"oneOf": [{"type": "string", "pattern": "^a$"}, {"type": "string", "pattern": "^b$"}]}}}
         validate = AIFACT.VALIDATOR.validate_value

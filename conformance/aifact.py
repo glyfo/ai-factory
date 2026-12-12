@@ -48,7 +48,7 @@ NOT_EVALUATED = (
     ("operational", "needs a Factory Execution, and a package does not prove one"),
     ("business", "needs observed results"),
 )
-SCHEMA_KEYWORDS = {"$schema", "$id", "title", "description", "type", "required", "properties", "additionalProperties", "items", "enum", "pattern", "minLength", "minItems", "minProperties", "minimum", "oneOf", "propertyNames"}
+SCHEMA_KEYWORDS = {"$schema", "$id", "title", "description", "type", "required", "properties", "additionalProperties", "items", "enum", "pattern", "minLength", "minItems", "minProperties", "minimum", "maximum", "maxLength", "maxItems", "uniqueItems", "const", "oneOf", "anyOf", "allOf", "not", "propertyNames"}
 TEXT_MEDIA = {"application/json", "text/markdown", "text/plain", "text/csv", "application/yaml", "application/xml", "text/html", "image/svg+xml"}
 
 
@@ -307,7 +307,9 @@ def unsupported_keywords(schema: Any, found: set[str]) -> None:
                     unsupported_keywords(sub, found)
             elif key in ("items", "additionalProperties", "propertyNames"):
                 unsupported_keywords(value, found)
-            elif key == "oneOf" and isinstance(value, list):
+            elif key == "not":
+                unsupported_keywords(value, found)
+            elif key in ("oneOf", "anyOf", "allOf") and isinstance(value, list):
                 for sub in value:
                     unsupported_keywords(sub, found)
             elif key not in SCHEMA_KEYWORDS:

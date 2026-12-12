@@ -1,10 +1,10 @@
 # AI Factory Core Specification
 
-Version: 0.7.15
+Version: 0.7.16
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
-Repository: `glyfo/ai-factory`. `VERSION` is the version of Core, and this specification shares it. A Factory has its own version.
+`VERSION` is the version of Core, and this specification shares it. A Factory has its own version.
 
 ## Abstract
 

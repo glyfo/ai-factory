@@ -74,7 +74,7 @@ The content is in its native format. The contract states what a valid result is 
 | Hybrid | Markdown with frontmatter, Markdown with JSON beside it | The entrypoint |
 | Native binary and software | SVG, HTML, PDF, images, audio, video, source code | Format only |
 
-The tool evaluates a small subset of JSON Schema (`type`, `required`, `properties`, `additionalProperties`, `items`, `enum`, `pattern`, `minLength`, `minItems`, `minimum`, `oneOf`). A keyword outside it is reported as not evaluated and is never passed silently. Semantic and quality requirements are acceptance, and a consumer evaluates them.
+The tool evaluates a small subset of JSON Schema (`type` with string, integer, number, boolean, null, array and object, `required`, `properties`, `additionalProperties`, `items`, `enum`, `const`, `pattern`, `minLength`, `maxLength`, `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`, `oneOf`, `anyOf`, `allOf` and `not`). A keyword outside it is reported as not evaluated and is never passed silently. Semantic and quality requirements are acceptance, and a consumer evaluates them.
 
 ## Validation layers
 
