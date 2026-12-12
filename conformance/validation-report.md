@@ -20,39 +20,7 @@ These describe the architecture and its conformance framework. They do not depen
 
 ## Use case metrics
 
-These describe one use case each. They are not the size of AI Factory.
-
-### GTM Factory
-
-<!-- generated:usecase-gtm -->
-| Metric | Value |
-| --- | --- |
-| Lines | 2 |
-| Stages | 4 |
-| Skills | 2 |
-| Artifacts | 6 |
-| Human gates | 1 |
-| Production scenarios | 6 |
-| Scenarios classed representable | 5 |
-| Scenarios classed runtime-integration | 1 |
-| Scenarios classed outcome-evaluation | 0 |
-<!-- /generated:usecase-gtm -->
-
-### Web Factory
-
-<!-- generated:usecase-web -->
-| Metric | Value |
-| --- | --- |
-| Lines | 7 |
-| Stages | 38 |
-| Skills | 14 |
-| Artifacts | 47 |
-| Human gates | 7 |
-| Production scenarios | 22 |
-| Scenarios classed representable | 19 |
-| Scenarios classed runtime-integration | 2 |
-| Scenarios classed outcome-evaluation | 1 |
-<!-- /generated:usecase-web -->
+Each use case reports its own metrics, generated into its document, and they are not the size of AI Factory: [Web Factory](../reference/use-cases/web.md#web-factory-metrics) and [GTM Factory](../reference/use-cases/gtm.md#gtm-factory-metrics). They are not repeated here, so that a change to a Factory does not change this report.
 
 ## Tests by validation level
 
@@ -61,7 +29,7 @@ The number of tests defined in each file, counted from the source.
 <!-- generated:tests -->
 | Validation level | Tests defined | Tests |
 | --- | --- | --- |
-| Specification conformance | 33 | `conformance/tests/test_definitions.py` |
+| Specification conformance | 38 | `conformance/tests/test_definitions.py` |
 | Factory conformance | 12 | `conformance/tests/test_factories.py` |
 | Scenario representability | 12 | `conformance/tests/use_cases/test_scenarios.py` |
 | Runtime integration | 0 | none in this repository |
@@ -76,7 +44,7 @@ The result of running each group of tests with `python3 -m unittest discover -s 
 <!-- generated:executed -->
 | Validation level | Tests run | Result |
 | --- | --- | --- |
-| Specification conformance | 33 | passed |
+| Specification conformance | 38 | passed |
 | Factory conformance | 12 | passed |
 | Scenario representability | 12 | passed |
 | Runtime integration | 0 | not executed: needs a runtime or observed results |

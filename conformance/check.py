@@ -3,7 +3,7 @@
 
   python3 conformance/check.py
 
-Steps: validate the definitions, run the whole test suite (specification, Factory and
+Steps: validate the definitions, validate each Factory on its own, run the whole test suite (specification, Factory and
 scenario tests, and the consistency checks on the documents), then print the results by
 validation level. Fix the first failing step before the next one.
 """
@@ -18,8 +18,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
+FACTORIES = sorted(path.name for path in (ROOT / "reference" / "factories").iterdir() if path.is_dir())
+
 STEPS = (
     ("Definitions", [sys.executable, "conformance/validate_definitions.py"]),
+    *((f"Factory {factory} on its own", [sys.executable, "conformance/validate_definitions.py", "--factory", factory]) for factory in FACTORIES),
     ("Tests", [sys.executable, "-m", "unittest", "discover", "-s", "conformance/tests"]),
 )
 

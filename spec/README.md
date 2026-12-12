@@ -11,4 +11,4 @@ The AI Factory Core specification: what every AI Factory is defined with.
 | `schemas/` | The JSON Schema contracts. | Normative |
 | `references.md` | External material. | Reference |
 
-Start with `specification.md`. The [README](../README.md#documentation-map) says which document is authoritative for each rule. The repository has one version, in `VERSION`, and the specification shares it.
+Start with `specification.md`. The [README](../README.md#documentation-map) says which document is authoritative for each rule. `VERSION` is the version of Core, and the specification shares it.

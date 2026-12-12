@@ -154,7 +154,6 @@ def generated_blocks(execute: bool) -> dict[Path, dict[str, str]]:
     if execute:
         blocks[REPORT]["executed"] = render_executed()
     for factory_id, path in use_case_documents().items():
-        blocks[REPORT][f"usecase-{factory_id}"] = render_use_case(factory_id)
         blocks[path] = {f"usecase-{factory_id}": render_use_case(factory_id)}
     return blocks
 

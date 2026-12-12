@@ -233,16 +233,52 @@ def check_version(root: Path, errors: list[str]) -> None:
         errors.append(f"CHANGELOG.md: newest entry is not VERSION '{version}'")
 
 
-def validate(root: Path = ROOT) -> list[str]:
-    """Return repository invariant violations for *root*."""
+Definitions = list[tuple[Path, dict[str, object]]]
+
+
+def restrict_to_factory(
+    factory_id: str, artifacts: Definitions, skills: Definitions, factories: Definitions, lines: Definitions, stages: Definitions
+) -> tuple[Definitions, Definitions, Definitions, Definitions, Definitions] | None:
+    """Keep one Factory and the Artifacts and Skills it refers to. Return None when the Factory does not exist."""
+    own = [(path, definition) for path, definition in factories if definition.get("id") == factory_id]
+    if not own:
+        return None
+    directory = own[0][0].parent
+    own_lines = [(path, definition) for path, definition in lines if path.parent.parent == directory]
+    own_stages = [(path, definition) for path, definition in stages if path.parent.parent == directory]
+    artifact_ids = set(strings(own[0][1], "outputs"))
+    for _, definition in own_lines + own_stages:
+        for field in ("input_artifacts", "output_artifacts"):
+            artifact_ids.update(strings(definition, field))
+    skill_ids = {skill for _, stage in own_stages for skill in strings(stage, "skills")}
+    return (
+        [(path, definition) for path, definition in artifacts if definition.get("id") in artifact_ids],
+        [(path, definition) for path, definition in skills if definition.get("id") in skill_ids],
+        own,
+        own_lines,
+        own_stages,
+    )
+
+
+def validate(root: Path = ROOT, factory: str | None = None) -> list[str]:
+    """Return repository invariant violations for *root*.
+
+    With *factory*, validate only that Factory and the Artifacts and Skills it refers to. The version
+    of Core is not checked in that mode.
+    """
     errors: list[str] = []
-    if (root / "README.md").is_file():
+    if factory is None and (root / "README.md").is_file():
         check_version(root, errors)
     artifacts = load_yaml_files(root, "reference/artifacts/**/artifact.yaml", errors)
     skills = load_yaml_files(root, "reference/skills/**/skill.yaml", errors)
     factories = load_yaml_files(root, "reference/factories/**/factory.yaml", errors)
     lines = load_yaml_files(root, "reference/factories/**/lines/*.yaml", errors)
     stages = load_yaml_files(root, "reference/factories/**/stages/*.yaml", errors)
+    if factory is not None:
+        restricted = restrict_to_factory(factory, artifacts, skills, factories, lines, stages)
+        if restricted is None:
+            return [f"Factory '{factory}': not found"]
+        artifacts, skills, factories, lines, stages = restricted
     for definitions, schema in ((artifacts, "artifact"), (skills, "skill"), (factories, "factory"), (lines, "line"), (stages, "stage")):
         validate_shapes(root, definitions, schema, errors)
 
@@ -343,13 +379,73 @@ def validate(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def consumers_report(root: Path, artifact_id: str) -> list[str]:
+    """Say who owns an Artifact, which Factory produces it and which Stages and Lines consume it.
+
+    The owner is the Factory that produces the Artifact. If no Factory produces it, the owner is the only
+    Factory that consumes it. If several Factories consume it and none produces it, the owner is undecided.
+    """
+    errors: list[str] = []
+    artifacts = definition_map(load_yaml_files(root, "reference/artifacts/**/artifact.yaml", errors), root, errors)
+    if artifact_id not in artifacts:
+        raise ValueError(f"Artifact '{artifact_id}': not found")
+    factory_of = {path.parent: definition.get("id") for path, definition in load_yaml_files(root, "reference/factories/**/factory.yaml", errors)}
+    produced: list[str] = []
+    consumed: list[str] = []
+    line_inputs: list[str] = []
+    for path, stage in load_yaml_files(root, "reference/factories/**/stages/*.yaml", errors):
+        owner = f"{factory_of.get(path.parent.parent, '?')} {stage.get('id')}"
+        if artifact_id in strings(stage, "output_artifacts"):
+            produced.append(owner)
+        if artifact_id in strings(stage, "input_artifacts"):
+            consumed.append(owner)
+    for path, line in load_yaml_files(root, "reference/factories/**/lines/*.yaml", errors):
+        if artifact_id in strings(line, "input_artifacts"):
+            line_inputs.append(f"{factory_of.get(path.parent.parent, '?')} {line.get('id')}")
+    producers = sorted({entry.split(" ")[0] for entry in produced})
+    consumers = sorted({entry.split(" ")[0] for entry in consumed + line_inputs})
+    if len(producers) == 1:
+        owner_text = f"{producers[0]} (the Factory that produces it)"
+    elif len(producers) > 1:
+        owner_text = "undecided (several Factories produce it)"
+    elif len(consumers) == 1:
+        owner_text = f"{consumers[0]} (the only Factory that consumes it)"
+    elif consumers:
+        owner_text = "undecided (several Factories consume it and none produces it)"
+    else:
+        owner_text = "none (no Factory uses it)"
+    return [
+        artifact_id,
+        f"  owner: {owner_text}",
+        f"  produced by: {', '.join(sorted(produced)) or 'no Stage'}",
+        f"  consumed by: {', '.join(sorted(consumed)) or 'no Stage'}",
+        f"  Line inputs: {', '.join(sorted(line_inputs)) or 'none'}",
+    ]
+
+
+def option(arguments: list[str], name: str) -> str | None:
+    if name not in arguments:
+        return None
+    index = arguments.index(name)
+    if index + 1 >= len(arguments):
+        raise SystemExit(f"{name} needs a value")
+    return arguments[index + 1]
+
+
 def main(argv: list[str] | None = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    root = ROOT
-    if "--root" in arguments:
-        index = arguments.index("--root")
-        root = Path(arguments[index + 1]).resolve()
-    errors = validate(root)
+    root_option = option(arguments, "--root")
+    root = Path(root_option).resolve() if root_option else ROOT
+    consumers = option(arguments, "--consumers")
+    if consumers is not None:
+        try:
+            print("\n".join(consumers_report(root, consumers)))
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 1
+        return 0
+    factory = option(arguments, "--factory")
+    errors = validate(root, factory)
     if errors:
         print("Definition validation failed:", file=sys.stderr)
         for error in errors:
@@ -358,8 +454,10 @@ def main(argv: list[str] | None = None) -> int:
     if "--graph" in arguments:
         stage_errors: list[str] = []
         stage_map = definition_map(load_yaml_files(root, "reference/factories/**/stages/*.yaml", stage_errors), root, stage_errors)
-        for _, line in load_yaml_files(root, "reference/factories/**/lines/*.yaml", stage_errors):
-            print("\n".join(graph_lines(line, stage_map)))
+        factory_dirs = {path.parent: definition.get("id") for path, definition in load_yaml_files(root, "reference/factories/**/factory.yaml", stage_errors)}
+        for path, line in load_yaml_files(root, "reference/factories/**/lines/*.yaml", stage_errors):
+            if factory is None or factory_dirs.get(path.parent.parent) == factory:
+                print("\n".join(graph_lines(line, stage_map)))
         return 0
     print("Definition validation passed.")
     return 0

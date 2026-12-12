@@ -17,5 +17,7 @@ The validation rules are in [the specification](../spec/specification.md#6-valid
 `python3 conformance/validate_definitions.py` prints `Definition validation passed.` or the errors, and exits with status 1 when there are errors.
 
 - `--graph` prints the inferred graph of every Line. Each line lists the providers of the Stage's inputs, without repeats: Stages first, in Line order, then Line inputs. Stage names are padded to the longest Stage name plus two spaces. If validation has errors, it prints them and no graph.
+- `--factory <id>` validates one Factory with the Artifacts and Skills it uses, apart from the others. With `--graph` it prints only that Factory's Lines. `check.py` runs it for every Factory.
+- `--consumers <artifact>` prints the owner of an Artifact contract, the Stages that produce it and the Stages and Lines that consume it.
 - `--root <path>` validates another repository layout, such as the fixture in `tests/fixtures/example/`.
-- It also checks that `VERSION`, `README.md`, `CHANGELOG.md` and the specification agree on the version.
+- It also checks that `VERSION`, `README.md`, `CHANGELOG.md` and the specification agree on the version of Core. That check is skipped with `--factory`.

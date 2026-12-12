@@ -4,11 +4,11 @@ Version: 0.7.12
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
-Repository: `glyfo/ai-factory`. The repository has one version, in `VERSION`, and this specification shares it.
+Repository: `glyfo/ai-factory`. `VERSION` is the version of Core, and this specification shares it. A Factory has its own version.
 
 ## Abstract
 
-AI Factory Core is the architecture that every AI Factory is defined with. An AI Factory, such as GTM, Media, Marketing, Web or Software, declares what a business wants produced as a Factory made of Lines, Stages, Skills and Artifacts. This specification defines the Factory Definition model and its file format, the validation rules that check it, the requirements an implementation must meet to execute Factories, and the way business meaning is related to production. It defines no engine. An engine implements it.
+AI Factory Core is the architecture that every AI Factory is defined with. An AI Factory, such as Business, GTM, Media, Web or Software, declares what a business wants produced as a Factory made of Lines, Stages, Skills and Artifacts. This specification defines the Factory Definition model and its file format, the validation rules that check it, the requirements an implementation must meet to execute Factories, and the way business meaning is related to production. It defines no engine. An engine implements it.
 
 ## 1. Introduction
 
@@ -46,7 +46,7 @@ The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. A requirement 
 | --- | --- |
 | AI Factory Core | The project and the architecture that every AI Factory is defined with: the three models, the definition format and the conformance framework. |
 | Core Specification | This document. It is the normative part of AI Factory Core. |
-| AI Factory | A production system defined with Core, for example GTM, Media, Marketing, Web or Software. |
+| AI Factory | A production system defined with Core, for example Business, GTM, Media, Web or Software. |
 | Factory definition | What an implementer writes to define an AI Factory: a Factory with its Lines, Stages, Skills and Artifacts. Each file is a definition. |
 | Engine | Software and people that execute AI Factories under the Operations contract. Also called an implementation. Core does not include one. |
 | Run | The operational record of one execution of a versioned Line. An Operations record, not a definition. |

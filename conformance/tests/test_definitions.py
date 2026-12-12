@@ -230,6 +230,45 @@ class DefinitionValidationTests(unittest.TestCase):
                     checked.append(name)
         self.assertEqual(sorted(checked), ["artifact-instance", "evidence"])
 
+    def test_a_factory_validates_on_its_own_with_the_definitions_it_uses(self) -> None:
+        factories = sorted(path.name for path in (ROOT / "reference/factories").iterdir() if path.is_dir())
+        self.assertTrue(factories)
+        for factory in factories:
+            self.assertEqual(VALIDATOR.validate(ROOT, factory=factory), [], factory)
+        self.assertEqual(VALIDATOR.validate(FIXTURE, factory="example"), [])
+
+    def test_a_broken_factory_does_not_stop_another_factory_from_validating(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        shutil.copytree(ROOT / "reference", repository / "reference", dirs_exist_ok=True)
+        path = repository / "reference/factories/web/stages/presence.plan.yaml"
+        path.write_text(path.read_text(encoding="utf-8").replace("objective:", "goal:", 1), encoding="utf-8")
+        self.assertEqual(VALIDATOR.validate(repository, factory="gtm"), [])
+        self.assertTrue(VALIDATOR.validate(repository, factory="web"))
+        self.assertTrue(VALIDATOR.validate(repository))
+
+    def test_an_unknown_factory_is_reported(self) -> None:
+        self.assertEqual(VALIDATOR.validate(ROOT, factory="nope"), ["Factory 'nope': not found"])
+
+    def test_the_graph_can_be_limited_to_one_factory(self) -> None:
+        result = subprocess.run([sys.executable, "conformance/validate_definitions.py", "--factory", "gtm", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("market-intelligence 1.0.0", result.stdout)
+        self.assertNotIn("presence-development", result.stdout)
+
+    def test_the_consumers_report_names_the_owner_the_producers_and_the_consumers(self) -> None:
+        def report(artifact: str) -> subprocess.CompletedProcess[str]:
+            return subprocess.run([sys.executable, "conformance/validate_definitions.py", "--consumers", artifact], cwd=ROOT, capture_output=True, text=True, check=False)
+
+        produced = report("positioning-statement")
+        self.assertEqual(produced.returncode, 0, produced.stderr)
+        self.assertIn("owner: gtm (the Factory that produces it)", produced.stdout)
+        self.assertIn("produced by: gtm positioning.approve", produced.stdout)
+        self.assertIn("web presence.plan", produced.stdout)
+        self.assertIn("owner: web (the only Factory that consumes it)", report("brand-profile").stdout)
+        self.assertIn("owner: undecided (several Factories consume it and none produces it)", report("business-strategy").stdout)
+        self.assertEqual(report("no-such-artifact").returncode, 1)
+
     def test_graph_prints_the_inferred_production_graph(self) -> None:
         result = self.graph()
         self.assertEqual(result.returncode, 0, result.stderr)
