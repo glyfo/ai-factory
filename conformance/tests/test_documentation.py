@@ -103,7 +103,8 @@ class DocumentationConsistencyTests(unittest.TestCase):
         self.assertEqual(metrics["Factory invariants"], 14)
         specification = read("spec/specification.md")
         rules = specification.split("## 6. Validation rules", 1)[1].split("## 7.", 1)[0]
-        self.assertEqual(metrics["Validator rules"], len(re.findall(r"^\| VAL-\d{3} \|", rules, re.M)))
+        # A rule that restates a DEF or VER requirement carries that identifier, so count every row of the table.
+        self.assertEqual(metrics["Validator rules"], len(re.findall(r"^\| (?:VAL|DEF|VER)-\d{3} \|", rules, re.M)))
         self.assertEqual(metrics["Definition schemas"], len(list((ROOT / "spec" / "schemas").glob("*.schema.json"))))
 
     def test_the_documentation_map_points_to_existing_documents(self) -> None:

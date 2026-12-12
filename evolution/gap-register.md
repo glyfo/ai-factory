@@ -27,6 +27,8 @@ A candidate is not a confirmed limitation. A gap is Confirmed only when a defini
 | [GAP-013](#gap-013) | Publication failure and partial external effects | Runtime Implementation | Runtime | Deferred to Operations or runtime | 0.8.0 |
 | [GAP-014](#gap-014) | Scenarios that need execution cannot be validated here | Conformance Framework | Runtime | Deferred to Operations or runtime | 0.8.0 |
 | [GAP-015](#gap-015) | A scheduling and event language in definitions | Factory Operations | Operations | Rejected | none |
+| [GAP-016](#gap-016) | Operations requirements have no conformance suite | Conformance Framework | Validation | Candidate | 0.8.0 |
+| [GAP-017](#gap-017) | One version couples the specification and the Reference Factories | Conformance Framework | Documentation | Candidate | 1.0.0 |
 
 ## GAP-001
 
@@ -312,3 +314,42 @@ workaround: Keep triggers in Operations.
 proposed_resolution: Rejected: no use case needs it in the definition.
 target_version: none
 ```
+
+## GAP-016
+
+```yaml
+gap_id: GAP-016
+title: Operations requirements have no conformance suite
+use_case: web
+scenario: WEB-16
+category: Validation
+scope: Conformance Framework
+status: Candidate
+requirement: An engine must be able to show that it meets the Operations contract.
+existing_rule: CONF-003 says no engine is verified in this repository.
+observed_limitation: Annex A verifies 11 requirements only by implementation, and nothing executable checks them.
+evidence: OPS-001 to OPS-006, OPS-008, OPS-009, OPS-011, OPS-012 and CONF-003 are marked implementation in Annex A.
+workaround: Report the Runtime integration level as not executed.
+proposed_resolution: An engine conformance suite in conformance/ made of Run fixtures and expected Operations records, one or more per OPS requirement, that an external engine runs and reports against. Core still contains no engine.
+target_version: 0.8.0
+```
+
+## GAP-017
+
+```yaml
+gap_id: GAP-017
+title: One version couples the specification and the Reference Factories
+use_case: web
+scenario: WEB-01
+category: Documentation
+scope: Conformance Framework
+status: Candidate
+requirement: An engine must be able to declare conformance to a stable version of Core.
+existing_rule: VER-001 and ADR-014 give the repository one version.
+observed_limitation: A change to a Reference Factory or a scenario changes the version of the specification.
+evidence: VER-004 makes every documentation or definition change a version bump of the whole repository, including the specification.
+workaround: Keep one version until an engine exists.
+proposed_resolution: Decide before 1.0.0 whether the specification keeps its own version and Reference Factories declare the Core version they conform to.
+target_version: 1.0.0
+```
+

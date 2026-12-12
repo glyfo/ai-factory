@@ -1,6 +1,6 @@
 # AI Factory Core Specification
 
-Version: 0.7.7
+Version: 0.7.8
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
@@ -231,7 +231,7 @@ Test: *if it is replaced, does the accepted output of the Line change?* Yes: Sta
 
 ## 6. Validation rules
 
-Normative. A validator MUST implement every rule and report the error shown.
+Normative. A validator MUST implement every rule and report the error shown. A rule that restates a requirement of §5 or §10 carries that requirement's identifier.
 
 | ID | Rule | Error | Verified by |
 | --- | --- | --- | --- |
@@ -245,14 +245,15 @@ Normative. A validator MUST implement every rule and report the error shown.
 | VAL-008 | Every Factory output is produced by one of its Lines. | `Factory '<id>': no Line produces output '<artifact>'` | `test_validator_rejects_a_factory_output_no_line_produces` |
 | VAL-009 | Every Line output is declared by its Factory. | `Factory '<id>': Line '<line>' produces undeclared Artifact '<artifact>'` | `test_validator_rejects_an_undeclared_line_output` |
 | VAL-010 | Every Stage file is used by a Line of its Factory. | `Stage '<id>': not used by any Line` | `test_validator_rejects_a_stage_no_line_uses` |
-| VAL-011 | Stage and Skill ids never collide. | `Skill '<id>': id collides with Stage '<id>'` | `test_validator_rejects_a_skill_that_shares_a_stage_id` |
-| VAL-012 | `deterministic` with an executor requires `logic`. | `Stage '<id>': deterministic mode requires executor 'logic'` | `test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode` |
+| DEF-042 | Stage and Skill ids never collide. | `Skill '<id>': id collides with Stage '<id>'` | `test_validator_rejects_a_skill_that_shares_a_stage_id` |
+| DEF-014 | `deterministic` with an executor requires `logic`. | `Stage '<id>': deterministic mode requires executor 'logic'` | `test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode` |
 | VAL-013 | Every Skill entrypoint exists. | `missing implementation entrypoint` | `test_validator_rejects_a_missing_skill_entrypoint` |
 | VAL-014 | Every Line is listed by the Factory in its directory. | `Line '<id>': not listed by Factory '<id>'` | `test_validator_rejects_a_line_its_factory_does_not_list` |
 | VAL-015 | Every Stage and Line is inside a directory that holds a `factory.yaml`. | `is not inside a Factory directory with a factory.yaml` | `test_validator_rejects_a_stage_outside_a_factory_directory` |
 | VAL-016 | Every Skill and every Artifact is used by a Stage. | `Skill '<id>': not used by any Stage`, `Artifact '<id>': not used by any Stage` | `test_validator_rejects_a_skill_and_an_artifact_no_stage_uses` |
-| VAL-017 | Ids are unique and match their pattern, and versions are semantic. | `duplicate ID`, `does not match required pattern` | `test_validator_rejects_a_duplicate_id`, `test_validator_rejects_an_id_that_breaks_its_pattern`, `test_validator_rejects_an_invalid_version` |
-| VAL-018 | `VERSION`, `README.md`, `CHANGELOG.md` and this document agree (§10). | `states a different version`, `newest entry` | `test_validator_rejects_a_version_that_disagrees_across_files` |
+| DEF-002 | Ids are unique and match their pattern. | `duplicate ID`, `does not match required pattern` | `test_validator_rejects_a_duplicate_id`, `test_validator_rejects_an_id_that_breaks_its_pattern` |
+| DEF-003 | Versions are semantic. | `does not match required pattern` | `test_validator_rejects_an_invalid_version` |
+| VER-002 | `VERSION`, `README.md`, `CHANGELOG.md` and this document agree (§10). | `states a different version`, `newest entry` | `test_validator_rejects_a_version_that_disagrees_across_files` |
 
 A repository with no Factory is valid. Every Factory under `reference/factories/` is validated by the same rules, with no exception for a use case.
 
@@ -316,7 +317,7 @@ Normative.
 
 **VER-001** The repository has one version, in `VERSION`, as `MAJOR.MINOR.PATCH`. The specification, the definitions, the tools and the documents share it. There is no separate specification version, and no file name carries a version.
 
-**VER-002** The version MUST agree across `VERSION`, a line `Version <VERSION>.` near the top of `README.md`, the newest `## <version>` heading of `CHANGELOG.md` and the `Version:` line of this document. The validator rejects a repository where any of them disagree (VAL-018).
+**VER-002** The version MUST agree across `VERSION`, a line `Version <VERSION>.` near the top of `README.md`, the newest `## <version>` heading of `CHANGELOG.md` and the `Version:` line of this document. The validator rejects a repository where any of them disagree (§6).
 
 **VER-003** A release is a tag `v<VERSION>` on `main` and a GitHub release with the changelog entry as notes. A tag MUST NOT be moved or reused. A mistake is fixed in a new patch version.
 
@@ -366,14 +367,10 @@ Normative. Every requirement identifier of this document appears here once. The 
 | VAL-008 | Every Factory output is produced. | `test_validator_rejects_a_factory_output_no_line_produces` |
 | VAL-009 | Every Line output is declared. | `test_validator_rejects_an_undeclared_line_output` |
 | VAL-010 | Every Stage is used. | `test_validator_rejects_a_stage_no_line_uses` |
-| VAL-011 | Stage and Skill ids do not collide. | `test_validator_rejects_a_skill_that_shares_a_stage_id` |
-| VAL-012 | Deterministic requires logic. | `test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode` |
 | VAL-013 | Skill entrypoints exist. | `test_validator_rejects_a_missing_skill_entrypoint` |
 | VAL-014 | Every Line is listed by its Factory. | `test_validator_rejects_a_line_its_factory_does_not_list` |
 | VAL-015 | Stages and Lines are inside a Factory directory. | `test_validator_rejects_a_stage_outside_a_factory_directory` |
 | VAL-016 | Every Skill and Artifact is used. | `test_validator_rejects_a_skill_and_an_artifact_no_stage_uses` |
-| VAL-017 | Ids unique, patterns, semantic versions. | `test_validator_rejects_a_duplicate_id`, `test_validator_rejects_an_id_that_breaks_its_pattern`, `test_validator_rejects_an_invalid_version` |
-| VAL-018 | The version agrees across files. | `test_validator_rejects_a_version_that_disagrees_across_files` |
 | OPS-001 | Run identity and states. | implementation |
 | OPS-002 | A waiting Run stays running. | implementation |
 | OPS-003 | Stage execution states and recorded attempts. | implementation |

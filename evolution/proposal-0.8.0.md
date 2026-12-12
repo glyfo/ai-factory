@@ -40,6 +40,9 @@ These do not change the definition format. They belong in `spec/operations.md`, 
 | --- | --- |
 | [GAP-011](gap-register.md#gap-011) Provider of a Line input. Candidate. | Report which Line inputs no Line delivers. May be noise in one Factory and meaningful across Factories. Decide with the Marketing candidate. |
 | [GAP-014](gap-register.md#gap-014) Scenarios that need execution. | Provide scenario fixtures that a runtime can execute. |
+| [GAP-016](gap-register.md#gap-016) Operations requirements have no conformance suite. Candidate. | An engine conformance suite in `conformance/`, made of Run fixtures and expected Operations records, one or more per OPS requirement, that an external engine runs and reports against. Core still contains no engine. |
+
+GAP-017 is not proposed for 0.8.0. It reopens ADR-014 before 1.0.0, and only after a first engine runs the suite of GAP-016.
 
 ## Runtime Implementation
 

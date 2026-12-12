@@ -114,3 +114,11 @@ Rejected: a separate version for the specification and for the repository. It wo
 
 Rejected: moving the reference Factories to their own repositories now. One reference Factory exists, and the evidence for Core still comes from using it next to the specification. The question is open for when the next ones mature.
 
+## ADR-015: A validation rule that restates a requirement keeps its identifier
+
+Problem: four validation identifiers duplicated requirements that already had one: VAL-011 restated DEF-042, VAL-012 restated DEF-014, VAL-017 restated DEF-002 and DEF-003, and VAL-018 restated VER-002. A rule with two identifiers breaks the principle of ADR-012.
+
+Chosen: the rows of the validation rules table carry the original identifier, and the Annex A rows of the duplicates are removed. VAL-011, VAL-012, VAL-017 and VAL-018 are retired and are never reused. The remaining VAL identifiers are not renumbered. The retired identifiers appear only here and in the changelog, so that the specification does not have to index them.
+
+Rejected: renumbering the VAL rules, which breaks references in the history, and keeping the duplicates, which leaves two identifiers for one rule.
+

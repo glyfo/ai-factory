@@ -2,7 +2,7 @@
 
 **The core architecture that every AI Factory is defined with.**
 
-Version 0.7.7. AI Factory Core specification: [spec/specification.md](spec/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
+Version 0.7.8. AI Factory Core specification: [spec/specification.md](spec/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
 
 ## What AI Factory Core is
 

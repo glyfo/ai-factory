@@ -13,7 +13,7 @@ These describe the architecture and its conformance framework. They do not depen
 | --- | --- | --- |
 | Core entities | 5 | spec/specification.md, Entities |
 | Factory invariants | 14 | README.md |
-| Validator rules | 18 | spec/specification.md section 6 |
+| Validator rules | 19 | spec/specification.md section 6 |
 | Validation levels | 5 | spec/specification.md, Validation levels |
 | Definition schemas | 7 | spec/schemas/ |
 | Conformance fixture Stages | 4 | conformance/tests/fixtures/example/ |

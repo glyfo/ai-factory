@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.7.8
+
+No Factory, schema or validator rule changed. The validator behaves and reports errors exactly as in 0.7.7.
+
+### Changed
+
+Four validation rules restated a requirement that already had an identifier. They now carry the original identifier, and the four duplicated identifiers are retired and never reused. The other validation identifiers are not renumbered. The specification has 63 requirements instead of 67.
+
+| Before | Now | Rule |
+| --- | --- | --- |
+| VAL-011 | DEF-042 | Stage and Skill ids never collide. |
+| VAL-012 | DEF-014 | `deterministic` with an executor requires `logic`. |
+| VAL-017 | DEF-002 and DEF-003 | Ids are unique and match their pattern. Versions are semantic. |
+| VAL-018 | VER-002 | The version agrees across files. |
+
+### Added
+
+- GAP-016 (Operations requirements have no conformance suite) and GAP-017 (one version couples the specification and the Reference Factories) in the gap register, both candidates.
+- ADR-015: a validation rule that restates a requirement keeps its identifier.
+- A note in the proposal for 0.8.0: a suite for GAP-016, and GAP-017 reopened only after a first engine runs it.
+
 ## 0.7.7
 
 The repository is named AI Factory Core and its specification is structured as a formal specification. No Factory, schema or validator rule changed, and the repository keeps one version.
