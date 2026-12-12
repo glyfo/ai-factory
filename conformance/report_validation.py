@@ -26,7 +26,7 @@ _SPEC.loader.exec_module(VALIDATOR)
 
 REPORT = ROOT / "conformance" / "validation-report.md"
 
-# Validation levels, in the order of the Validation levels table of spec/specification.md, with the tests that exercise them.
+# Validation levels, in the order of conformance/validation-levels.md, with the tests that exercise them.
 LEVELS = (
     ("Specification conformance", ("conformance/tests/test_definitions.py",), "test_definitions.py"),
     ("Factory conformance", ("conformance/tests/test_factories.py",), "test_factories.py"),
@@ -68,7 +68,7 @@ def architecture_metrics() -> list[tuple[str, int, str]]:
     return [
         ("Core entities", table_rows(specification, "### Entities"), "spec/specification.md, Entities"),
         ("Validator rules", table_rows(specification, "## 6. Validation rules"), "spec/specification.md section 6"),
-        ("Validation levels", table_rows(specification, "Their names and order are the same in every document."), "spec/specification.md, Validation levels"),
+        ("Validation levels", table_rows((ROOT / "conformance/validation-levels.md").read_text(encoding="utf-8"), "Their names and order are the same in every document."), "conformance/validation-levels.md"),
         ("Definition schemas", len(list((ROOT / "spec" / "schemas").glob("*.schema.json"))), "spec/schemas/"),
         ("Conformance fixture Stages", len(list(fixture.glob("reference/factories/*/stages/*.yaml"))), "conformance/tests/fixtures/example/"),
     ]

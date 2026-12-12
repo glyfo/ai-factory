@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.11
+
+The Core Specification now contains only requirements for people who define a factory or build an engine. No schema, Factory or validator rule changed, and the validator reports the same errors as in 0.7.10.
+
+### Changed
+
+- **Validation levels** moved from the specification to `conformance/validation-levels.md`, together with how results are reported.
+- **Requirement traceability** moved from Annex A of the specification to `conformance/traceability.md`. The specification no longer names tests, and the table of validation rules lost its "Verified by" column. A test checks that every requirement is traced once and that every test named there exists.
+- **Versioning and releases** moved from the specification to `CONTRIBUTING.md` (section Versions and releases), because they describe how this repository is published and not what a factory definition or an engine must do. The validator still rejects a repository whose version disagrees across files.
+- **Deferred features** are removed from the specification. The cardinality draft was already in `spec/models.md`, under Open questions.
+- **Tool and repository details** left the specification: the validator options (`--graph`, `--root`) and the format of its graph output are in `conformance/README.md`, and the remark that Skills in this repository are instructions is gone.
+- **Requirements.** Retired and never reused: VER-001 to VER-004 (repository versioning), CONF-004 (reporting by validation level, now a rule of the conformance framework) and BIZ-002 (a documentation rule, covered by `spec/business-output.md`). The specification has 51 requirements instead of 57, and about 290 lines instead of 386.
+
 ## 0.7.10
 
 No schema, Factory or validator rule changed, and the validator reports the same errors as in 0.7.9. The README is rewritten for people who define a Factory, build an engine or contribute to the specification, and use cases are separated from the specification.

@@ -240,7 +240,7 @@ class DefinitionValidationTests(unittest.TestCase):
         blocks = re.findall(r"```yaml\n(.*?)```", specification, re.S)
         self.assertEqual(blocks[0], (FIXTURE / f"{STAGES}/plan.review.yaml").read_text(encoding="utf-8"))
         self.assertEqual(blocks[1], (FIXTURE / LINE).read_text(encoding="utf-8"))
-        graph = specification.split("Expected output for the fixture Line:\n\n```text\n", 1)[1].split("```", 1)[0]
+        graph = specification.split("The inferred graph of the example Line, as the Artifacts define it:\n\n```text\n", 1)[1].split("```", 1)[0]
         self.assertEqual(self.graph().stdout, graph)
 
     def test_repository_has_no_runtime_code_or_dependencies(self) -> None:

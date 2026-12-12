@@ -67,7 +67,7 @@ Never report an unexecuted scenario as a passed test.
 
 ## Validation levels
 
-The five validation levels, their order and their names are defined in [the specification](../../spec/specification.md#validation-levels). A use case reports its status for each level. A Factory definition is not invalid because a runtime does not implement it yet: representability and runtime readiness are different questions. A level that cannot be executed in this repository is reported as not executed.
+The five validation levels, their order and their names are defined in [the validation levels](../../conformance/validation-levels.md). A use case reports its status for each level. A Factory definition is not invalid because a runtime does not implement it yet: representability and runtime readiness are different questions. A level that cannot be executed in this repository is reported as not executed.
 
 ## Reuse
 

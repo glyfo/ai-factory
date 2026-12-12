@@ -1,10 +1,10 @@
 # AI Factory Core Specification
 
-Version: 0.7.10
+Version: 0.7.11
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
-Repository: `glyfo/ai-factory`. The repository has one version, in `VERSION`. This specification, the definitions, the tools and the documents share it.
+Repository: `glyfo/ai-factory`. The repository has one version, in `VERSION`, and this specification shares it.
 
 ## Abstract
 
@@ -20,13 +20,13 @@ To give every AI Factory one common, verifiable definition, so that Factories bu
 
 ### Scope
 
-In scope: the five entities and their file format, the validation rules, the Operations contract requirements, the Business Output model rules, the conformance classes and the repository version rule.
+In scope: the five entities and their file format, the validation rules, the Operations contract requirements, the Business Output model rules, and the conformance classes.
 
 Out of scope: a runtime, an engine, orchestration, model adapters, storage, provider configuration, and any business domain. A concept that belongs to one domain is an Artifact contract of that domain's Factory. It is not part of Core. Use cases, which apply Core to a business domain, are not part of this specification: they live in `reference/` and follow their own standard.
 
 ### How to read this document
 
-Each section says whether it is normative or informative. A normative statement has an identifier such as `DEF-010` and uses MUST, MUST NOT, SHOULD or MAY. Annex A lists every requirement with how it is verified. The models are explained in [models.md](models.md). The Operations contract is detailed in [operations.md](operations.md) and the Business Output model in [business-output.md](business-output.md).
+Each section says whether it is normative or informative. A normative statement has an identifier such as `DEF-010` and uses MUST, MUST NOT, SHOULD or MAY. [traceability.md](../conformance/traceability.md) says how each is verified. The models are explained in [models.md](models.md). The Operations contract is detailed in [operations.md](operations.md) and the Business Output model in [business-output.md](business-output.md).
 
 ## 2. Conventions and terminology
 
@@ -34,7 +34,7 @@ Normative.
 
 ### Requirement language
 
-The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. A requirement identifier is an area and a number: DEF (Factory Definition), VAL (validation), OPS (Factory Operations), BIZ (Business Output), VER (versioning), CONF (conformance).
+The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. A requirement identifier is an area and a number: DEF (Factory Definition), VAL (validation), OPS (Factory Operations), BIZ (Business Output), CONF (conformance). An identifier is stable: a retired identifier is never reused, so numbers can have gaps.
 
 ### Formatting conventions
 
@@ -70,21 +70,9 @@ Normative.
 
 **CONF-001** A definition set conforms when it satisfies the Factory Definition model (§5) and passes the validation rules (§6) with no exception for any Factory.
 
-**CONF-003** An engine conforms when it satisfies the Operations requirements (§7). This repository has no engine and no conformance suite for engines, so no engine is verified here.
+**CONF-003** An engine conforms when it satisfies the Operations requirements (§7). No conformance suite for engines exists yet.
 
-### Validation levels
-
-**CONF-004** Results MUST be reported by validation level, and a level that was not executed MUST be reported as not executed. Five kinds of validation are kept apart. Their names and order are the same in every document.
-
-| Validation | Purpose | Where |
-| --- | --- | --- |
-| Specification conformance | Universal rules, independent of real use cases. | `conformance/tests/fixtures/example/` |
-| Factory conformance | Every complete Factory passes the same validator. | `conformance/tests/test_factories.py` |
-| Scenario representability | A scenario is representable: its Lines, Artifacts and criteria exist and its Artifacts can flow. | `conformance/tests/use_cases/` |
-| Runtime integration | Real execution and external effects. | Outside this repository |
-| Business outcome evaluation | Observed business results. | Outside this repository |
-
-A Factory definition is not invalid because no engine implements it yet.
+A factory definition is not invalid because no engine implements it yet. The validation levels and how results are reported belong to the conformance framework: see [validation-levels.md](../conformance/validation-levels.md). How each requirement is verified is in [traceability.md](../conformance/traceability.md).
 
 ## 5. Factory Definition model
 
@@ -196,7 +184,7 @@ stages:
 
 **DEF-022** A Line MUST NOT receive and produce the same Artifact type, because consumers would have two providers. A new version of a received Artifact is modeled as a distinct type.
 
-`python3 conformance/validate_definitions.py --graph` prints the inferred graph of every Line. `--root <path>` validates another repository layout, such as the fixture. Expected output for the fixture Line:
+The inferred graph of the example Line, as the Artifacts define it:
 
 ```text
 document-to-package 1.0.0
@@ -206,7 +194,7 @@ document-to-package 1.0.0
   package.build  <- brief.extract, plan.review
 ```
 
-Each line lists the providers of the Stage's inputs, without repeats: Stages first, in Line order, then Line inputs. Stage names are padded to the longest Stage name plus two spaces. If validation has errors, `--graph` prints them and exits with status 1 without printing a graph. Without `--graph` the script prints `Definition validation passed.`.
+Each line lists the providers of the Stage's inputs: Stages first, in Line order, then Line inputs.
 
 ### Factory
 
@@ -216,7 +204,7 @@ Each line lists the providers of the Stage's inputs, without repeats: Stages fir
 
 ### Skill
 
-**DEF-040** A Skill MUST have `id`, `version`, `description` and `implementation`, and the implementation MUST have a `type` (`instructional`, `executable` or `hybrid`) and an `entrypoint` file that exists next to `skill.yaml`. A Skill in this repository is instructions and contains no executable code.
+**DEF-040** A Skill MUST have `id`, `version`, `description` and `implementation`, and the implementation MUST have a `type` (`instructional`, `executable` or `hybrid`) and an `entrypoint` file that exists next to `skill.yaml`.
 
 **DEF-041** A Skill MUST NOT declare Artifacts or acceptance.
 
@@ -239,31 +227,30 @@ Test: *if it is replaced, does the accepted output of the Line change?* Yes: Sta
 
 ## 6. Validation rules
 
-Normative. A validator MUST implement every rule and report the error shown. A rule that restates a requirement of §5 or §9 carries that requirement's identifier.
+Normative. A validator MUST implement every rule and report the error shown. A rule that restates a requirement of §5 carries that requirement's identifier.
 
-| ID | Rule | Error | Verified by |
-| --- | --- | --- | --- |
-| VAL-001 | Definitions match their schema. Unknown fields are rejected. | `unsupported field` | `test_validator_rejects_removed_stage_fields` |
-| VAL-002 | Every Artifact, Skill, Stage and Line reference resolves. | `unknown <kind>` | `test_validator_rejects_an_unknown_stage_in_a_line` |
-| VAL-003 | Each Stage input has a provider in its Line: a Line input or a Stage of the Line. | `Line '<id>': Stage '<stage>' input Artifact '<artifact>' has no Line input or upstream producer` | `test_validator_rejects_a_stage_input_without_an_upstream_producer` |
-| VAL-004 | Each Stage input has exactly one provider. | `Line '<id>': Stage '<stage>' input Artifact '<artifact>' has more than one provider` | `test_validator_rejects_an_input_with_two_providers` |
-| VAL-005 | The inferred graph is acyclic. | `Line '<id>': Stage dependencies contain a cycle` | `test_validator_rejects_a_stage_cycle` |
-| VAL-006 | Every Line input is consumed by a Stage of the Line. | `Line '<id>': input '<artifact>' is not consumed` | `test_validator_rejects_an_unconsumed_line_input` |
-| VAL-007 | Every Line output is produced by a Stage of the Line. | `Line '<id>': no Stage produces output Artifact '<artifact>'` | `test_validator_rejects_a_line_output_no_stage_produces` |
-| VAL-008 | Every Factory output is produced by one of its Lines. | `Factory '<id>': no Line produces output '<artifact>'` | `test_validator_rejects_a_factory_output_no_line_produces` |
-| VAL-009 | Every Line output is declared by its Factory. | `Factory '<id>': Line '<line>' produces undeclared Artifact '<artifact>'` | `test_validator_rejects_an_undeclared_line_output` |
-| VAL-010 | Every Stage file is used by a Line of its Factory. | `Stage '<id>': not used by any Line` | `test_validator_rejects_a_stage_no_line_uses` |
-| DEF-042 | Stage and Skill ids never collide. | `Skill '<id>': id collides with Stage '<id>'` | `test_validator_rejects_a_skill_that_shares_a_stage_id` |
-| DEF-014 | `deterministic` with an executor requires `logic`. | `Stage '<id>': deterministic mode requires executor 'logic'` | `test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode` |
-| VAL-013 | Every Skill entrypoint exists. | `missing implementation entrypoint` | `test_validator_rejects_a_missing_skill_entrypoint` |
-| VAL-014 | Every Line is listed by the Factory in its directory. | `Line '<id>': not listed by Factory '<id>'` | `test_validator_rejects_a_line_its_factory_does_not_list` |
-| VAL-015 | Every Stage and Line is inside a directory that holds a `factory.yaml`. | `is not inside a Factory directory with a factory.yaml` | `test_validator_rejects_a_stage_outside_a_factory_directory` |
-| VAL-016 | Every Skill and every Artifact is used by a Stage. | `Skill '<id>': not used by any Stage`, `Artifact '<id>': not used by any Stage` | `test_validator_rejects_a_skill_and_an_artifact_no_stage_uses` |
-| DEF-002 | Ids are unique and match their pattern. | `duplicate ID`, `does not match required pattern` | `test_validator_rejects_a_duplicate_id`, `test_validator_rejects_an_id_that_breaks_its_pattern` |
-| DEF-003 | Versions are semantic. | `does not match required pattern` | `test_validator_rejects_an_invalid_version` |
-| VER-002 | `VERSION`, `README.md`, `CHANGELOG.md` and this document agree (§9). | `states a different version`, `newest entry` | `test_validator_rejects_a_version_that_disagrees_across_files` |
+| ID | Rule | Error |
+| --- | --- | --- |
+| VAL-001 | Definitions match their schema. Unknown fields are rejected. | `unsupported field` |
+| VAL-002 | Every Artifact, Skill, Stage and Line reference resolves. | `unknown <kind>` |
+| VAL-003 | Each Stage input has a provider in its Line: a Line input or a Stage of the Line. | `Line '<id>': Stage '<stage>' input Artifact '<artifact>' has no Line input or upstream producer` |
+| VAL-004 | Each Stage input has exactly one provider. | `Line '<id>': Stage '<stage>' input Artifact '<artifact>' has more than one provider` |
+| VAL-005 | The inferred graph is acyclic. | `Line '<id>': Stage dependencies contain a cycle` |
+| VAL-006 | Every Line input is consumed by a Stage of the Line. | `Line '<id>': input '<artifact>' is not consumed` |
+| VAL-007 | Every Line output is produced by a Stage of the Line. | `Line '<id>': no Stage produces output Artifact '<artifact>'` |
+| VAL-008 | Every Factory output is produced by one of its Lines. | `Factory '<id>': no Line produces output '<artifact>'` |
+| VAL-009 | Every Line output is declared by its Factory. | `Factory '<id>': Line '<line>' produces undeclared Artifact '<artifact>'` |
+| VAL-010 | Every Stage file is used by a Line of its Factory. | `Stage '<id>': not used by any Line` |
+| DEF-042 | Stage and Skill ids never collide. | `Skill '<id>': id collides with Stage '<id>'` |
+| DEF-014 | `deterministic` with an executor requires `logic`. | `Stage '<id>': deterministic mode requires executor 'logic'` |
+| VAL-013 | Every Skill entrypoint exists. | `missing implementation entrypoint` |
+| VAL-014 | Every Line is listed by the Factory in its directory. | `Line '<id>': not listed by Factory '<id>'` |
+| VAL-015 | Every Stage and Line is inside a directory that holds a `factory.yaml`. | `is not inside a Factory directory with a factory.yaml` |
+| VAL-016 | Every Skill and every Artifact is used by a Stage. | `Skill '<id>': not used by any Stage`, `Artifact '<id>': not used by any Stage` |
+| DEF-002 | Ids are unique and match their pattern. | `duplicate ID`, `does not match required pattern` |
+| DEF-003 | Versions are semantic. | `does not match required pattern` |
 
-A repository with no Factory is valid. Every Factory under `reference/factories/` is validated by the same rules, with no exception for a use case.
+A definition set with no Factory is valid. Every Factory is validated by the same rules, with no exception.
 
 ## 7. Factory Operations contract
 
@@ -299,88 +286,4 @@ Normative for the rules below, and otherwise informative. [business-output.md](b
 
 **BIZ-001** Business purpose, deliverables, business acceptance and observed outcomes MUST NOT be represented by a new entity, schema field or validator rule. A materialized result is an Artifact.
 
-**BIZ-002** A document MUST say whether a statement is specified, implemented or observed, and MUST NOT present a specified capability as implemented or an intended value as an observed outcome.
-
 **BIZ-003** A production result MUST NOT declare a business outcome achieved. Outcomes enter a later Run as observations.
-
-## 9. Versioning and releases
-
-Normative.
-
-**VER-001** The repository has one version, in `VERSION`, as `MAJOR.MINOR.PATCH`. The specification, the definitions, the tools and the documents share it. There is no separate specification version, and no file name carries a version.
-
-**VER-002** The version MUST agree across `VERSION`, a line `Version <VERSION>.` near the top of `README.md`, the newest `## <version>` heading of `CHANGELOG.md` and the `Version:` line of this document. The validator rejects a repository where any of them disagree (§6).
-
-**VER-003** A release is a tag `v<VERSION>` on `main` and a GitHub release with the changelog entry as notes, made only when the validation passes. A tag MUST NOT be moved or reused. A mistake is fixed in a new patch version.
-
-**VER-004** The version is bumped in the same commit as the change that needs it. While the major version is 0, any change MAY be a patch version. From 1.0.0, a change to a requirement is a minor or major version, and documentation and tooling fixes are patch versions.
-
-## 10. Deferred features
-
-Informative.
-
-**Deferred: cardinality.** Not implemented in this version, because no definition needs a collection. When a Line needs per-element execution (for example, one clip per scene with independent retries), adopt cardinality: an Artifact reference ending in `[]` is an ordered collection; a Stage that declares an input as one and receives a collection runs once per element, and its outputs are collected in order. At most one input can trigger repetition, a repeated Stage cannot declare collection outputs, an empty collection fails the Stage, and each execution has its own attempts and acceptance. Also open: a Stage cannot appear twice in one Line.
-
-## Annex A. Requirement index
-
-Normative. Every requirement identifier of this document appears here once. The last column says how it is verified: the name of a test, `implementation` for a requirement that only an engine can meet, or `review` for one that is checked by reading.
-
-| ID | Requirement | Verified by |
-| --- | --- | --- |
-| DEF-001 | Only the five entities exist. Domain concepts are Artifact contracts. | `test_the_business_output_model_adds_no_entity_field_or_rule` |
-| DEF-002 | Ids match their pattern and are unique. | `test_validator_rejects_a_duplicate_id`, `test_validator_rejects_an_id_that_breaks_its_pattern` |
-| DEF-003 | Every definition has a semantic version. | `test_validator_rejects_an_invalid_version` |
-| DEF-004 | Definitions stay inside the YAML subset. | `test_fixture_validates` |
-| DEF-005 | An Artifact type can be reused. | review |
-| DEF-010 | A Stage has the required fields and no others. | `test_validator_rejects_a_missing_stage_objective`, `test_validator_rejects_removed_stage_fields` |
-| DEF-011 | Acceptance is a mapping of id to sentence. | `test_validator_rejects_an_invalid_acceptance_mapping` |
-| DEF-012 | Outputs are validated against the Artifact contract. | review |
-| DEF-013 | The executor is `logic`, `agent` or `human`. | `test_validator_rejects_an_unknown_executor` |
-| DEF-014 | Deterministic mode requires the `logic` executor. | `test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode` |
-| DEF-015 | Contract and guidance are separate. | review |
-| DEF-016 | Versioning of a Stage by the kind of change. | review |
-| DEF-020 | A Line declares inputs, outputs and Stages. | `test_fixture_line_declares_its_inputs_outputs_and_stages` |
-| DEF-021 | A Line declares no edges, and the graph is inferred. | `test_graph_prints_the_inferred_production_graph` |
-| DEF-022 | A Line does not receive and produce one Artifact type. | `test_validator_rejects_a_line_that_receives_and_produces_one_artifact_type` |
-| DEF-030 | A Factory declares its purpose, outputs and Lines. | `test_every_factory_directory_validates_with_no_exception` |
-| DEF-031 | Factory outputs and Line outputs agree. | `test_validator_rejects_a_factory_output_no_line_produces`, `test_validator_rejects_an_undeclared_line_output` |
-| DEF-040 | A Skill has its fields and an existing entrypoint. | `test_validator_rejects_a_missing_skill_entrypoint` |
-| DEF-041 | A Skill declares no Artifacts or acceptance. | `test_validator_rejects_a_skill_that_declares_artifacts_or_acceptance` |
-| DEF-042 | A Skill id never equals a Stage id. | `test_validator_rejects_a_skill_that_shares_a_stage_id` |
-| DEF-050 | An Artifact type has its fields and a contract. | `test_validator_rejects_an_artifact_without_a_contract` |
-| VAL-001 | Schema match, no unknown fields. | `test_validator_rejects_removed_stage_fields` |
-| VAL-002 | References resolve. | `test_validator_rejects_an_unknown_stage_in_a_line` |
-| VAL-003 | Every Stage input has a provider. | `test_validator_rejects_a_stage_input_without_an_upstream_producer` |
-| VAL-004 | Every Stage input has one provider. | `test_validator_rejects_an_input_with_two_providers` |
-| VAL-005 | The graph is acyclic. | `test_validator_rejects_a_stage_cycle` |
-| VAL-006 | Every Line input is consumed. | `test_validator_rejects_an_unconsumed_line_input` |
-| VAL-007 | Every Line output is produced. | `test_validator_rejects_a_line_output_no_stage_produces` |
-| VAL-008 | Every Factory output is produced. | `test_validator_rejects_a_factory_output_no_line_produces` |
-| VAL-009 | Every Line output is declared. | `test_validator_rejects_an_undeclared_line_output` |
-| VAL-010 | Every Stage is used. | `test_validator_rejects_a_stage_no_line_uses` |
-| VAL-013 | Skill entrypoints exist. | `test_validator_rejects_a_missing_skill_entrypoint` |
-| VAL-014 | Every Line is listed by its Factory. | `test_validator_rejects_a_line_its_factory_does_not_list` |
-| VAL-015 | Stages and Lines are inside a Factory directory. | `test_validator_rejects_a_stage_outside_a_factory_directory` |
-| VAL-016 | Every Skill and Artifact is used. | `test_validator_rejects_a_skill_and_an_artifact_no_stage_uses` |
-| OPS-001 | Run identity and states. | implementation |
-| OPS-002 | A waiting Run stays running. | implementation |
-| OPS-003 | Stage execution states and recorded attempts. | implementation |
-| OPS-004 | When a Run is done or failed. | implementation |
-| OPS-005 | Only Operations decides. | implementation |
-| OPS-006 | A definition does not change during a Run. | implementation |
-| OPS-007 | Artifact instances follow their schema. | `test_operations_examples_conform_to_their_schemas` |
-| OPS-008 | Stages exchange references, not content. | implementation |
-| OPS-009 | Consumers check compatibility and keep provenance. | implementation |
-| OPS-010 | Evidence records follow their schema. | `test_operations_examples_conform_to_their_schemas` |
-| OPS-011 | A gate decides its Stage, Operations decides the Run. | implementation |
-| OPS-012 | Operations records are append-only. | implementation |
-| BIZ-001 | Business output adds no entity, field or rule. | `test_the_business_output_model_adds_no_entity_field_or_rule` |
-| BIZ-002 | Specified, implemented and observed are told apart. | review |
-| BIZ-003 | A result does not declare an outcome achieved. | review |
-| VER-001 | One version for everything. | `test_validator_rejects_a_version_that_disagrees_across_files` |
-| VER-002 | The version agrees across files. | `test_validator_rejects_a_version_that_disagrees_across_files` |
-| VER-003 | Tags are not moved or reused. | review |
-| VER-004 | The version is bumped with the change. | review |
-| CONF-001 | A definition set conforms by passing the model and the rules. | `test_the_repository_validates` |
-| CONF-003 | An engine conforms by the Operations requirements. | implementation |
-| CONF-004 | Results are reported by level, and unexecuted levels are not passed. | `test_executed_results_match_the_defined_tests_and_passed` |

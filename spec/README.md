@@ -4,7 +4,7 @@ The AI Factory Core specification: what every AI Factory is defined with.
 
 | File | What it is | Status |
 | --- | --- | --- |
-| `specification.md` | The specification: terms, conformance, the Definition model, validation rules, the Operations and Business Output requirements, use case rules and versioning. Every requirement has an identifier, and Annex A says how each is verified. | Normative |
+| `specification.md` | The specification: terms, conformance classes, the Factory Definition model, the validation rules, and the Operations and Business Output requirements. Every requirement has an identifier. | Normative |
 | `models.md` | The three models, the lifecycle responsibilities, the entity boundaries and how to use the terms. | Explanatory |
 | `operations.md`, `stage-contract.md`, `observability.md` | The Factory Operations contract: records, executors, gates, attempts and views. | Contract |
 | `business-output.md` | The Factory Business Output Model. | Explanatory |

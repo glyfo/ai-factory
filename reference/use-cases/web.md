@@ -257,7 +257,7 @@ Successful, unsuccessful, exceptional and no-change cases are covered: WEB-01 to
 
 ## 10. Validation status
 
-Status for each of the five validation levels, defined in [the specification](../../spec/specification.md#validation-levels). The counts are in the [validation report](../../conformance/validation-report.md).
+Status for each of the five validation levels, defined in [the validation levels](../../conformance/validation-levels.md). The counts are in the [validation report](../../conformance/validation-report.md).
 
 | Level | Status for the Web Factory |
 | --- | --- |

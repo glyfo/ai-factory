@@ -2,7 +2,7 @@
 
 **The specification for defining AI Factories.**
 
-Version 0.7.10. The repository has one version, in [`VERSION`](VERSION): the specification, the tools and the documents share it. Read a released version from its tag, `v` followed by the version. `main` can be ahead of the latest release.
+Version 0.7.11. The repository has one version, in [`VERSION`](VERSION): the specification, the tools and the documents share it. Read a released version from its tag, `v` followed by the version. `main` can be ahead of the latest release.
 
 ## What it is
 
@@ -85,13 +85,15 @@ Every rule has one authoritative document. Other documents link to it instead of
 
 | Topic | Authoritative document | Status |
 | --- | --- | --- |
-| Definition format, validation rules, requirements, versioning | [specification.md](spec/specification.md) | Normative |
+| Definition format, validation rules, Operations requirements | [specification.md](spec/specification.md) | Normative |
 | Models, entity boundaries, lifecycle, principles | [models.md](spec/models.md) | Explanatory |
 | Runs, Artifact instances, evidence | [operations.md](spec/operations.md) | Contract |
 | Executors, human gates, attempts | [stage-contract.md](spec/stage-contract.md) | Contract and proposals |
 | Records, views, OpenTelemetry mapping | [observability.md](spec/observability.md) | Contract |
 | Business purpose, deliverables, acceptance, outcomes | [business-output.md](spec/business-output.md) | Explanatory |
+| Validation levels, how requirements are verified | [validation-levels.md](conformance/validation-levels.md), [traceability.md](conformance/traceability.md) | Conformance |
 | Metrics and test results by validation level | [validation-report.md](conformance/validation-report.md) | Generated |
+| Versions and releases | [CONTRIBUTING.md](CONTRIBUTING.md#versions-and-releases) | Process |
 | Use cases and their standard | [reference/README.md](reference/README.md) | Separate from the specification |
 
 ## Use cases

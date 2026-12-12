@@ -1,6 +1,6 @@
 # conformance/tests/
 
-Each test file belongs to one validation level. The levels are defined in [the specification](../../spec/specification.md#validation-levels).
+Each test file belongs to one validation level. The levels are defined in [the validation levels](../validation-levels.md).
 
 | File | Level | Checks |
 | --- | --- | --- |

@@ -48,7 +48,7 @@ This repository establishes only what is specified. A document must not present 
 | Business acceptance | Does the result serve its business purpose and quality bar? | A recorded decision of a business role. |
 | Business outcome evaluation | Did the delivered result contribute to observed results over time? | An evaluation built from observations. |
 
-Technical acceptance does not imply business acceptance, and neither guarantees an outcome. Outcomes may need observations collected after the Run that produced the asset has ended. They enter a later Run as an Artifact that refers to the earlier release. This is the fifth validation level in the [specification](specification.md#validation-levels), and it cannot be executed in this repository.
+Technical acceptance does not imply business acceptance, and neither guarantees an outcome. Outcomes may need observations collected after the Run that produced the asset has ended. They enter a later Run as an Artifact that refers to the earlier release. This is the fifth validation level in the [validation levels](../conformance/validation-levels.md), and it cannot be executed in this repository.
 
 ## Guidance
 

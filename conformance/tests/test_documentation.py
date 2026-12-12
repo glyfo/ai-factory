@@ -35,7 +35,7 @@ RULES = {
     "A Stage runs after the Stage that produces each of its input Artifacts": ("spec/specification.md",),
     "Only Operations decides whether a Run or a Stage execution continues": ("spec/specification.md",),
     "A Line MUST NOT declare edges": ("spec/specification.md",),
-    "Five kinds of validation are kept apart": ("spec/specification.md",),
+    "Five kinds of validation are kept apart": ("conformance/validation-levels.md",),
     "| Each Stage input has exactly one provider.": ("spec/specification.md",),
     "| Every Skill and every Artifact is used by a Stage.": ("spec/specification.md",),
 }
@@ -52,7 +52,7 @@ RESTATEMENTS = (
 STATUS_DOCUMENTS = (
     "spec/models.md", "spec/operations.md", "spec/stage-contract.md", "spec/observability.md", "spec/business-output.md",
     "reference/use-cases/README.md", "reference/use-cases/web.md", "reference/use-cases/candidates.md",
-    "conformance/validation-report.md",
+    "conformance/validation-report.md", "conformance/validation-levels.md", "conformance/traceability.md",
 )
 
 
@@ -100,9 +100,9 @@ class DocumentationConsistencyTests(unittest.TestCase):
                 continue
             for pattern in old_names:
                 self.assertIsNone(pattern.search(read(name)), f"{name} uses an old validation level name: {pattern.pattern}")
-        specification = read("spec/specification.md")
+        levels = read("conformance/validation-levels.md")
         for level, _, _ in REPORT.LEVELS:
-            self.assertIn(f"| {level} |", specification)
+            self.assertIn(f"| {level} |", levels)
             self.assertIn(f"| {level} |", read("conformance/validation-report.md"))
 
     def test_use_case_metrics_are_not_presented_as_architecture_metrics(self) -> None:
@@ -119,7 +119,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
         specification = read("spec/specification.md")
         rules = specification.split("## 6. Validation rules", 1)[1].split("## 7.", 1)[0]
         # A rule that restates a DEF or VER requirement carries that identifier, so count every row of the table.
-        self.assertEqual(metrics["Validator rules"], len(re.findall(r"^\| (?:VAL|DEF|VER)-\d{3} \|", rules, re.M)))
+        self.assertEqual(metrics["Validator rules"], len(re.findall(r"^\| (?:VAL|DEF)-\d{3} \|", rules, re.M)))
         self.assertEqual(metrics["Definition schemas"], len(list((ROOT / "spec" / "schemas").glob("*.schema.json"))))
 
     def test_the_documentation_map_points_to_existing_documents(self) -> None:
@@ -197,25 +197,21 @@ class DocumentationConsistencyTests(unittest.TestCase):
             self.assertIn(f"| {term} |", read("spec/specification.md"))
         self.assertIn("specification.md#terms", read("spec/models.md"))
 
-    def test_every_requirement_is_indexed_once_and_verified_by_something_real(self) -> None:
-        specification = read("spec/specification.md")
-        body, annex = specification.split("## Annex A. Requirement index", 1)
-        ids = re.findall(r"\b(?:DEF|VAL|OPS|BIZ|UC|VER|CONF)-\d{3}\b", body)
-        defined = re.findall(r"\*\*((?:DEF|OPS|BIZ|UC|VER|CONF)-\d{3})\*\*", body) + re.findall(r"^\| ((?:VAL)-\d{3}) \|", body, re.M)
+    def test_every_requirement_is_traced_once_and_verified_by_something_real(self) -> None:
+        body = read("spec/specification.md")
+        ids = re.findall(r"\b(?:DEF|VAL|OPS|BIZ|CONF)-\d{3}\b", body)
+        defined = re.findall(r"\*\*((?:DEF|OPS|BIZ|CONF)-\d{3})\*\*", body) + re.findall(r"^\| (VAL-\d{3}) \|", body, re.M)
         self.assertEqual(len(defined), len(set(defined)), "a requirement is defined twice")
-        rows = re.findall(r"^\| ((?:DEF|VAL|OPS|BIZ|UC|VER|CONF)-\d{3}) \| (.+?) \| (.+) \|$", annex, re.M)
-        indexed = [row[0] for row in rows]
-        self.assertEqual(len(indexed), len(set(indexed)), "a requirement is indexed twice")
-        self.assertEqual(set(defined), set(indexed), "the body and the index list different requirements")
-        self.assertTrue(set(ids) <= set(indexed))
+        rows = re.findall(r"^\| ((?:DEF|VAL|OPS|BIZ|CONF)-\d{3}) \| (.+) \|$", read("conformance/traceability.md"), re.M)
+        traced = [row[0] for row in rows]
+        self.assertEqual(len(traced), len(set(traced)), "a requirement is traced twice")
+        self.assertEqual(set(defined), set(traced), "the specification and the traceability list different requirements")
+        self.assertTrue(set(ids) <= set(traced))
         sources = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "conformance" / "tests").rglob("test_*.py"))
-        for requirement, _, verified in rows:
+        for requirement, verified in rows:
             self.assertTrue(verified.strip() in ("implementation", "review") or re.findall(r"`(test_\w+)`", verified), f"{requirement} says nothing about how it is verified")
             for name in re.findall(r"`(test_\w+)`", verified):
                 self.assertIn(f"def {name}(", sources, f"{requirement} names a test that does not exist: {name}")
-        for rule, _, verified in re.findall(r"^\| (VAL-\d{3}) \| .+? \| .+? \| (.+) \|$", body, re.M) and [(r[0], None, r[1]) for r in re.findall(r"^\| (VAL-\d{3}) \| .+? \| .+? \| (.+) \|$", body, re.M)]:
-            for name in re.findall(r"`(test_\w+)`", verified):
-                self.assertIn(f"def {name}(", sources, f"{rule} names a test that does not exist: {name}")
 
     def test_the_three_models_and_the_three_directories_are_in_one_place_each(self) -> None:
         core = read("spec/models.md")

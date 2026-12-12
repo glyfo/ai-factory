@@ -2,7 +2,7 @@
 
 Status: evidence, not normative. The blocks between `generated` markers are written by `python3 conformance/report_validation.py --write` from the definitions and from the tests that were run. Do not edit them by hand. A test fails when a block is out of date. The text outside the blocks is written by hand.
 
-The five validation levels are defined in [the specification](../spec/specification.md#validation-levels). Results are reported by level, and the size of the architecture is reported apart from the size of a use case.
+The five validation levels are defined in [the validation levels](validation-levels.md). Results are reported by level, and the size of the architecture is reported apart from the size of a use case.
 
 ## Architecture metrics
 
@@ -12,8 +12,8 @@ These describe the architecture and its conformance framework. They do not depen
 | Metric | Value | Source |
 | --- | --- | --- |
 | Core entities | 5 | spec/specification.md, Entities |
-| Validator rules | 19 | spec/specification.md section 6 |
-| Validation levels | 5 | spec/specification.md, Validation levels |
+| Validator rules | 18 | spec/specification.md section 6 |
+| Validation levels | 5 | conformance/validation-levels.md |
 | Definition schemas | 7 | spec/schemas/ |
 | Conformance fixture Stages | 4 | conformance/tests/fixtures/example/ |
 <!-- /generated:architecture -->

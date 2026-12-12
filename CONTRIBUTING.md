@@ -42,8 +42,15 @@ Edit the file in `reference/use-cases/<id>/scenarios/`, keep its class honest (`
 
 ### Change the specification
 
-A change to a requirement SHOULD be supported by what the use cases show. Give the requirement an identifier in [the specification](spec/specification.md), add it to Annex A with the test that verifies it, then change the validator, the schemas and the fixture, and add a negative test for it. The examples in the specification must equal the fixture, and `check.py` fails when a requirement has no index row or names a test that does not exist. Record the change in the changelog.
+A change to a requirement SHOULD be supported by what the use cases show. Give the requirement an identifier in [the specification](spec/specification.md), add it to [traceability.md](conformance/traceability.md) with the test that verifies it, then change the validator, the schemas and the fixture, and add a negative test for it. The examples in the specification must equal the fixture, and `check.py` fails when a requirement is not traced or names a test that does not exist. A retired identifier is never reused. Record the change in the changelog.
 
 ### Release
 
-Follow the versioning requirements of [the specification](spec/specification.md#9-versioning-and-releases). Run `python3 conformance/report_validation.py --write` and `python3 conformance/check.py`, then merge to `main`, tag, push the tag and create the GitHub release with the changelog entry as notes.
+Follow the rules in [Versions and releases](#versions-and-releases). Run `python3 conformance/report_validation.py --write` and `python3 conformance/check.py`, then merge to `main`, tag, push the tag and create the GitHub release with the changelog entry as notes.
+
+## Versions and releases
+
+- The repository has one version, in `VERSION`, as `MAJOR.MINOR.PATCH`. The specification, the definitions, the tools and the documents share it. There is no separate specification version, and no file name carries a version.
+- The version agrees across `VERSION`, a line `Version <VERSION>.` near the top of `README.md`, the newest `## <version>` heading of `CHANGELOG.md` and the `Version:` line of the specification. The validator rejects a repository where any of them disagree.
+- A release is a tag `v<VERSION>` on `main` and a GitHub release with the changelog entry as notes, made only when the validation passes. A tag is never moved or reused, and a mistake is fixed in a new patch version.
+- The version is bumped in the same commit as the change that needs it. While the major version is 0, any change may be a patch version. From 1.0.0, a change to a requirement is a minor or major version, and documentation and tooling fixes are patch versions.
