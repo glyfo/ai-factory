@@ -283,6 +283,8 @@ Normative for engines. [operations.md](operations.md) gives the record formats a
 
 **OPS-012** Operations records are append-only. A correction MUST be a new record.
 
+**OPS-013** A Run, a Stage execution and an Attempt record MUST conform to `spec/schemas/run.schema.json`, `spec/schemas/stage-execution.schema.json` and `spec/schemas/attempt.schema.json`. A cost, a token count or a time that is not known MUST be absent and MUST NOT be zero.
+
 ## 8. Factory Business Output
 
 Normative for the rules below, and otherwise informative. [business-output.md](business-output.md) explains the model.

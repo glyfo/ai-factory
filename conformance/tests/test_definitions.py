@@ -217,18 +217,25 @@ class DefinitionValidationTests(unittest.TestCase):
 
     def test_operations_examples_conform_to_their_schemas(self) -> None:
         text = (ROOT / "spec/operations.md").read_text(encoding="utf-8")
-        schemas = {"artifact-instance": '"type"', "evidence": '"kind"'}
+        recognise = {
+            "artifact-instance": lambda record: "type_version" in record,
+            "evidence": lambda record: "kind" in record,
+            "run": lambda record: "line_version" in record,
+            "stage-execution": lambda record: "stage_version" in record,
+            "attempt": lambda record: "executors" in record,
+        }
         checked = []
-        for block in re.findall(r"```yaml\n(.*?)```", text, re.S):
-            record = VALIDATOR.parse_yaml(block)
-            for name, marker in schemas.items():
-                if (name == "artifact-instance" and "type_version" in record) or (name == "evidence" and "kind" in record):
+        records = [VALIDATOR.parse_yaml(block) for block in re.findall(r"```yaml\n(.*?)```", text, re.S)]
+        records += [__import__("json").loads(block) for block in re.findall(r"```json\n(.*?)```", text, re.S)]
+        for record in records:
+            for name, matches in recognise.items():
+                if matches(record):
                     schema = __import__("json").loads((ROOT / f"spec/schemas/{name}.schema.json").read_text(encoding="utf-8"))
                     errors: list[str] = []
                     VALIDATOR.validate_value(record, schema, name, errors)
                     self.assertEqual(errors, [], name)
                     checked.append(name)
-        self.assertEqual(sorted(checked), ["artifact-instance", "evidence"])
+        self.assertEqual(sorted(checked), ["artifact-instance", "attempt", "evidence", "run", "stage-execution"])
 
     def test_a_factory_validates_on_its_own_with_the_definitions_it_uses(self) -> None:
         factories = sorted(path.name for path in (ROOT / "reference/factories").iterdir() if path.is_dir())

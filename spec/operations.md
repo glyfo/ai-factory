@@ -1,6 +1,6 @@
 # Factory Operations contract
 
-Status: the contract of the Factory Operations model. The record formats are normative through `spec/schemas/artifact-instance.schema.json` and `spec/schemas/evidence.schema.json`. The responsibilities below are requirements for an implementation, not capabilities of this repository.
+Status: the contract of the Factory Operations model. The record formats are normative through the schemas `run`, `stage-execution`, `attempt`, `artifact-instance` and `evidence` in `spec/schemas/`. The responsibilities below are requirements for an implementation, not capabilities of this repository.
 
 This reference defines the boundary between the Factory Definition model and an Operations implementation. It does not define a runtime, storage layout, command, provider, or orchestration engine.
 
@@ -24,15 +24,53 @@ A Run is the operational record for one execution of a versioned Line. Its statu
 ```yaml
 id: run-001
 factory: example
+factory_version: 1.0.0
 line: document-to-package
 line_version: 1.0.0
 status: running
 wait_reason: plan_approval
+inputs:
+  - brief-001
+started_at: 2026-12-03T11:00:00Z
 ```
+
+`inputs` lists the Artifact instances the Run started with. `started_at` and `ended_at` are timestamps. `cost` is optional, and a cost that is not known is absent and never zero. The record follows `spec/schemas/run.schema.json` (OPS-013).
 
 `wait_reason` is optional. Its value is an approval reason such as `plan_approval` or `release_approval`, or `human_review`, when the Run needs a person before it can continue. A waiting Run remains `running`. `done` and `failed` are the only terminal Run states.
 
 A Stage definition has no operational state. Its execution inside a Run moves from `pending` to `running`, then to `done` or `failed`. An unsuccessful attempt can retry while the recovery policy permits it. Operations records every attempt.
+
+```json
+{
+  "run": "run-001",
+  "stage": "plan.design",
+  "stage_version": "1.0.0",
+  "status": "done",
+  "attempts": 2
+}
+```
+
+A Stage execution follows `spec/schemas/stage-execution.schema.json`, and an Attempt follows `spec/schemas/attempt.schema.json` (OPS-013).
+
+```json
+{
+  "run": "run-001",
+  "stage": "plan.design",
+  "number": 2,
+  "executors": [
+    {"executor": "logic", "result": "not_covered"},
+    {"executor": "agent", "result": "review", "confidence": 0.64, "skills": ["outline.structure"]}
+  ],
+  "outcome": "accepted",
+  "criteria": [{"id": "plan-covers-sections", "passed": true, "source": "deterministic"}],
+  "inputs": ["brief-001"],
+  "outputs": ["plan-001"],
+  "started_at": "2026-12-03T11:05:00Z",
+  "ended_at": "2026-12-03T11:06:10Z"
+}
+```
+
+An executor entry has the fields of its executor: `confidence` only for an `agent`, and a `role` for a `human`. The outcome of an Attempt is `accepted`, `rejected` or `failed`. A cost or a token count that is not known is absent and never zero.
 
 ```text
 Run                                  Stage execution

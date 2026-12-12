@@ -66,6 +66,7 @@ Retired identifiers are never reused, so numbers have gaps.
 | OPS-010 | `test_operations_examples_conform_to_their_schemas` |
 | OPS-011 | implementation |
 | OPS-012 | implementation |
+| OPS-013 | `test_operations_examples_conform_to_their_schemas`, `test_the_record_schemas_accept_valid_records_and_reject_invalid_ones`, `test_an_unknown_cost_is_absent_and_never_zero`, `test_every_status_of_the_lifecycle_is_accepted_and_nothing_else` |
 
 ## Artifact package
 

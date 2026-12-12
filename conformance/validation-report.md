@@ -14,7 +14,7 @@ These describe the architecture and its conformance framework. They do not depen
 | Core entities | 5 | spec/specification.md, Entities |
 | Validator rules | 18 | spec/specification.md section 6 |
 | Validation levels | 5 | conformance/validation-levels.md |
-| Definition schemas | 8 | spec/schemas/ |
+| Definition schemas | 11 | spec/schemas/ |
 | Conformance fixture Stages | 4 | conformance/tests/fixtures/example/ |
 <!-- /generated:architecture -->
 
@@ -29,7 +29,7 @@ The number of tests defined in each file, counted from the source.
 <!-- generated:tests -->
 | Validation level | Tests defined | Tests |
 | --- | --- | --- |
-| Specification conformance | 47 | `conformance/tests/test_definitions.py`, `conformance/tests/test_packages.py` |
+| Specification conformance | 50 | `conformance/tests/test_definitions.py`, `conformance/tests/test_packages.py`, `conformance/tests/test_records.py` |
 | Factory conformance | 13 | `conformance/tests/test_factories.py` |
 | Scenario representability | 12 | `conformance/tests/use_cases/test_scenarios.py` |
 | Runtime integration | 0 | none in this repository |
@@ -44,7 +44,7 @@ The result of running each group of tests with `python3 -m unittest discover -s 
 <!-- generated:executed -->
 | Validation level | Tests run | Result |
 | --- | --- | --- |
-| Specification conformance | 47 | passed |
+| Specification conformance | 50 | passed |
 | Factory conformance | 13 | passed |
 | Scenario representability | 12 | passed |
 | Runtime integration | 0 | not executed: needs a runtime or observed results |

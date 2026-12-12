@@ -28,7 +28,7 @@ REPORT = ROOT / "conformance" / "validation-report.md"
 
 # Validation levels, in the order of conformance/validation-levels.md, with the tests that exercise them.
 LEVELS = (
-    ("Specification conformance", ("conformance/tests/test_definitions.py", "conformance/tests/test_packages.py"), ("test_definitions.py", "test_packages.py")),
+    ("Specification conformance", ("conformance/tests/test_definitions.py", "conformance/tests/test_packages.py", "conformance/tests/test_records.py"), ("test_definitions.py", "test_packages.py", "test_records.py")),
     ("Factory conformance", ("conformance/tests/test_factories.py",), "test_factories.py"),
     ("Scenario representability", ("conformance/tests/use_cases/test_scenarios.py",), "test_scenarios.py"),
     ("Runtime integration", (), None),
