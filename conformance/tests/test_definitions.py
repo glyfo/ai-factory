@@ -1,0 +1,254 @@
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURE = ROOT / "conformance" / "tests" / "fixtures" / "example"
+SPEC = importlib.util.spec_from_file_location("definition_validator", ROOT / "conformance" / "validate_definitions.py")
+assert SPEC and SPEC.loader
+VALIDATOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(VALIDATOR)
+
+STAGES = "reference/factories/example/stages"
+LINE = "reference/factories/example/lines/document-to-package.yaml"
+
+
+class DefinitionValidationTests(unittest.TestCase):
+    def copy_repository(self) -> tuple[tempfile.TemporaryDirectory[str], Path]:
+        """Copy the repository and overlay the conformance fixture on it."""
+        temporary_directory = tempfile.TemporaryDirectory()
+        destination = Path(temporary_directory.name) / "ai-factory"
+        skipped = {".git", ".venv", "__pycache__", "fixtures"}
+        definitions = {"factories", "skills", "artifacts"}
+
+        def ignore(directory: str, names: list[str]) -> set[str]:
+            return {name for name in names if name in skipped or (Path(directory) == ROOT / "reference" and name in definitions)}
+
+        shutil.copytree(ROOT, destination, ignore=ignore)
+        shutil.copytree(FIXTURE, destination, dirs_exist_ok=True)
+        return temporary_directory, destination
+
+    def mutate(self, relative_path: str, old: str, new: str) -> list[str]:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        path = repository / relative_path
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1), encoding="utf-8")
+        return VALIDATOR.validate(repository)
+
+    def append(self, relative_path: str, extra: str) -> list[str]:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        path = repository / relative_path
+        path.write_text(path.read_text(encoding="utf-8") + extra, encoding="utf-8")
+        return VALIDATOR.validate(repository)
+
+    def graph(self) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "conformance/validate_definitions.py", "--root", str(FIXTURE), "--graph"],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+
+    def test_the_repository_validates(self) -> None:
+        result = subprocess.run([sys.executable, "conformance/validate_definitions.py"], cwd=ROOT, capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Definition validation passed.", result.stdout)
+
+    def test_fixture_validates(self) -> None:
+        self.assertEqual(VALIDATOR.validate(FIXTURE), [])
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        self.assertEqual(VALIDATOR.validate(repository), [])
+
+    def test_fixture_line_declares_its_inputs_outputs_and_stages(self) -> None:
+        line = VALIDATOR.parse_yaml((FIXTURE / LINE).read_text(encoding="utf-8"))
+        self.assertEqual(line["input_artifacts"], ["source-document", "style-guide"])
+        self.assertEqual(line["output_artifacts"], ["package"])
+        self.assertEqual(line["stages"], ["brief.extract", "plan.design", "plan.review", "package.build"])
+
+    def test_validator_rejects_an_unknown_stage_in_a_line(self) -> None:
+        errors = self.mutate(LINE, "  - brief.extract\n", "  - brief.extract\n  - missing.stage\n")
+        self.assertIn("Line 'document-to-package': unknown Stage 'missing.stage'", errors)
+
+    def test_validator_rejects_a_stage_cycle(self) -> None:
+        errors = self.mutate(f"{STAGES}/brief.extract.yaml", "  - source-document\n", "  - source-document\n  - plan\n")
+        self.assertIn("Line 'document-to-package': Stage dependencies contain a cycle", errors)
+
+    def test_validator_rejects_a_stage_input_without_an_upstream_producer(self) -> None:
+        errors = self.mutate(LINE, "  - source-document\n", "")
+        self.assertIn(
+            "Line 'document-to-package': Stage 'brief.extract' input Artifact 'source-document' has no Line input or upstream producer",
+            errors,
+        )
+
+    def test_validator_rejects_an_input_with_two_providers(self) -> None:
+        errors = self.mutate(f"{STAGES}/plan.review.yaml", "output_artifacts:\n  - approved-plan\n", "output_artifacts:\n  - approved-plan\n  - brief\n")
+        self.assertIn("Line 'document-to-package': Stage 'plan.design' input Artifact 'brief' has more than one provider", errors)
+
+    def test_validator_rejects_an_unconsumed_line_input(self) -> None:
+        errors = self.mutate(LINE, "  - style-guide\n", "  - style-guide\n  - package\n")
+        self.assertIn("Line 'document-to-package': input 'package' is not consumed", errors)
+
+    def test_validator_rejects_a_line_output_no_stage_produces(self) -> None:
+        errors = self.mutate(LINE, "output_artifacts:\n  - package\n", "output_artifacts:\n  - package\n  - plan\n  - brief\n  - approved-plan\n  - source-document\n")
+        self.assertIn("Line 'document-to-package': no Stage produces output Artifact 'source-document'", errors)
+
+    def test_validator_rejects_a_factory_output_no_line_produces(self) -> None:
+        errors = self.mutate("reference/factories/example/factory.yaml", "outputs:\n", "outputs:\n  - brief\n")
+        self.assertIn("Factory 'example': no Line produces output 'brief'", errors)
+
+    def test_validator_rejects_an_undeclared_line_output(self) -> None:
+        errors = self.mutate("reference/factories/example/factory.yaml", "outputs:\n  - package\n", "outputs:\n  - brief\n")
+        self.assertIn("Factory 'example': Line 'document-to-package' produces undeclared Artifact 'package'", errors)
+
+    def test_validator_rejects_a_stage_no_line_uses(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        source = repository / f"{STAGES}/brief.extract.yaml"
+        (repository / f"{STAGES}/orphan.extract.yaml").write_text(source.read_text(encoding="utf-8").replace("id: brief.extract", "id: orphan.extract"), encoding="utf-8")
+        self.assertIn("Stage 'orphan.extract': not used by any Line", VALIDATOR.validate(repository))
+
+    def test_validator_rejects_a_skill_that_shares_a_stage_id(self) -> None:
+        errors = self.mutate("reference/skills/outline.structure/skill.yaml", "id: outline.structure", "id: package.build")
+        self.assertIn("Skill 'package.build': id collides with Stage 'package.build'", errors)
+
+    def test_validator_rejects_removed_stage_fields(self) -> None:
+        for field in ("depends_on", "inputs", "outputs", "when"):
+            errors = self.append(f"{STAGES}/brief.extract.yaml", f"\n{field}:\n  - something\n")
+            self.assertIn(f"reference/factories/example/stages/brief.extract.yaml: unsupported field '{field}'", errors)
+
+    def test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode(self) -> None:
+        errors = self.mutate(f"{STAGES}/package.build.yaml", "executor: logic", "executor: agent")
+        self.assertIn("Stage 'package.build': deterministic mode requires executor 'logic'", errors)
+
+    def test_validator_rejects_a_line_its_factory_does_not_list(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        source = repository / LINE
+        (repository / "reference/factories/example/lines/unlisted.yaml").write_text(source.read_text(encoding="utf-8").replace("id: document-to-package", "id: unlisted"), encoding="utf-8")
+        self.assertIn("Line 'unlisted': not listed by Factory 'example'", VALIDATOR.validate(repository))
+
+    def test_validator_rejects_a_stage_outside_a_factory_directory(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        (repository / "reference/factories/stray/stages").mkdir(parents=True)
+        source = repository / f"{STAGES}/brief.extract.yaml"
+        (repository / "reference/factories/stray/stages/stray.step.yaml").write_text(source.read_text(encoding="utf-8").replace("id: brief.extract", "id: stray.step"), encoding="utf-8")
+        self.assertTrue(any("Stage 'stray.step': reference/factories/stray/stages/stray.step.yaml is not inside a Factory directory" in error for error in VALIDATOR.validate(repository)))
+
+    def test_validator_rejects_a_skill_and_an_artifact_no_stage_uses(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        (repository / "reference/skills/unused").mkdir()
+        (repository / "reference/skills/unused/skill.yaml").write_text("id: unused.skill\nversion: 1.0.0\ndescription: Unused.\nimplementation:\n  type: instructional\n  entrypoint: SKILL.md\n", encoding="utf-8")
+        (repository / "reference/skills/unused/SKILL.md").write_text("# Unused\n", encoding="utf-8")
+        (repository / "reference/artifacts/unused").mkdir()
+        (repository / "reference/artifacts/unused/artifact.yaml").write_text("id: unused-artifact\nversion: 1.0.0\ndescription: Unused.\nformat: json\ncontract:\n  required_fields:\n    - field\n", encoding="utf-8")
+        errors = VALIDATOR.validate(repository)
+        self.assertIn("Skill 'unused.skill': not used by any Stage", errors)
+        self.assertIn("Artifact 'unused-artifact': not used by any Stage", errors)
+
+    def test_validator_rejects_a_duplicate_id(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        source = repository / "reference/artifacts/plan/artifact.yaml"
+        (repository / "reference/artifacts/plan-copy").mkdir()
+        (repository / "reference/artifacts/plan-copy/artifact.yaml").write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+        self.assertTrue(any("duplicate ID 'plan'" in error for error in VALIDATOR.validate(repository)))
+
+    def test_validator_rejects_an_id_that_breaks_its_pattern(self) -> None:
+        errors = self.mutate("reference/artifacts/plan/artifact.yaml", "id: plan", "id: Plan_One")
+        self.assertTrue(any("does not match required pattern" in error for error in errors))
+
+    def test_validator_rejects_an_invalid_version(self) -> None:
+        errors = self.mutate(f"{STAGES}/brief.extract.yaml", "version: 1.0.0", "version: one")
+        self.assertTrue(any("does not match required pattern" in error for error in errors))
+
+    def test_validator_rejects_a_line_that_receives_and_produces_one_artifact_type(self) -> None:
+        errors = self.mutate(LINE, "  - style-guide\n", "  - style-guide\n  - brief\n")
+        self.assertIn("Line 'document-to-package': Stage 'plan.design' input Artifact 'brief' has more than one provider", errors)
+
+    def test_validator_rejects_a_skill_that_declares_artifacts_or_acceptance(self) -> None:
+        errors = self.append("reference/skills/outline.structure/skill.yaml", "input_artifacts:\n  - brief\nacceptance:\n  done: Done.\n")
+        self.assertIn("reference/skills/outline.structure/skill.yaml: unsupported field 'input_artifacts'", errors)
+        self.assertIn("reference/skills/outline.structure/skill.yaml: unsupported field 'acceptance'", errors)
+
+    def test_validator_rejects_an_artifact_without_a_contract(self) -> None:
+        errors = self.mutate("reference/artifacts/plan/artifact.yaml", "contract:\n  required_fields:\n    - content\n", "")
+        self.assertTrue(any("missing required field 'contract'" in error for error in errors))
+
+    def test_validator_rejects_an_unknown_executor(self) -> None:
+        errors = self.mutate(f"{STAGES}/plan.review.yaml", "executor: human", "executor: robot")
+        self.assertTrue(any("unsupported value 'robot'" in error for error in errors))
+
+    def test_validator_rejects_an_invalid_acceptance_mapping(self) -> None:
+        errors = self.mutate(f"{STAGES}/plan.review.yaml", "  decision-recorded:", "  Decision-Recorded:")
+        self.assertTrue(any("does not match required pattern" in error for error in errors))
+        errors = self.mutate(f"{STAGES}/plan.review.yaml", "acceptance:\n  decision-recorded: The decision on the plan is recorded with the reviewing role.\n", "acceptance:\n")
+        self.assertTrue(any("acceptance" in error for error in errors))
+
+    def test_validator_rejects_a_missing_stage_objective(self) -> None:
+        errors = self.mutate(f"{STAGES}/brief.extract.yaml", "objective: Extract the key points of a source document into a brief.\n", "")
+        self.assertTrue(any("missing required field 'objective'" in error for error in errors))
+
+    def test_validator_rejects_a_missing_skill_entrypoint(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        (repository / "reference/skills/text.extract/SKILL.md").unlink()
+        self.assertTrue(any("missing implementation entrypoint 'SKILL.md'" in error for error in VALIDATOR.validate(repository)))
+
+    def test_validator_rejects_a_version_that_disagrees_across_files(self) -> None:
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        errors = self.mutate("README.md", f"Version {version}.", "Version 0.0.1.")
+        self.assertTrue(any(error.startswith("README.md: states a different version") for error in errors))
+        errors = self.mutate("CHANGELOG.md", f"## {version}", "## 0.0.1")
+        self.assertTrue(any(error.startswith("CHANGELOG.md: newest entry") for error in errors))
+        errors = self.mutate("spec/specification.md", f"Version: {version}", "Version: 0.0.1")
+        self.assertTrue(any(error.startswith("spec/specification.md: states a different version") for error in errors))
+
+    def test_operations_examples_conform_to_their_schemas(self) -> None:
+        text = (ROOT / "spec/operations.md").read_text(encoding="utf-8")
+        schemas = {"artifact-instance": '"type"', "evidence": '"kind"'}
+        checked = []
+        for block in re.findall(r"```yaml\n(.*?)```", text, re.S):
+            record = VALIDATOR.parse_yaml(block)
+            for name, marker in schemas.items():
+                if (name == "artifact-instance" and "type_version" in record) or (name == "evidence" and "kind" in record):
+                    schema = __import__("json").loads((ROOT / f"spec/schemas/{name}.schema.json").read_text(encoding="utf-8"))
+                    errors: list[str] = []
+                    VALIDATOR.validate_value(record, schema, name, errors)
+                    self.assertEqual(errors, [], name)
+                    checked.append(name)
+        self.assertEqual(sorted(checked), ["artifact-instance", "evidence"])
+
+    def test_graph_prints_the_inferred_production_graph(self) -> None:
+        result = self.graph()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("  package.build  <- brief.extract, plan.review\n", result.stdout)
+
+    def test_specification_examples_match_the_fixture(self) -> None:
+        specification = (ROOT / "spec/specification.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"```yaml\n(.*?)```", specification, re.S)
+        self.assertEqual(blocks[0], (FIXTURE / f"{STAGES}/plan.review.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(blocks[1], (FIXTURE / LINE).read_text(encoding="utf-8"))
+        graph = specification.split("Expected output for the fixture Line:\n\n```text\n", 1)[1].split("```", 1)[0]
+        self.assertEqual(self.graph().stdout, graph)
+
+    def test_repository_has_no_runtime_code_or_dependencies(self) -> None:
+        requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual([line for line in requirements if line.strip() and not line.startswith("#")], [])
+        for suffix in (".sh", ".js", ".ts"):
+            self.assertEqual(list(ROOT.glob(f"**/*{suffix}")) and [p for p in ROOT.glob(f"**/*{suffix}") if ".venv" not in p.parts], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

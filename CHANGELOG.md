@@ -2,16 +2,32 @@
 
 ## 0.7.7
 
-The repository is named AI Factory Core. No schema, definition, Factory or conformance rule changed. A release title cannot change a published tag, so the naming lands in a new version.
+The repository is named AI Factory Core and its specification is structured as a formal specification. No Factory, schema or validator rule changed, and the repository keeps one version.
 
 ### Changed
 
-- The README, the specification and the core domain reference are titled AI Factory Core. A naming section in `docs/core-domain.md` fixes the terms: AI Factory Core, AI Factory, Reference Factory and engine.
-- The README separates Core, the reference Factories built on it and the implementations that execute them.
+- **Name.** README, specification and models document are titled AI Factory Core. Core, AI Factory, Reference Factory and Engine are defined in the specification.
+- **Layout.** The repository has four areas, one directory each: `spec/` (the specification), `conformance/` (tools and tests), `reference/` (Reference Factories and use cases) and `evolution/` (evidence, decisions, proposals). Moves keep git history. Where things went:
+
+| Before | Now |
+| --- | --- |
+| `docs/specification.md`, `docs/core-domain.md` | `spec/specification.md`, `spec/models.md` |
+| `docs/operations.md`, `docs/stage-contract.md`, `docs/observability.md`, `docs/business-output.md`, `docs/references.md` | `spec/` with the same names |
+| `schemas/` | `spec/schemas/` |
+| `factories/`, `skills/`, `artifacts/` | `reference/factories/`, `reference/skills/`, `reference/artifacts/` |
+| `docs/use-cases/` | `reference/use-cases/` |
+| `docs/architecture/` | `evolution/` |
+| `scripts/`, `tests/` | `conformance/`, `conformance/tests/` |
+
+- **Specification structure.** `spec/specification.md` has an abstract, conventions with requirement language, terms, conformance classes (definition set, Reference Factory, engine), the Definition model, the validation rules, Operations requirements, Business Output rules, use case rules, versioning and an evolution section. Every requirement has an identifier, and Annex A says how each is verified.
+- The validator and the report script read the new layout. The fixture is nested under `reference/` so that it mirrors the real layout.
 
 ### Added
 
-- `docs/architecture/evaluation-gtm-factory.md`: an evaluation of a Go-to-Market Factory as a candidate use case. It adds no definition. GTM becomes the first candidate in `docs/use-cases/candidates.md`.
+- Requirement identifiers (`DEF`, `VAL`, `OPS`, `BIZ`, `UC`, `VER`, `CONF`) and a traceability test: every requirement is defined once, indexed once, and names a test that exists, or `implementation`, or `review`.
+- Tests for a duplicate id, an id that breaks its pattern, an invalid version, a Line that receives and produces one Artifact type, a Skill that declares Artifacts or acceptance, an Artifact without a contract, and that the examples in the Operations contract follow their schemas.
+- A `README.md` in each new top-level directory.
+- `evolution/evaluation-gtm-factory.md`: an evaluation of a Go-to-Market Factory as a candidate use case. It adds no definition. GTM becomes the first candidate in `reference/use-cases/candidates.md`.
 
 ## 0.7.6
 
@@ -89,7 +105,7 @@ The repository has one version. No definition, schema or rule changed.
 
 ## 0.7.2
 
-Documentation only. The definition format stays [v0.7.1](docs/specification.md); no schema, validator, Stage, Skill or Artifact changed.
+Documentation only. The definition format stays [v0.7.1](spec/specification.md); no schema, validator, Stage, Skill or Artifact changed.
 
 ### Changed
 
@@ -103,7 +119,7 @@ Documentation only. The definition format stays [v0.7.1](docs/specification.md);
 
 ## 0.7.1
 
-0.7.0 was never released. This entry covers all changes since 0.6.0. The specification is [docs/specification.md](docs/specification.md).
+0.7.0 was never released. This entry covers all changes since 0.6.0. The specification is [docs/specification.md](spec/specification.md).
 
 ### Added
 

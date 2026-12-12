@@ -2,7 +2,7 @@
 
 **The core architecture that every AI Factory is defined with.**
 
-Version 0.7.7. AI Factory Core specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
+Version 0.7.7. AI Factory Core specification: [spec/specification.md](spec/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
 
 ## What AI Factory Core is
 
@@ -10,11 +10,11 @@ AI Factory Core is the part that stays the same from one AI Factory to the next.
 
 | Layer | What it is | Where |
 | --- | --- | --- |
-| AI Factory Core | The architecture: the definition format, the Operations contract, the Business Output Model and the conformance framework. This repository's specification. | `docs/`, `schemas/`, `scripts/`, `tests/` |
-| Reference Factories | Factories that apply Core to a business domain, as evidence for Core. Web is complete. GTM, Media, Software and Marketing are candidates. | `factories/`, `skills/`, `artifacts/`, `docs/use-cases/` |
+| AI Factory Core | The architecture: the definition format, the Operations contract, the Business Output Model and the conformance framework. This repository's specification and its conformance framework. | `spec/`, `conformance/` |
+| Reference Factories | Factories that apply Core to a business domain, as evidence for Core. Web is complete. GTM, Media, Software and Marketing are candidates. | `reference/` |
 | Implementations | Engines that execute Factories under Core's Operations contract. None is in this repository. | Outside |
 
-Core is a specification and not an engine. An engine implements Core's Operations contract, so that any Factory defined with Core can run on it. The terms are fixed in [core-domain.md](docs/core-domain.md#naming).
+Core is a specification and not an engine. An engine implements Core's Operations contract, so that any Factory defined with Core can run on it. The terms are fixed in [models.md](spec/models.md#naming).
 
 An AI Factory, in Core's terms, is a production system whose **Factory** declares what a business wants produced and why. It is made of **Lines**, which turn input **Artifacts** into output Artifacts through **Stages**, which use reusable **Skills**. Each Stage states what it must produce and when the result is accepted. The architecture describes the production, how its execution must be governed, and what it means for the business. It does not depend on a business domain, model provider, AI model, or execution runtime.
 
@@ -32,30 +32,31 @@ An AI Factory, in Core's terms, is a production system whose **Factory** declare
 
 ## Repository layout
 
+The repository has four areas, one directory each.
+
 ```text
 ai-factory/
-├── VERSION          The single repository version
+├── VERSION          The single version of the specification and of everything in the repository
 ├── README.md        This file
 ├── CHANGELOG.md     One entry per release
 ├── CONTRIBUTING.md  How to change the repository: playbooks for each kind of change
 ├── SECURITY.md      How to report a vulnerability
 ├── LICENSE          Apache License 2.0
 ├── requirements.txt No dependencies, on purpose
-├── docs/
-│   ├── specification.md   The normative specification
-│   ├── core-domain.md     The three models and the entity boundaries
-│   ├── operations.md      The Operations contract (with stage-contract.md, observability.md)
+├── spec/            1. The AI Factory Core specification
+│   ├── specification.md   The normative specification, with requirement identifiers
+│   ├── models.md          The three models, the lifecycle and the entity boundaries
+│   ├── operations.md      The Operations contract (with stage-contract.md and observability.md)
 │   ├── business-output.md The Business Output Model
-│   ├── use-cases/         Standard, template, one document per use case, its scenarios and graph
-│   └── architecture/      Gap register, decisions, validation report, proposal for the next version
-├── schemas/         JSON Schema contracts
-├── factories/       Factory, Line and Stage definitions, one directory per use case
-├── skills/          Skill definitions, in groups
-├── artifacts/       Artifact type definitions and contracts
-├── scripts/         check.py, validate_definitions.py, report_validation.py
-└── tests/           Tests by validation level
-    ├── fixtures/    Minimal conformance Factory
-    └── use_cases/   Scenario tests, one file per use case
+│   └── schemas/           JSON Schema contracts
+├── conformance/     2. The conformance framework: check.py, validate_definitions.py, report_validation.py
+│   └── tests/             Tests by validation level, with fixtures/ and use_cases/
+├── reference/       3. Reference Factories and use cases, built on Core
+│   ├── factories/         Factory, Line and Stage definitions, one directory per use case
+│   ├── skills/            Skill definitions, in groups
+│   ├── artifacts/         Artifact type definitions and contracts
+│   └── use-cases/         Standard, template, one document per use case, its scenarios and graph
+└── evolution/       4. Architecture evolution: gap register, decisions, validation report, proposals
 ```
 
 Every directory has a `README.md` that says what goes in it. To find the rule for something, use the [documentation map](#documentation-map).
@@ -65,9 +66,9 @@ Every directory has a `README.md` that says what goes in it. To find the rule fo
 The repository needs Python 3.10 or later and has no dependencies.
 
 ```bash
-python3 scripts/check.py                      # run every check, one exit code
-python3 scripts/validate_definitions.py --graph   # print each Line's inferred graph
-python3 scripts/report_validation.py --write  # refresh the generated metrics
+python3 conformance/check.py                          # run every check, one exit code
+python3 conformance/validate_definitions.py --graph   # print each Line's inferred graph
+python3 conformance/report_validation.py --write      # refresh the generated metrics
 ```
 
 `check.py` validates the definitions and runs the whole suite: the specification and fixture, every Factory as a complete use case, every scenario, and the consistency of the documents. CI runs it on every push. To change something, follow the matching playbook in [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -84,16 +85,16 @@ AI Factory defines the architecture of business-oriented production systems thro
 | Factory Operations | The responsibilities and contracts that govern execution, state, evidence, acceptance, continuity and recovery. |
 | Factory Business Output | The relation between business purpose, production objectives, produced Artifacts, deliverables, business acceptance and observed outcomes. |
 
-Operational records are not Definition entities. An Operations contract is not a runtime. Business Output adds no entity or schema field: results stay Artifacts. Factory Engineering, Factory Operations and Factory Evolution are lifecycle responsibilities and not models. The detail is in [core-domain.md](docs/core-domain.md#architectural-models).
+Operational records are not Definition entities. An Operations contract is not a runtime. Business Output adds no entity or schema field: results stay Artifacts. Factory Engineering, Factory Operations and Factory Evolution are lifecycle responsibilities and not models. The detail is in [models.md](spec/models.md#architectural-models).
 
 ### Four areas
 
 | Area | Responsibility | Where |
 | --- | --- | --- |
-| Architecture specification | The models, the definition format and the contracts. | `docs/specification.md`, `docs/core-domain.md`, `docs/operations.md`, `docs/stage-contract.md`, `docs/observability.md`, `docs/business-output.md`, `schemas/` |
-| Conformance framework | Verifies consistency of definitions, documents and use cases. | `scripts/`, `tests/`, `tests/fixtures/` |
-| Reference use cases | Concrete applications of the architecture to a business domain. | `factories/`, `skills/`, `artifacts/`, `docs/use-cases/` |
-| Architecture evolution | Evidence, decisions and proposals for the next version. | `docs/architecture/` |
+| Architecture specification | The models, the definition format and the contracts. | `spec/` |
+| Conformance framework | Verifies consistency of definitions, documents and use cases. | `conformance/` |
+| Reference use cases | Concrete applications of the architecture to a business domain. | `reference/` |
+| Architecture evolution | Evidence, decisions and proposals for the next version. | `evolution/` |
 
 ### Documentation map
 
@@ -101,14 +102,14 @@ Every rule has one authoritative document. Other documents link to it instead of
 
 | Topic | Authoritative document | Status |
 | --- | --- | --- |
-| Definition format, validator rules, validation levels, repository version | [specification.md](docs/specification.md) | Normative |
-| Entity responsibilities, boundaries, models, lifecycle | [core-domain.md](docs/core-domain.md) | Explanatory |
-| Runs, Artifact instances, evidence, contract versus implementation | [operations.md](docs/operations.md) | Contract |
-| Executors, human gates, attempts, proposed extensions | [stage-contract.md](docs/stage-contract.md) | Contract and proposals |
-| Records, views, OpenTelemetry mapping | [observability.md](docs/observability.md) | Contract |
-| Business purpose, deliverables, acceptance, outcomes | [business-output.md](docs/business-output.md) | Explanatory |
-| Use case structure and scenarios | [use-cases/README.md](docs/use-cases/README.md) | Standard |
-| Findings, decisions, validation results, the next version | [docs/architecture/](docs/architecture/gap-register.md) | Evidence, not normative |
+| Definition format, validator rules, validation levels, repository version | [specification.md](spec/specification.md) | Normative |
+| Entity responsibilities, boundaries, models, lifecycle | [models.md](spec/models.md) | Explanatory |
+| Runs, Artifact instances, evidence, contract versus implementation | [operations.md](spec/operations.md) | Contract |
+| Executors, human gates, attempts, proposed extensions | [stage-contract.md](spec/stage-contract.md) | Contract and proposals |
+| Records, views, OpenTelemetry mapping | [observability.md](spec/observability.md) | Contract |
+| Business purpose, deliverables, acceptance, outcomes | [business-output.md](spec/business-output.md) | Explanatory |
+| Use case structure and scenarios | [use-cases/README.md](reference/use-cases/README.md) | Standard |
+| Findings, decisions, validation results, the next version | [evolution/](evolution/gap-register.md) | Evidence, not normative |
 | Factory Specification invariants | This README | Normative |
 
 ## AI Factory Definition
@@ -231,7 +232,7 @@ stages:
   - package.build
 ```
 
-A Line declares what it receives, what it delivers, and which Stages take part. It declares no edges: order and parallelism follow from the Artifacts. The rules are in [the specification](docs/specification.md#3-line). `python3 scripts/validate_definitions.py --graph` prints the inferred graph of every Line.
+A Line declares what it receives, what it delivers, and which Stages take part. It declares no edges: order and parallelism follow from the Artifacts. The rules are in [the specification](spec/specification.md#line). `python3 conformance/validate_definitions.py --graph` prints the inferred graph of every Line.
 
 ## Stage
 
@@ -260,7 +261,7 @@ acceptance:
   style-consistency: The plan follows the style guide.
 ```
 
-The fields of a Stage, its contract and guidance, and its versioning rules are in [the specification](docs/specification.md#2-stage).
+The fields of a Stage, its contract and guidance, and its versioning rules are in [the specification](spec/specification.md#stage).
 
 A Stage is not an agent. A frontier model, specialized model, small language model, script, API, or human review can implement a Stage. The implementation can change when it continues to meet the Stage contract and acceptance criteria.
 
@@ -286,7 +287,7 @@ implementation:
 
 A Stage owns a production result. A Skill enables work needed to produce that result. For example, `outline.structure` can support report, presentation, and proposal Stages without knowing the complete Line.
 
-The difference between a Stage and a Skill, and the test that separates them, are in [the specification](docs/specification.md#5-stage-and-skill).
+The difference between a Stage and a Skill, and the test that separates them, are in [the specification](spec/specification.md#stage-and-skill).
 
 ## Artifact
 
@@ -302,11 +303,11 @@ contract:
     - content
 ```
 
-Artifact definitions describe a reusable type and contract. Artifact instances represent a concrete result. The [Factory Operations contract](docs/operations.md) defines the instance and evidence record formats.
+Artifact definitions describe a reusable type and contract. Artifact instances represent a concrete result. The [Factory Operations contract](spec/operations.md) defines the instance and evidence record formats.
 
 An Artifact can act as an input, intermediate result, output, reference, or evidence. These are contextual roles. A brief can be the output of a research Line and the input of report, presentation, and evaluation Lines without changing its type.
 
-Business output, product, and deliverable are not separate AI Factory Definition entities. Materialized results are Artifacts. See the [Business Output Model](docs/business-output.md).
+Business output, product, and deliverable are not separate AI Factory Definition entities. Materialized results are Artifacts. See the [Business Output Model](spec/business-output.md).
 
 ## Composition
 
@@ -328,19 +329,19 @@ Factories can also compose across domains. A Research Report can feed a Publishi
 
 ## Use cases
 
-A use case is a concrete application of AI Factory to a business domain: a complete Factory, its document, its scenarios and its tests. It shows that the architecture applies, and it is the evidence for changing the architecture. A Factory is defined by the business value it produces, not by the technology it uses. A use case never redefines a universal rule. The [use case standard](docs/use-cases/README.md) gives the structure, and the [template](docs/use-cases/TEMPLATE.md) is the starting point.
+A use case is a concrete application of AI Factory to a business domain: a complete Factory, its document, its scenarios and its tests. It shows that the architecture applies, and it is the evidence for changing the architecture. A Factory is defined by the business value it produces, not by the technology it uses. A use case never redefines a universal rule. The [use case standard](reference/use-cases/README.md) gives the structure, and the [template](reference/use-cases/TEMPLATE.md) is the starting point.
 
 | Use case | Status | Document | What it shows |
 | --- | --- | --- | --- |
-| Web Factory (`web`) | Complete, validated for representability | [web.md](docs/use-cases/web.md) | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size is in the [use case document](docs/use-cases/web.md#web-factory-metrics). |
-| GTM, Media, Software | Candidates, next. GTM is [evaluated](docs/architecture/evaluation-gtm-factory.md) | [candidates.md](docs/use-cases/candidates.md) | Producing the inputs of another Factory and per-element production (GTM), per-element production (Media), incremental production with dependencies (Software). |
-| Knowledge, Research, Education, Marketing | Candidates, later | [candidates.md](docs/use-cases/candidates.md) | See the document. |
+| Web Factory (`web`) | Complete, validated for representability | [web.md](reference/use-cases/web.md) | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size is in the [use case document](reference/use-cases/web.md#web-factory-metrics). |
+| GTM, Media, Software | Candidates, next. GTM is [evaluated](evolution/evaluation-gtm-factory.md) | [candidates.md](reference/use-cases/candidates.md) | Producing the inputs of another Factory and per-element production (GTM), per-element production (Media), incremental production with dependencies (Software). |
+| Knowledge, Research, Education, Marketing | Candidates, later | [candidates.md](reference/use-cases/candidates.md) | See the document. |
 
-What the use cases revealed is in the [gap register](docs/architecture/gap-register.md), the [architecture decisions](docs/architecture/decisions.md), the [validation report](docs/architecture/validation-report.md) and the [proposal for 0.8.0](docs/architecture/proposal-0.8.0.md).
+What the use cases revealed is in the [gap register](evolution/gap-register.md), the [architecture decisions](evolution/decisions.md), the [validation report](evolution/validation-report.md) and the [proposal for 0.8.0](evolution/proposal-0.8.0.md).
 
 ## Lifecycle
 
-AI Factory separates Factory Engineering, Factory Operations, and Factory Evolution. They are lifecycle responsibilities, not models. See [core-domain.md](docs/core-domain.md#lifecycle-responsibilities).
+AI Factory separates Factory Engineering, Factory Operations, and Factory Evolution. They are lifecycle responsibilities, not models. See [models.md](spec/models.md#lifecycle-responsibilities).
 
 | Responsibility | Purpose |
 | --- | --- |
@@ -427,7 +428,7 @@ An evaluator cannot change a Run or Stage-execution state. A decision model can 
 13. Validate a new production version before release.
 14. Artifact reuse respects compatibility, freshness, quality, and permissions.
 
-The [AI Factory Definition reference](docs/core-domain.md) defines the Factory Specification boundaries and versioning rules in more detail.
+The [AI Factory Definition reference](spec/models.md) defines the Factory Specification boundaries and versioning rules in more detail.
 
 ## Adoption strategy
 
@@ -445,4 +446,4 @@ Operations never changes an approved definition during a Run. Factory Evolution 
 
 ## References and license
 
-Read [the reference material](docs/references.md) for contract, evaluation, observability, and risk-management resources. This repository is licensed under the [Apache License 2.0](LICENSE).
+Read [the reference material](spec/references.md) for contract, evaluation, observability, and risk-management resources. This repository is licensed under the [Apache License 2.0](LICENSE).
