@@ -90,5 +90,6 @@ The validator and the tests also check rules that belong to this repository and 
 | Every Factory is a complete use case. | `test_every_factory_has_its_document_graph_and_scenarios` |
 | Generated metrics equal the definitions and the tests. | `test_generated_blocks_equal_the_computed_ones` |
 | Each Factory validates on its own, and a broken Factory does not stop another one. | `test_a_factory_validates_on_its_own_with_the_definitions_it_uses`, `test_a_broken_factory_does_not_stop_another_factory_from_validating`, `test_an_unknown_factory_is_reported` |
+| The entry fields that a contract declares agree with its required fields. | `test_declared_entry_fields_agree_with_the_required_fields` |
 | The graph can be limited to one Factory. | `test_the_graph_can_be_limited_to_one_factory` |
 | The consumers report gives the owner, the producers and the consumers of an Artifact. | `test_the_consumers_report_names_the_owner_the_producers_and_the_consumers`, `test_the_owner_is_undecided_when_several_factories_consume_an_artifact_and_none_produces_it` |

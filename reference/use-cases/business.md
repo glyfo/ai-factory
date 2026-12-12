@@ -180,7 +180,7 @@ Supported by the existing specification, without extension:
 
 Limits that this use case shows:
 
-- A contract lists only its top-level fields. The inner structure of each element, such as the source and the status of every statement, is carried by the draft and the register and is not checked.
+- The contracts of this Factory declare the fields of each entry (`entry_fields`), for example that every statement has a source and a status. A test checks that the declaration is consistent. Whether an instance follows it is checked by Operations, and this repository holds no instance.
 - A company with several business units, markets or models would need one definition for each. This Factory produces one definition per Run, and per-element production is not exercised.
 - The research behind the contracts used frameworks and a standard, not real companies. It found no source for staffing or managed-service models, so the unit of value and the delivery model are a design decision.
 - Expiry and out-of-date detection belong to Operations.

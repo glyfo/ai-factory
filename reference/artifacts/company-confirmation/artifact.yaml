@@ -9,3 +9,11 @@ contract:
     - rationale
     - answers
     - reviewed_items
+  entry_fields:
+    answers:
+      - question
+      - answer
+      - status
+    reviewed_items:
+      - item
+      - decision

@@ -15,3 +15,40 @@ contract:
     - key_partnerships
     - unit_of_value
     - delivery_model
+  entry_fields:
+    customer_segments:
+      - statement
+      - source
+      - status
+    value_propositions:
+      - statement
+      - source
+      - status
+    channels:
+      - statement
+      - source
+      - status
+    customer_relationships:
+      - statement
+      - source
+      - status
+    revenue_streams:
+      - statement
+      - source
+      - status
+    cost_structure:
+      - statement
+      - source
+      - status
+    key_resources:
+      - statement
+      - source
+      - status
+    key_activities:
+      - statement
+      - source
+      - status
+    key_partnerships:
+      - statement
+      - source
+      - status

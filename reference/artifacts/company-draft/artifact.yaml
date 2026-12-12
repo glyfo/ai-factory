@@ -7,5 +7,21 @@ contract:
     - business_model
     - capabilities
     - strategy
-    - source_references
     - unknowns
+  entry_fields:
+    business_model:
+      - element
+      - statement
+      - source
+      - status
+    capabilities:
+      - statement
+      - source
+      - status
+    strategy:
+      - statement
+      - source
+      - status
+    unknowns:
+      - element
+      - reason

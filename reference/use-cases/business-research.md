@@ -47,6 +47,6 @@ No source was found for staffing or managed-service business models. They are tr
 ## What this does not establish
 
 - No real company was studied. The contracts follow frameworks, and whether they serve a given company is untested.
-- The inner structure of each element, for example that every segment carries a source and a status, is not checked by the contracts, because a contract lists only its top-level fields.
+- The contracts declare the fields of each entry, for example that every segment carries a source and a status, but nothing in this repository checks an instance against them. That belongs to Operations.
 - The sources marked as secondary may paraphrase the originals inexactly.
 - Nothing here measures the effect of a confirmed definition on any outcome.

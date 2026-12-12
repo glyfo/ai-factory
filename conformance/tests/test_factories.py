@@ -46,6 +46,22 @@ class RealFactoryConformanceTests(unittest.TestCase):
             self.assertGreaterEqual(len(purpose.split()), 12, f"{factory}: the purpose is too short to state a business value")
             self.assertTrue(purpose.rstrip().endswith("."), factory)
 
+    def test_declared_entry_fields_agree_with_the_required_fields(self) -> None:
+        declared = 0
+        for path in sorted((ROOT / "reference" / "artifacts").glob("*/artifact.yaml")):
+            contract = load(path)["contract"]
+            entries = contract.get("entry_fields")
+            if entries is None:
+                continue
+            declared += 1
+            self.assertIsInstance(entries, dict, path.parent.name)
+            for field, names in entries.items():
+                self.assertIn(field, strings(contract, "required_fields"), f"{path.parent.name}: {field} is not a required field")
+                self.assertIsInstance(names, list, f"{path.parent.name}.{field}")
+                self.assertTrue(names and all(isinstance(name, str) and name for name in names), f"{path.parent.name}.{field}")
+                self.assertEqual(len(names), len(set(names)), f"{path.parent.name}.{field} repeats a field")
+        self.assertGreater(declared, 0)
+
     def test_skills_never_name_a_line_stage_or_artifact(self) -> None:
         names = {path.stem for path in (ROOT / "reference" / "factories").glob("*/lines/*.yaml")}
         names |= {path.stem for path in (ROOT / "reference" / "factories").glob("*/stages/*.yaml")}

@@ -175,3 +175,5 @@ Limits that this use case shows:
 - This scope has no collection: one report and one statement per Run. Per-element production is not exercised here, and it will matter when offers, segments or campaigns are added.
 
 Not defined yet: the brand, the offers, the commercial model, the commercial assets and the learning from results.
+
+Next scope: the brand. The decision is taken: an upstream `brand-platform` Artifact, with `brand-profile` unchanged. It is defined together with its Line, `brand-development`, which would have three Stages (define the platform from the position and the business model, design the identity, and a human approval) and would give `brand-profile` a producer in this Factory. It starts with a bounded research of brand frameworks, as the Business Factory did, and it is not defined before that.
