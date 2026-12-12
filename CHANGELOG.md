@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.0
+## 0.7.15
 
 Artifacts can be packaged and produced without a Factory. An Artifact is a unit of production that has a contract, and a Factory is one mechanism to produce it, not a prerequisite. No Factory definition, Line, Stage or Skill changed, and every existing Artifact instance is still valid.
 

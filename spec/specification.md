@@ -1,6 +1,6 @@
 # AI Factory Core Specification
 
-Version: 0.8.0
+Version: 0.7.15
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
