@@ -177,7 +177,7 @@ The repository has one version. The specification, the definitions, the tooling 
 
 ## 10. Use cases
 
-A use case is a complete Factory in `factories/<id>/`, the Skills and Artifacts it references, a document in `docs/use-cases/` and scenarios that tests check. The standard is in `docs/use-cases/README.md`. The first use case is the Web Factory. Candidates are listed in `docs/use-cases/candidates.md`, and an incomplete Factory is never added to `factories/`.
+A use case is a complete Factory in `factories/<id>/`, the Skills and Artifacts it references, a document in `docs/use-cases/` and scenarios that tests check. The standard is in `docs/use-cases/README.md` and the starting point in `docs/use-cases/TEMPLATE.md`. A Factory is a complete use case only when it has its document, graph, scenarios and scenario test, and tests check that. The first use case is the Web Factory. Candidates are listed in `docs/use-cases/candidates.md`, and an incomplete Factory is never added to `factories/`.
 
 A Factory is defined by the business value it produces, not by the technology it uses. Business value is documented, never a field.
 

@@ -25,7 +25,6 @@ VALIDATOR = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(VALIDATOR)
 
 REPORT = ROOT / "docs" / "architecture" / "validation-report.md"
-USE_CASE_DOCUMENTS = {"web": ROOT / "docs" / "use-cases" / "web.md"}
 
 # Validation levels, in the order of docs/specification.md section 10, with the tests that exercise them.
 LEVELS = (
@@ -144,15 +143,20 @@ def block(name: str, body: str) -> str:
 def replace_block(text: str, name: str, body: str) -> str:
     pattern = re.compile(rf"<!-- generated:{re.escape(name)} -->\n(?:.*?\n)?<!-- /generated:{re.escape(name)} -->", re.S)
     if not pattern.search(text):
-        raise SystemExit(f"missing generated block '{name}'")
+        raise SystemExit(f"missing generated block '{name}': add the markers <!-- generated:{name} --> and <!-- /generated:{name} --> where it belongs")
     return pattern.sub(lambda _: block(name, body), text)
+
+
+def use_case_documents() -> dict[str, Path]:
+    """Return the use case document of every Factory in the repository."""
+    return {path.name: ROOT / "docs" / "use-cases" / f"{path.name}.md" for path in sorted((ROOT / "factories").glob("*")) if path.is_dir()}
 
 
 def generated_blocks(execute: bool) -> dict[Path, dict[str, str]]:
     blocks: dict[Path, dict[str, str]] = {REPORT: {"architecture": render_architecture(), "tests": render_tests()}}
     if execute:
         blocks[REPORT]["executed"] = render_executed()
-    for factory_id, path in USE_CASE_DOCUMENTS.items():
+    for factory_id, path in use_case_documents().items():
         blocks[REPORT][f"usecase-{factory_id}"] = render_use_case(factory_id)
         blocks[path] = {f"usecase-{factory_id}": render_use_case(factory_id)}
     return blocks

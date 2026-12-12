@@ -47,11 +47,11 @@ The number of tests defined in each file, counted from the source.
 | Validation level | Tests defined | Tests |
 | --- | --- | --- |
 | Specification conformance | 26 | `tests/test_definitions.py` |
-| Factory conformance | 7 | `tests/test_factories.py` |
+| Factory conformance | 12 | `tests/test_factories.py` |
 | Scenario representability | 13 | `tests/use_cases/test_web_scenarios.py` |
 | Runtime integration | 0 | none in this repository |
 | Business outcome evaluation | 0 | none in this repository |
-| Consistency checks (not a validation level) | 12 | `tests/test_documentation.py` |
+| Consistency checks (not a validation level) | 16 | `tests/test_documentation.py` |
 <!-- /generated:tests -->
 
 ## Executed results
@@ -62,7 +62,7 @@ The result of running each group of tests with `python3 -m unittest discover -s 
 | Validation level | Tests run | Result |
 | --- | --- | --- |
 | Specification conformance | 26 | passed |
-| Factory conformance | 7 | passed |
+| Factory conformance | 12 | passed |
 | Scenario representability | 13 | passed |
 | Runtime integration | 0 | not executed: needs a runtime or observed results |
 | Business outcome evaluation | 0 | not executed: needs a runtime or observed results |

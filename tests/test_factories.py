@@ -2,11 +2,20 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 import unittest
 
 from support import ROOT, VALIDATOR, factory_definitions, load, strings
+
+
+def factory_ids() -> list[str]:
+    return sorted(path.name for path in (ROOT / "factories").iterdir() if path.is_dir())
+
+
+def headings(text: str) -> list[str]:
+    return re.findall(r"^## (\d+\. .+)$", text, re.M)
 
 
 class RealFactoryConformanceTests(unittest.TestCase):
@@ -57,6 +66,46 @@ class RealFactoryConformanceTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         for line in factory_definitions("web")["lines"].values():
             self.assertIn(f"{line['id']} {line['version']}\n", result.stdout)
+
+
+class UseCaseCompletenessTests(unittest.TestCase):
+    """A Factory is a use case only when all of its parts exist. Add a Factory and these tests name what is missing."""
+
+    def test_every_factory_has_its_document_graph_scenarios_and_test(self) -> None:
+        for factory in factory_ids():
+            self.assertTrue((ROOT / f"docs/use-cases/{factory}.md").is_file(), f"{factory}: docs/use-cases/{factory}.md is missing")
+            self.assertTrue((ROOT / f"docs/use-cases/{factory}/graph.md").is_file(), f"{factory}: graph.md is missing")
+            self.assertTrue(list((ROOT / f"docs/use-cases/{factory}/scenarios").glob("*.yaml")), f"{factory}: no scenarios")
+            self.assertTrue((ROOT / f"tests/use_cases/test_{factory}_scenarios.py").is_file(), f"{factory}: tests/use_cases/test_{factory}_scenarios.py is missing")
+
+    def test_every_use_case_document_follows_the_template(self) -> None:
+        template = headings((ROOT / "docs/use-cases/TEMPLATE.md").read_text(encoding="utf-8"))
+        self.assertEqual(len(template), 11)
+        for factory in factory_ids():
+            document = (ROOT / f"docs/use-cases/{factory}.md").read_text(encoding="utf-8")
+            self.assertEqual(headings(document), template, factory)
+            self.assertIn(f"<!-- generated:usecase-{factory} -->", document, factory)
+            self.assertRegex(document, r"(?m)^Status: ", factory)
+
+    def test_every_factory_is_listed_in_the_readme_use_case_table(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        table = readme.split("## Use cases", 1)[1].split("## Lifecycle", 1)[0]
+        for factory in factory_ids():
+            self.assertIn(f"(`{factory}`)", table, factory)
+            self.assertIn(f"docs/use-cases/{factory}.md", table, factory)
+
+    def test_no_candidate_is_also_a_complete_factory(self) -> None:
+        candidates = (ROOT / "docs/use-cases/candidates.md").read_text(encoding="utf-8")
+        for factory in factory_ids():
+            self.assertIsNone(re.search(rf"^\| \d+ \| {factory.title()} \|", candidates, re.M), f"{factory} is complete and still a candidate")
+
+    def test_scenarios_have_no_other_files_and_use_a_known_class(self) -> None:
+        for factory in factory_ids():
+            files = sorted((ROOT / f"docs/use-cases/{factory}/scenarios").iterdir())
+            self.assertTrue(all(path.suffix == ".yaml" for path in files), factory)
+            for path in files:
+                self.assertTrue(re.fullmatch(r"[A-Z]+-\d{2}\.yaml", path.name), path.name)
+                self.assertEqual(load(path)["id"], path.stem)
 
 
 if __name__ == "__main__":

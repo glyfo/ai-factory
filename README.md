@@ -4,13 +4,63 @@
 
 Version 0.7.6. Architecture specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
 
-AI Factory is an architecture for designing and evolving AI-powered production systems. It turns validated production knowledge into reusable definitions, contracts, and Skills.
+## What AI Factory is
 
-The architecture does not depend on a business domain, model provider, AI model, or execution runtime.
+AI Factory is an architecture for defining business-oriented production systems. A **Factory** declares what a business wants produced and why. It is made of **Lines**, which turn input **Artifacts** into output Artifacts through **Stages**, which use reusable **Skills**. Each Stage states what it must produce and when the result is accepted. The architecture describes the production, how its execution must be governed, and what it means for the business. It does not depend on a business domain, model provider, AI model, or execution runtime.
 
-## Scope: a reference, not a runtime
+| Entity | In one line |
+| --- | --- |
+| Factory | Organizes Lines around a business purpose. |
+| Line | Turns input Artifacts into output Artifacts through Stages. |
+| Stage | One transformation, with an objective and acceptance criteria. |
+| Skill | A reusable technique, written as instructions. |
+| Artifact | Any production result, with a contract. |
 
-This repository is a reference specification. It defines what a Factory is made of, how definitions are validated, and what a runtime must record. It contains no orchestration, model adapters, executables, or storage. A definition says what must be produced and accepted. A separate implementation decides how. The validator only checks that definitions are consistent. The [use cases](#use-cases) are complete examples.
+**What it is not.** This repository is a reference specification, not a runtime. It contains no orchestration, model adapters, executables, storage or provider configuration. A definition says what must be produced and accepted, and a separate implementation decides how. The validator only checks that definitions are consistent.
+
+**What it contains.** The specification and its schemas, a conformance framework that checks them, reference use cases that apply the architecture to a business domain, and the evidence used to evolve it. The [use cases](#use-cases) are complete Factories.
+
+## Repository layout
+
+```text
+ai-factory/
+├── VERSION          The single repository version
+├── README.md        This file
+├── CHANGELOG.md     One entry per release
+├── CONTRIBUTING.md  How to change the repository: playbooks for each kind of change
+├── SECURITY.md      How to report a vulnerability
+├── LICENSE          Apache License 2.0
+├── requirements.txt No dependencies, on purpose
+├── docs/
+│   ├── specification.md   The normative specification
+│   ├── core-domain.md     The three models and the entity boundaries
+│   ├── operations.md      The Operations contract (with stage-contract.md, observability.md)
+│   ├── business-output.md The Business Output Model
+│   ├── use-cases/         Standard, template, one document per use case, its scenarios and graph
+│   └── architecture/      Gap register, decisions, validation report, proposal for the next version
+├── schemas/         JSON Schema contracts
+├── factories/       Factory, Line and Stage definitions, one directory per use case
+├── skills/          Skill definitions, in groups
+├── artifacts/       Artifact type definitions and contracts
+├── scripts/         check.py, validate_definitions.py, report_validation.py
+└── tests/           Tests by validation level
+    ├── fixtures/    Minimal conformance Factory
+    └── use_cases/   Scenario tests, one file per use case
+```
+
+Every directory has a `README.md` that says what goes in it. To find the rule for something, use the [documentation map](#documentation-map).
+
+## Check the repository
+
+The repository needs Python 3.10 or later and has no dependencies.
+
+```bash
+python3 scripts/check.py                      # run every check, one exit code
+python3 scripts/validate_definitions.py --graph   # print each Line's inferred graph
+python3 scripts/report_validation.py --write  # refresh the generated metrics
+```
+
+`check.py` validates the definitions and runs the whole suite: the specification and fixture, every Factory as a complete use case, every scenario, and the consistency of the documents. CI runs it on every push. To change something, follow the matching playbook in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Architecture
 
@@ -268,13 +318,15 @@ Factories can also compose across domains. A Research Report can feed a Publishi
 
 ## Use cases
 
-A use case is a complete Factory plus a document, validated with the same rules as everything else. It is the evidence for changing the specification. A Factory is defined by the business value it produces, not by the technology it uses. The [use case standard](docs/use-cases/README.md) describes the structure.
+A use case is a concrete application of AI Factory to a business domain: a complete Factory, its document, its scenarios and its tests. It shows that the architecture applies, and it is the evidence for changing the architecture. A Factory is defined by the business value it produces, not by the technology it uses. A use case never redefines a universal rule. The [use case standard](docs/use-cases/README.md) gives the structure, and the [template](docs/use-cases/TEMPLATE.md) is the starting point.
 
-| Use case | Factory | Shows |
-| --- | --- | --- |
-| [Web Factory](docs/use-cases/web.md) | `web` | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size and scenarios describe this use case only, and are reported in the [use case document](docs/use-cases/web.md#web-factory-metrics). |
+| Use case | Status | Document | What it shows |
+| --- | --- | --- | --- |
+| Web Factory (`web`) | Complete, validated for representability | [web.md](docs/use-cases/web.md) | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size is in the [use case document](docs/use-cases/web.md#web-factory-metrics). |
+| Media, Software | Candidates, next | [candidates.md](docs/use-cases/candidates.md) | Per-element production, and incremental production with dependencies. |
+| Knowledge, Research, Education, Marketing | Candidates, later | [candidates.md](docs/use-cases/candidates.md) | See the document. |
 
-Candidates for next use cases, Media and Software first, are in [candidates.md](docs/use-cases/candidates.md). What the use cases revealed is in the [gap register](docs/architecture/gap-register.md), the [architecture decisions](docs/architecture/decisions.md), the [validation report](docs/architecture/validation-report.md) and the [proposal for 0.8.0](docs/architecture/proposal-0.8.0.md).
+What the use cases revealed is in the [gap register](docs/architecture/gap-register.md), the [architecture decisions](docs/architecture/decisions.md), the [validation report](docs/architecture/validation-report.md) and the [proposal for 0.8.0](docs/architecture/proposal-0.8.0.md).
 
 ## Lifecycle
 
@@ -380,38 +432,6 @@ Start from the specification and the Web Factory, then add the Media and Softwar
 | 05 | Aggregate operational evidence in Factory Evolution and propose a new versioned Stage or Line definition. |
 
 Operations never changes an approved definition during a Run. Factory Evolution proposes a new version from evidence. Factory Engineering validates and releases that version.
-
-## Repository layout
-
-```text
-ai-factory/
-├── VERSION          The single repository version
-├── factories/       Factory, Line and Stage definitions (web)
-├── skills/          Skill definitions
-├── artifacts/       Artifact type definitions and contracts
-├── schemas/         JSON Schema contracts for definitions and Operations records
-├── docs/
-│   ├── specification.md   The normative specification
-│   ├── business-output.md The Business Output Model
-│   ├── use-cases/         Use case standard, use cases, scenarios, candidates
-│   └── architecture/      Gap register, decisions, validation report, proposal
-├── scripts/         Definition validator and metrics report
-└── tests/           Specification, Factory and scenario tests
-    └── fixtures/    Minimal conformance Factory
-```
-
-This repository does not contain a runtime. It does not contain orchestration, model adapters, generated Artifact instances, Run storage, or provider configuration. A separate Factory Operations repository or package implements those concerns against these contracts.
-
-## Validate the repository
-
-The repository requires Python 3.10 or later and has no runtime dependencies.
-
-```bash
-python3 scripts/validate_definitions.py
-python3 -m unittest discover -s tests -v
-```
-
-To add a Factory, define its Artifact types, create the Factory and Line definitions, define their Stages and Skills, then run both checks. Read [the contribution guide](CONTRIBUTING.md) before opening a pull request.
 
 ## References and license
 

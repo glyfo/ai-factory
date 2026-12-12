@@ -14,8 +14,13 @@ Consolidation of the architectural boundaries before 0.8.0. No schema, definitio
 - A contract versus implementation section in `docs/operations.md`.
 - A Validation status section and a metrics block in the Web Factory document. Its numbers are labelled as use case metrics.
 
+- `scripts/check.py`: one command that validates the definitions, runs every test and prints the results by validation level. CI runs it.
+- A `README.md` in every top-level directory, a use case template (`docs/use-cases/TEMPLATE.md`) and task playbooks in `CONTRIBUTING.md`.
+- Tests that a Factory is a complete use case (document, graph, scenarios, scenario test, README row, template sections), that every link and anchor resolves, that the layout is documented, and that no stray directory appears.
+
 ### Changed
 
+- The README opens with what AI Factory is, the repository layout and the commands, before the architecture detail.
 - Validation levels are named Specification conformance, Factory conformance, Scenario representability, Runtime integration and Business outcome evaluation in every document.
 - The use case standard has eleven sections grouped by model, and states that a use case never redefines a universal rule.
 - Rules that were restated in several documents (Stage versioning, the Line receive and produce rule, the Stage and Skill test, validator checks, validation levels) now live in the specification and are linked elsewhere.

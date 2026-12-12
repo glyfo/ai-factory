@@ -125,6 +125,45 @@ class DocumentationConsistencyTests(unittest.TestCase):
         for schema in (ROOT / "schemas").glob("*.json"):
             self.assertNotIn("business", schema.read_text(encoding="utf-8").lower(), schema.name)
 
+    def test_every_relative_link_and_anchor_resolves(self) -> None:
+        def slug(heading: str) -> str:
+            return re.sub(r"[^a-z0-9 -]", "", heading.lower()).strip().replace(" ", "-")
+
+        anchors = {name: {slug(h) for h in re.findall(r"^#{1,6} (.+)$", read(name), re.M)} for name in documents()}
+        for name in documents():
+            for target, anchor in re.findall(r"\]\(([^)#\s]*)(#[^)]*)?\)", read(name)):
+                if target.startswith("http"):
+                    continue
+                path = (ROOT / name).parent / target if target else ROOT / name
+                self.assertTrue(path.exists(), f"{name}: {target} does not exist")
+                if anchor and path.suffix == ".md":
+                    relative = str(path.resolve().relative_to(ROOT))
+                    self.assertIn(anchor[1:], anchors[relative], f"{name}: {target}{anchor} has no such heading")
+
+    def test_documents_use_no_em_dash(self) -> None:
+        for name in documents():
+            self.assertNotIn("\u2014", read(name), name)
+
+    def test_the_repository_layout_is_documented_and_every_directory_explains_itself(self) -> None:
+        allowed = {".git", ".github", ".venv", ".pytest_cache", "docs", "schemas", "factories", "skills", "artifacts", "scripts", "tests", "__pycache__"}
+        readme = read("README.md")
+        layout = readme.split("## Repository layout", 1)[1].split("## Check the repository", 1)[0]
+        for path in sorted(ROOT.iterdir()):
+            if path.is_dir():
+                self.assertIn(path.name, allowed, f"unexpected top-level directory {path.name}")
+                if not path.name.startswith(".") and path.name != "__pycache__":
+                    self.assertIn(f"├── {path.name}/", layout.replace("└── ", "├── "), f"{path.name} is not in the layout")
+                    self.assertTrue((path / "README.md").is_file(), f"{path.name}/README.md is missing")
+            else:
+                self.assertTrue(path.name in readme or path.name.startswith("."), f"{path.name} is not described")
+
+    def test_the_use_case_template_and_the_standard_list_the_same_sections(self) -> None:
+        template = re.findall(r"^## (\d+\. .+)$", read("docs/use-cases/TEMPLATE.md"), re.M)
+        standard = read("docs/use-cases/README.md")
+        for heading in template:
+            title = heading.split(". ", 1)[1].lower()
+            self.assertIn(title.split(",")[0].split(" and ")[0].lower()[:12], standard.lower(), heading)
+
     def test_the_three_models_and_four_areas_are_in_one_place_each(self) -> None:
         core = read("docs/core-domain.md")
         for model in ("Factory Definition", "Factory Operations", "Factory Business Output"):

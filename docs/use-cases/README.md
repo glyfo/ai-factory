@@ -21,13 +21,13 @@ Every Factory states a clear relationship between its production objectives, the
 | Factory, Lines, Stages | `factories/<id>/` |
 | Skills it references | `skills/` |
 | Artifact contracts it references | `artifacts/` |
-| Use case document | `docs/use-cases/<id>.md` |
+| Use case document, from [TEMPLATE.md](TEMPLATE.md) | `docs/use-cases/<id>.md` |
 | Production graphs | `docs/use-cases/<id>/graph.md`, equal to the `--graph` output |
 | Scenarios | `docs/use-cases/<id>/scenarios/<ID>.yaml`, one per scenario |
 | Scenario tests | `tests/use_cases/` |
 | Gaps found | `docs/architecture/gap-register.md`, each with the scope it affects |
 
-A Factory never depends on an undefined reference. An incomplete Factory is not added to `factories/`. It stays a candidate in [candidates.md](candidates.md).
+A Factory never depends on an undefined reference. Tests check that every Factory has each part above, that its document follows the template, and that the README lists it, so a missing part fails by name. [CONTRIBUTING.md](../../CONTRIBUTING.md#add-a-use-case) lists the steps. An incomplete Factory is not added to `factories/`. It stays a candidate in [candidates.md](candidates.md).
 
 ## Document structure
 
