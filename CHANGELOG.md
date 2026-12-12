@@ -2,20 +2,19 @@
 
 ## 0.7.9
 
-A requirement was removed. No schema, Factory or validator rule changed, and the validator reports the same errors as in 0.7.8. The specification stays open: it is a working specification, and `evolution/` is where it changes.
+A requirement and a directory were removed. No schema, Factory or validator rule changed, and the validator reports the same errors as in 0.7.8. The specification stays open: it is a working specification.
 
 ### Removed
 
+- The `evolution/` directory and everything in it: the gap register, the architecture decisions, the proposal for 0.8.0, the GTM evaluation and the assessment of 0.7.4. They stay in git history and in the tags up to `v0.7.8`. The repository has three areas: `spec/`, `conformance/` and `reference/`.
 - Requirement UC-006, which required gaps to be recorded in a register. The specification has 62 requirements instead of 63.
-- Every document of `evolution/`: the gap register, the architecture decisions, the proposal for 0.8.0, the GTM evaluation and the assessment of 0.7.4. They stay in git history and in the tags up to `v0.7.8`.
 - The `gaps` field of the Web Factory scenario files, the Gaps column of the scenario table, and the tests of the register.
 
 ### Changed
 
 - VER-004: while the major version is 0, any change MAY be a patch version, as in SemVer for 0.y.z. From 1.0.0 a change to a requirement is a minor or major version.
-- `evolution/` is a free folder with only a README. It takes any markdown note, with no template, no registry and no required structure.
-- The validation report is generated output of the conformance framework, so it moved from `evolution/` to `conformance/validation-report.md`.
-- The specification section on evolution describes the free folder. Documents that linked the removed files no longer do. The GTM candidate keeps a short summary of its two open questions in `reference/use-cases/candidates.md`.
+- The validation report is generated output of the conformance framework, so it moved to `conformance/validation-report.md`.
+- The specification section on evolution is now "Deferred features". Documents that linked the removed files no longer do. The GTM candidate keeps a short summary of its two open questions in `reference/use-cases/candidates.md`.
 
 ## 0.7.8
 

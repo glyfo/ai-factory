@@ -28,11 +28,11 @@ An AI Factory, in Core's terms, is a production system whose **Factory** declare
 
 **What Core is not.** This repository is a reference specification, not a runtime or an engine. It contains no orchestration, model adapters, executables, storage or provider configuration. A definition says what must be produced and accepted, and a separate implementation decides how. The validator only checks that definitions are consistent.
 
-**What it contains.** The Core specification and its schemas, a conformance framework that checks them, reference Factories that apply Core to a business domain, and the evidence used to evolve it. The [use cases](#use-cases) are complete Factories.
+**What it contains.** The Core specification and its schemas, a conformance framework that checks them, and reference Factories that apply Core to a business domain. The [use cases](#use-cases) are complete Factories.
 
 ## Repository layout
 
-The repository has four areas, one directory each.
+The repository has three areas, one directory each.
 
 ```text
 ai-factory/
@@ -56,7 +56,6 @@ ai-factory/
 │   ├── skills/            Skill definitions, in groups
 │   ├── artifacts/         Artifact type definitions and contracts
 │   └── use-cases/         Standard, template, one document per use case, its scenarios and graph
-└── evolution/       4. Architecture evolution: a free folder for notes, ideas, evaluations and proposals
 ```
 
 Every directory has a `README.md` that says what goes in it. To find the rule for something, use the [documentation map](#documentation-map).
@@ -75,7 +74,7 @@ python3 conformance/report_validation.py --write      # refresh the generated me
 
 ## Architecture
 
-AI Factory defines the architecture of business-oriented production systems through three models. A conformance framework verifies that the architecture is consistent, reference use cases show that it applies, implementations realize it, and observed business outcomes evaluate whether it works. Architecture evolution uses the evidence from all of them to improve the specification.
+AI Factory defines the architecture of business-oriented production systems through three models. A conformance framework verifies that the architecture is consistent, reference use cases show that it applies, implementations realize it, and observed business outcomes evaluate whether it works.
 
 ### Three models
 
@@ -87,14 +86,13 @@ AI Factory defines the architecture of business-oriented production systems thro
 
 Operational records are not Definition entities. An Operations contract is not a runtime. Business Output adds no entity or schema field: results stay Artifacts. Factory Engineering, Factory Operations and Factory Evolution are lifecycle responsibilities and not models. The detail is in [models.md](spec/models.md#architectural-models).
 
-### Four areas
+### Three areas
 
 | Area | Responsibility | Where |
 | --- | --- | --- |
 | Architecture specification | The models, the definition format and the contracts. | `spec/` |
 | Conformance framework | Verifies consistency of definitions, documents and use cases. | `conformance/` |
 | Reference use cases | Concrete applications of the architecture to a business domain. | `reference/` |
-| Architecture evolution | A free folder for notes, ideas, evaluations and proposals. No required structure. | `evolution/` |
 
 ### Documentation map
 
@@ -110,7 +108,6 @@ Every rule has one authoritative document. Other documents link to it instead of
 | Business purpose, deliverables, acceptance, outcomes | [business-output.md](spec/business-output.md) | Explanatory |
 | Use case structure and scenarios | [use-cases/README.md](reference/use-cases/README.md) | Standard |
 | Metrics and test results by validation level | [validation-report.md](conformance/validation-report.md) | Generated evidence |
-| Notes, ideas, evaluations, proposals | [evolution/](evolution/README.md) | Free, not normative |
 | Factory Specification invariants | This README | Normative |
 
 ## AI Factory Definition

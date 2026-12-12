@@ -81,4 +81,4 @@ The result of running each group of tests with `python3 -m unittest discover -s 
 
 ## Remaining limitations
 
-There are no unresolved validation failures. Notes and open questions are kept in `evolution/`, which is a free folder.
+There are no unresolved validation failures.

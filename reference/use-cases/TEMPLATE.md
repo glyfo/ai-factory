@@ -53,4 +53,4 @@ The status for each of the five validation levels, and what was not executed.
 
 ## 11. Architectural findings
 
-What the specification supports, what needs clarification and what cannot be represented. Keep longer notes in `evolution/`.
+What the specification supports, what needs clarification and what cannot be represented.

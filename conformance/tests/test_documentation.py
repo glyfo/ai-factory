@@ -42,7 +42,7 @@ RULES = {
 STATUS_DOCUMENTS = (
     "spec/models.md", "spec/operations.md", "spec/stage-contract.md", "spec/observability.md", "spec/business-output.md",
     "reference/use-cases/README.md", "reference/use-cases/web.md", "reference/use-cases/candidates.md",
-    "conformance/validation-report.md", "evolution/README.md",
+    "conformance/validation-report.md",
 )
 
 
@@ -146,7 +146,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
             self.assertNotIn("\u2014", read(name), name)
 
     def test_the_repository_layout_is_documented_and_every_directory_explains_itself(self) -> None:
-        allowed = {".git", ".github", ".venv", ".pytest_cache", "spec", "conformance", "reference", "evolution", "__pycache__"}
+        allowed = {".git", ".github", ".venv", ".pytest_cache", "spec", "conformance", "reference", "__pycache__"}
         readme = read("README.md")
         layout = readme.split("## Repository layout", 1)[1].split("## Check the repository", 1)[0]
         flat = layout.replace("└── ", "├── ")
@@ -201,11 +201,11 @@ class DocumentationConsistencyTests(unittest.TestCase):
             for name in re.findall(r"`(test_\w+)`", verified):
                 self.assertIn(f"def {name}(", sources, f"{rule} names a test that does not exist: {name}")
 
-    def test_the_three_models_and_four_areas_are_in_one_place_each(self) -> None:
+    def test_the_three_models_and_three_areas_are_in_one_place_each(self) -> None:
         core = read("spec/models.md")
         for model in ("Factory Definition", "Factory Operations", "Factory Business Output"):
             self.assertIn(f"| {model} |", core)
-        for area in ("Architecture specification", "Conformance framework", "Reference use cases", "Architecture evolution"):
+        for area in ("Architecture specification", "Conformance framework", "Reference use cases"):
             self.assertIn(f"| {area} |", read("README.md"))
 
     def test_no_documented_web_factory_count_disagrees_with_the_definitions(self) -> None:

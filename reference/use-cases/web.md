@@ -288,4 +288,4 @@ Cannot be represented without a workaround:
 - Optional or heterogeneous inputs per Run. The workaround is the composite `change-material`, which hides the type and provenance of each item.
 - Collections and per-element production. A consolidation or a migration of many assets is one composite change.
 
-Not proven by one use case: whether acceptance needs a category, whether a human gate needs a named role as a field, and whether the validator should say which Line inputs no Line delivers. Notes on these belong in `evolution/`.
+Not proven by one use case: whether acceptance needs a category, whether a human gate needs a named role as a field, and whether the validator should say which Line inputs no Line delivers.

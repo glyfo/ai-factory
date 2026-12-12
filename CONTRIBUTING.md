@@ -40,10 +40,6 @@ Edit the Stage, Skill, Artifact, Line or Factory. Bump its version by the specif
 
 Edit the file in `reference/use-cases/<id>/scenarios/`, keep its class honest (`representable`, `runtime-integration` or `outcome-evaluation`). Update the scenario table in the use case document. `check.py` verifies that the Lines, Artifacts and criteria it names exist and that its Artifacts can flow.
 
-### Keep notes, ideas and proposals
-
-Put them in `evolution/`. It is a free folder: any markdown file, with no template and no registry. Only the rules every document follows apply (links resolve, no em dash).
-
 ### Change the specification
 
 A change to a requirement SHOULD be supported by what the use cases show. Give the requirement an identifier in [the specification](spec/specification.md), add it to Annex A with the test that verifies it, then change the validator, the schemas and the fixture, and add a negative test for it. The examples in the specification must equal the fixture, and `check.py` fails when a requirement has no index row or names a test that does not exist. Record the change in the changelog.

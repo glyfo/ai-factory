@@ -322,11 +322,9 @@ Normative.
 
 **VER-004** The version is bumped in the same commit as the change that needs it. While the major version is 0, any change MAY be a patch version. From 1.0.0, a change to a requirement is a minor or major version, and documentation and tooling fixes are patch versions.
 
-## 11. Evolution and deferred features
+## 11. Deferred features
 
 Informative.
-
-`evolution/` is a free folder for notes, ideas, evaluations and proposals. It has no required structure, and nothing in it is normative or verified beyond the rules every document follows. A change to a requirement SHOULD be supported by what the use cases show.
 
 **Deferred: cardinality.** Not implemented in this version, because no definition needs a collection. When a Line needs per-element execution (for example, one clip per scene with independent retries), adopt cardinality: an Artifact reference ending in `[]` is an ordered collection; a Stage that declares an input as one and receives a collection runs once per element, and its outputs are collected in order. At most one input can trigger repetition, a repeated Stage cannot declare collection outputs, an empty collection fails the Stage, and each execution has its own attempts and acceptance. Also open: a Stage cannot appear twice in one Line.
 

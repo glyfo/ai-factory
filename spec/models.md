@@ -22,7 +22,7 @@ AI Factory Core has three architectural models. Each has one responsibility and 
 - The Operations contract is not its runtime implementation. The contract says what must be recorded and decided. An implementation chooses storage, orchestration and tools, and lives outside this repository.
 - Materialized production results remain Artifacts in every model. Business value is documented, not added to the definition.
 
-The repository is organized in four areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), the reference use cases (Factories and their documents) and architecture evolution (a free folder for notes, ideas, evaluations and proposals). The [README](../README.md#architecture) maps them to paths.
+The repository is organized in three areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), and the reference use cases (Factories and their documents). The [README](../README.md#architecture) maps them to paths.
 
 ## Lifecycle responsibilities
 
