@@ -155,6 +155,8 @@ Execution modes:
 
 **DEF-015** The Stage contract is `objective`, `input_artifacts`, `output_artifacts` and `acceptance`, and consumers depend on it. The guidance is `skills` and `execution`, and an implementation MAY change it while it meets the contract.
 
+**DEF-017** A Stage that does not declare `execution.executor` has the executor `logic` when its mode is `deterministic`, and `agent` otherwise.
+
 **DEF-016** A contract change that can break a consumer or reject a previously accepted result MUST be a major version. A guidance change, or a new criterion that previously accepted results still pass, SHOULD be a minor version. A wording change is a patch.
 
 ### Line
@@ -284,6 +286,10 @@ Normative for engines. [operations.md](operations.md) gives the record formats a
 **OPS-012** Operations records are append-only. A correction MUST be a new record.
 
 **OPS-013** A Run, a Stage execution and an Attempt record MUST conform to `spec/schemas/run.schema.json`, `spec/schemas/stage-execution.schema.json` and `spec/schemas/attempt.schema.json`. A cost, a token count or a time that is not known MUST be absent and MUST NOT be zero.
+
+**OPS-014** A human gate produces the output Artifact of its Stage through its decision: the person supplies it, or the approved input is carried forward as it is. In both cases the output MUST meet its contract like any other output, and a gate that rejects produces none.
+
+**OPS-015** When acceptance refuses an input, the Attempt MUST still be recorded, with the outcome `failed` and an executor entry of `logic` whose result is `refused` and whose reason names the input and the cause. No executor runs.
 
 ## 8. Factory Business Output
 

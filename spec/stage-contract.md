@@ -115,12 +115,12 @@ Run
          verdict: accepted
 ```
 
-Each executor entry records:
+When a Stage does not declare its executor, DEF-017 gives the default. Each executor entry records:
 
 | Field | Meaning |
 | --- | --- |
 | `executor` | Who acted: `logic`, `agent`, or `human`. |
-| `result` | What it produced, or `not_covered` when it could not resolve the case. |
+| `result` | What it produced, `not_covered` when it could not resolve the case, or `refused` when acceptance refused an input and no executor ran (OPS-015). |
 | `reason` | Why, when it applies. |
 | `confidence` | Only when the executor is `agent`. |
 | `skills` | The Skills it used. |

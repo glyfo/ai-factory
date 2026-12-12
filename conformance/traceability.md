@@ -20,6 +20,7 @@ Retired identifiers are never reused, so numbers have gaps.
 | DEF-014 | `test_validator_rejects_an_executor_that_conflicts_with_deterministic_mode` |
 | DEF-015 | review |
 | DEF-016 | review |
+| DEF-017 | implementation |
 | DEF-020 | `test_fixture_line_declares_its_inputs_outputs_and_stages` |
 | DEF-021 | `test_graph_prints_the_inferred_production_graph` |
 | DEF-022 | `test_validator_rejects_a_line_that_receives_and_produces_one_artifact_type` |
@@ -67,6 +68,8 @@ Retired identifiers are never reused, so numbers have gaps.
 | OPS-011 | implementation |
 | OPS-012 | implementation |
 | OPS-013 | `test_operations_examples_conform_to_their_schemas`, `test_the_record_schemas_accept_valid_records_and_reject_invalid_ones`, `test_an_unknown_cost_is_absent_and_never_zero`, `test_every_status_of_the_lifecycle_is_accepted_and_nothing_else` |
+| OPS-014 | implementation |
+| OPS-015 | implementation |
 
 ## Artifact package
 

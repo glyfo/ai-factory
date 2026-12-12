@@ -122,6 +122,10 @@ flowchart LR
   end
 ```
 
+## Human gate output
+
+A person who approves a draft supplies the approved Artifact, or the draft is carried forward unchanged. Either way the output goes through its contract, so a gate whose output adds fields that the input does not have (an approver, a version) has the person supply them (OPS-014).
+
 ## Artifact instances
 
 An Artifact definition describes a reusable type and contract. An Artifact instance records one produced result.
