@@ -1,0 +1,28 @@
+id: BUSINESS-02
+title: Record what is unknown instead of filling it
+validation: representable
+expected: An element that the brief does not support stays an assumption, and the issued definition says so.
+
+lines:
+  - company-definition
+
+input_artifacts:
+  - company-brief
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+
+acceptance:
+  - brief.structure.unknowns-marked
+  - assumptions.identify.not-stated-as-fact
+  - company.confirm.assumptions-carried
+
+operations:
+  - Operations does not accept a draft that presents an unsupported statement as a fact.
+
+rules:
+  - Unknowns are recorded and never filled in.

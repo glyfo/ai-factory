@@ -1,0 +1,27 @@
+id: BUSINESS-03
+title: Describe a service company without assuming a product
+validation: representable
+expected: The unit of value and the delivery model describe a service as well as they would describe a product.
+
+lines:
+  - company-definition
+
+input_artifacts:
+  - company-brief
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+
+acceptance:
+  - brief.structure.company-type-neutral
+  - brief.structure.model-complete
+
+operations:
+  - Operations supplies a brief from any kind of company: product, service, consulting, staffing, software or managed services.
+
+rules:
+  - The contracts are the same for every kind of company.

@@ -1,11 +1,10 @@
 id: capability-profile
-version: 1.0.0
-description: Authoritative facts about the business capabilities, products and services.
+version: 2.0.0
+description: Authoritative facts about what a company is able to do, stated in business terms and separate from what it offers.
 format: json
 contract:
   required_fields:
     - capabilities
-    - offerings
     - facts
     - owner
     - effective_date

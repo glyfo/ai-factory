@@ -6,7 +6,7 @@ The production graph of every Line, inferred from the Artifacts each Stage consu
 market-intelligence 1.0.0
   market.analyze        <- market-signal, business-strategy
   opportunity.identify  <- market.analyze, business-strategy
-positioning-definition 1.0.0
-  positioning.define   <- business-strategy, market-opportunity-report
+positioning-definition 2.0.0
+  positioning.define   <- business-strategy, business-model, market-opportunity-report
   positioning.approve  <- positioning.define
 ```

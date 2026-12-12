@@ -1,0 +1,23 @@
+id: company.confirm
+version: 1.0.0
+objective: Record the owner's decision on a draft definition of a company, and issue the confirmed business model, capabilities and strategy.
+
+input_artifacts:
+  - company-draft
+  - assumption-register
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - company-confirmation
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the confirming business role are recorded.
+  answers-recorded: The owner's answer to every open question is recorded, or the question is listed as still open.
+  only-confirmed-issued: The business model, the capabilities and the strategy contain only what the owner confirmed.
+  assumptions-carried: Every assumption that the owner did not confirm stays marked as an assumption.

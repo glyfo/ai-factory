@@ -1,0 +1,28 @@
+id: BUSINESS-04
+title: Do not issue what the owner does not confirm
+validation: representable
+expected: A draft that the owner rejects issues no confirmed definition.
+
+lines:
+  - company-definition
+
+input_artifacts:
+  - company-brief
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+
+acceptance:
+  - company.confirm.only-confirmed-issued
+  - company.confirm.answers-recorded
+  - company.confirm.decision-recorded
+
+operations:
+  - Operations applies the acceptance criteria and the recovery policy, and decides whether the Run retries or fails.
+
+rules:
+  - Only a recorded decision of the owner turns a draft into a definition.

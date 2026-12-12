@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.7.13
+
+The Business Factory is created, and Core tests no longer name any Factory. No Core requirement or validation rule changed, and the validator reports the same errors as in 0.7.12.
+
+### Added
+
+- **Business Factory** (`business` 0.1.0), the root of the other Factories: the Lines `company-definition` and `company-revision`, four Stages, the Skills `business.modeling`, `assumption.mapping`, `capability.mapping` and `strategy.articulation` (foundation group), seven new Artifact contracts (`company-brief`, `company-draft`, `business-model`, `assumption-register`, `company-confirmation`, `company-baseline`, `company-evidence`), a use case document, a graph document and seven scenarios (BUSINESS-01 to BUSINESS-07). It starts from an incomplete description, records what is unknown as assumptions, and issues a definition only through the owner's decision.
+- `reference/use-cases/business-research.md`: the research behind the contracts, with how far each source was checked. The Business Model Canvas page of Strategyzer and the schema.org Organization page were read. The rest came from search results and secondary sources, and the TOGAF page could not be read. No source was found for staffing or managed-service models.
+
+### Changed
+
+- **Contracts of the Business Factory.** `business-strategy` 2.0.0 keeps the ends and the means (objectives, diagnosis, guiding policy, coherent actions, constraints) and drops `target_market` and `differentiation`, which belong to the business model and to the positioning. `capability-profile` 2.0.0 drops `offerings`, because a capability is not an offer. The Business Factory owns both.
+- **GTM Factory 0.2.0.** `positioning.define` 2.0.0 and `positioning-definition` 2.0.0 also take the `business-model`, because a position is how the value propositions are presented to the customer segments. Scenarios GTM-01, 02, 04, 05 and 06 take it as an input.
+- **Core tests no longer name a Factory.** The purpose test checks that every purpose is a sentence long enough to state a value, and the scenario class test checks that a scenario that says it cannot be executed is not classed as representable. Adding a Factory no longer needs a change to the tests.
+- `business-strategy` has an owner: the Factory that produces it. No Artifact is left without an owner.
+
 ## 0.7.12
 
 The GTM Factory is created, Factories can be validated and versioned on their own, and the list of candidate use cases is revised. No Core requirement or validation rule changed, and the validator reports the same errors as in 0.7.11.

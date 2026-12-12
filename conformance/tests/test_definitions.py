@@ -266,8 +266,16 @@ class DefinitionValidationTests(unittest.TestCase):
         self.assertIn("produced by: gtm positioning.approve", produced.stdout)
         self.assertIn("web presence.plan", produced.stdout)
         self.assertIn("owner: web (the only Factory that consumes it)", report("brand-profile").stdout)
-        self.assertIn("owner: undecided (several Factories consume it and none produces it)", report("business-strategy").stdout)
+        self.assertIn("owner: business (the Factory that produces it)", report("business-strategy").stdout)
         self.assertEqual(report("no-such-artifact").returncode, 1)
+
+    def test_the_owner_is_undecided_when_several_factories_consume_an_artifact_and_none_produces_it(self) -> None:
+        temporary_directory, repository = self.copy_repository()
+        self.addCleanup(temporary_directory.cleanup)
+        shutil.copytree(ROOT / "reference", repository / "reference", dirs_exist_ok=True)
+        shutil.rmtree(repository / "reference/factories/business")
+        lines = VALIDATOR.consumers_report(repository, "business-strategy")
+        self.assertIn("  owner: undecided (several Factories consume it and none produces it)", lines)
 
     def test_graph_prints_the_inferred_production_graph(self) -> None:
         result = self.graph()

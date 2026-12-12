@@ -1,0 +1,18 @@
+id: company-revision
+version: 1.0.0
+
+input_artifacts:
+  - company-baseline
+  - company-evidence
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+
+stages:
+  - revision.draft
+  - assumptions.identify
+  - company.confirm

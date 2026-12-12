@@ -1,0 +1,13 @@
+id: business
+name: Business Factory
+version: 0.1.0
+purpose: State what a company is and what it can do, from a description that may be incomplete, so that every other Factory starts from confirmed facts: its business model, its capabilities, its strategy and what is still assumed.
+outputs:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+lines:
+  - company-definition
+  - company-revision

@@ -2,7 +2,7 @@
 
 **The specification for defining AI Factories.**
 
-Version 0.7.12. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
+Version 0.7.13. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
 
 ## What it is
 

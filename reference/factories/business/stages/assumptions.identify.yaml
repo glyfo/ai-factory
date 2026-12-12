@@ -1,0 +1,22 @@
+id: assumptions.identify
+version: 1.0.0
+objective: Identify the assumptions and the open questions of a draft definition of a company.
+
+input_artifacts:
+  - company-draft
+
+output_artifacts:
+  - assumption-register
+
+execution:
+  mode: guided
+
+skills:
+  - assumption.mapping
+  - claim.verification
+
+acceptance:
+  assumption-coverage: Every statement in the draft that is marked unknown or has no source appears as an assumption or as an open question.
+  lens-assigned: Every assumption is classified as desirability, feasibility, viability or adaptability.
+  priority-stated: Every assumption states its importance and the evidence that exists for it.
+  not-stated-as-fact: No assumption is written as a fact anywhere in the register.

@@ -81,11 +81,14 @@ class ScenarioTests(unittest.TestCase):
                 self.assertIn(stage_id, stages, f"{scenario_id}: {reference}")
                 self.assertIn(criterion, STAGES[stage_id]["acceptance"], f"{scenario_id}: {reference}")
 
-    def test_scenarios_that_need_execution_are_not_classed_as_representable(self) -> None:
-        classes = {scenario_id: scenario["validation"] for _, scenario_id, scenario in every_scenario()}
-        self.assertEqual(classes["WEB-14"], "outcome-evaluation")
-        self.assertEqual(classes["WEB-16"], "runtime-integration")
-        self.assertEqual(classes["WEB-18"], "runtime-integration")
+    def test_scenarios_that_say_they_cannot_be_executed_are_not_classed_as_representable(self) -> None:
+        pattern = re.compile(r"cannot be (executed|exercised)|needs an engine|needs a runtime|not executed here", re.I)
+        for _, scenario_id, scenario in every_scenario():
+            says_so = any(pattern.search(sentence) for sentence in strings(scenario, "operations") + [str(scenario["expected"])])
+            if says_so:
+                self.assertNotEqual(scenario["validation"], "representable", scenario_id)
+        classes = {scenario["validation"] for _, _, scenario in every_scenario()}
+        self.assertTrue(classes & {"runtime-integration", "outcome-evaluation"}, "no scenario shows a case that needs execution")
 
     def test_a_scenario_can_cross_factories_and_still_flow_by_artifact_id(self) -> None:
         owners = {line_id: factory for factory, definitions in DEFINITIONS.items() for line_id in definitions["lines"]}

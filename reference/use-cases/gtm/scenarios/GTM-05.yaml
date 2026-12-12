@@ -9,6 +9,7 @@ lines:
 
 input_artifacts:
   - business-strategy
+  - business-model
   - market-opportunity-report
   - capability-profile
   - brand-profile

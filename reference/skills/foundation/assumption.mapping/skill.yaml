@@ -1,0 +1,6 @@
+id: assumption.mapping
+version: 1.0.0
+description: Turn what is not known about a business into explicit assumptions, classified and ranked by importance and evidence.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

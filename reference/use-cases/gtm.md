@@ -14,7 +14,7 @@ These numbers describe the GTM Factory only. They are generated from the definit
 | Lines | 2 |
 | Stages | 4 |
 | Skills | 2 |
-| Artifacts | 6 |
+| Artifacts | 7 |
 | Human gates | 1 |
 | Production scenarios | 6 |
 | Scenarios classed representable | 5 |
@@ -55,7 +55,7 @@ The value is not the report or the statement. It is that later production starts
 | Market view | `market-opportunity-report` | A new version when the signals change. Lists its assumptions and unknowns. | Market intelligence |
 | Market position | `positioning-statement` | Versioned and approved. Replaced when the strategy or the market view changes. | Positioning |
 
-The business strategy (`business-strategy`) and the observations (`market-signal`) come from outside the Factory. The Factory never invents them.
+The business strategy (`business-strategy`), the business model (`business-model`) and the observations (`market-signal`) come from outside the Factory. The [Business Factory](business.md) produces the strategy and the model. This Factory never invents any of them.
 
 ## 4. Complete product lifecycle
 
@@ -79,7 +79,7 @@ Two Lines, each with its own production objective, input and output contracts an
 | Line | Stages | Receives | Delivers |
 | --- | --- | --- | --- |
 | `market-intelligence` | 2 | `business-strategy`, `market-signal` | `market-opportunity-report` |
-| `positioning-definition` | 2 | `business-strategy`, `market-opportunity-report` | `positioning-statement` |
+| `positioning-definition` | 2 | `business-strategy`, `business-model`, `market-opportunity-report` | `positioning-statement` |
 
 Why they are two Lines. A refresh of the market view must not force a new position (GTM-03), and a position can change without a new analysis (GTM-02). Each has an output that is useful on its own.
 

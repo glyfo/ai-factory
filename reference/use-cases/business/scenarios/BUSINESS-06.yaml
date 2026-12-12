@@ -1,0 +1,29 @@
+id: BUSINESS-06
+title: Hand the confirmed definition to the GTM Factory
+validation: representable
+expected: The business model and the strategy that the owner confirmed are the inputs of the positioning of the GTM Factory. Only the identifiers are checked.
+
+lines:
+  - company-definition
+  - positioning-definition
+
+input_artifacts:
+  - company-brief
+  - market-opportunity-report
+
+output_artifacts:
+  - business-model
+  - business-strategy
+  - positioning-statement
+
+acceptance:
+  - company.confirm.decision-recorded
+  - positioning.define.strategy-alignment
+  - positioning.approve.decision-recorded
+
+operations:
+  - Operations supplies the confirmed business-model and business-strategy as inputs of the positioning Run.
+  - Sharing an Artifact id does not schedule or connect the two Runs.
+
+rules:
+  - Artifacts flow between Factories by id, and no definition connects the Factories.

@@ -1,0 +1,6 @@
+id: strategy.articulation
+version: 1.0.0
+description: State a strategy as a diagnosis, a guiding policy and coherent actions, and separate it from goals.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

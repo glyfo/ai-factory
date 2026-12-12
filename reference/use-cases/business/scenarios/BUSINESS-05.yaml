@@ -1,0 +1,32 @@
+id: BUSINESS-05
+title: Revise the definition when new evidence arrives
+validation: representable
+expected: The new evidence changes only what it touches, and contradictions go to the owner.
+
+lines:
+  - company-revision
+
+input_artifacts:
+  - company-evidence
+
+materialized_artifacts:
+  - company-baseline
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+
+acceptance:
+  - revision.draft.change-traceability
+  - revision.draft.unchanged-preserved
+  - revision.draft.contradictions-surfaced
+  - company.confirm.decision-recorded
+
+operations:
+  - Operations resolves the company-baseline from the latest confirmed definition.
+
+rules:
+  - The accepted definition is the starting point of a revision, and it is a different Artifact from what a revision issues.

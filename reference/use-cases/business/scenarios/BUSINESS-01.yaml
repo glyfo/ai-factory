@@ -1,0 +1,30 @@
+id: BUSINESS-01
+title: Define a company from an incomplete brief
+validation: representable
+expected: The owner confirms a business model, a capability profile and a strategy, and every gap is listed as an assumption or an open question.
+
+lines:
+  - company-definition
+
+input_artifacts:
+  - company-brief
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+
+acceptance:
+  - brief.structure.source-traceability
+  - brief.structure.model-complete
+  - assumptions.identify.assumption-coverage
+  - company.confirm.decision-recorded
+
+operations:
+  - Operations supplies the company-brief that the owner wrote.
+  - Operations keeps the issued Artifacts so that other Factories can take them as inputs.
+
+rules:
+  - A Stage input has exactly one provider in its Line.

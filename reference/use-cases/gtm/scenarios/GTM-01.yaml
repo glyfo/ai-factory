@@ -9,6 +9,7 @@ lines:
 
 input_artifacts:
   - business-strategy
+  - business-model
   - market-signal
 
 output_artifacts:

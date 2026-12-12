@@ -1,0 +1,24 @@
+id: revision.draft
+version: 1.0.0
+objective: Update the accepted definition of a company with new facts or new evidence, and keep every element that the evidence does not change.
+
+input_artifacts:
+  - company-baseline
+  - company-evidence
+
+output_artifacts:
+  - company-draft
+
+execution:
+  mode: adaptive
+
+skills:
+  - business.modeling
+  - capability.mapping
+  - strategy.articulation
+  - claim.verification
+
+acceptance:
+  change-traceability: Every change to the baseline cites the evidence it comes from.
+  unchanged-preserved: Every element that the evidence does not touch keeps its content from the baseline.
+  contradictions-surfaced: A statement that contradicts the baseline is listed for the owner and is not resolved silently.

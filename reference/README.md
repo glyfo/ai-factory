@@ -14,8 +14,9 @@ Use cases: AI Factories built with Core to show that Core applies to a business 
 | Use case | Status | Document | What it shows |
 | --- | --- | --- | --- |
 | Web Factory (`web`) | Complete, validated for representability | [web.md](use-cases/web.md) | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size is in the [use case document](use-cases/web.md#web-factory-metrics). |
+| Business Factory (`business`) | Complete, validated for representability | [business.md](use-cases/business.md) | The root of the other Factories: what a company is and can do, stated from an incomplete description, with the unknowns recorded and the owner's confirmation. |
 | GTM Factory (`gtm`) | Complete for its initial scope, validated for representability | [gtm.md](use-cases/gtm.md) | The market view and the approved market position that other Factories take as their starting point. Brand, offers, commercial model, assets and learning are not defined yet. |
-| Business, Media, Sales, Software | Candidates, next | [candidates.md](use-cases/candidates.md) | A root Factory for the facts of a company, per-element production (Media), production per account (Sales) and incremental production with dependencies (Software). |
+| Media, Sales, Software | Candidates, next | [candidates.md](use-cases/candidates.md) | Per-element production (Media), production per account (Sales) and incremental production with dependencies (Software). |
 | Research, Education | Candidates, later | [candidates.md](use-cases/candidates.md) | See the document. |
 
 The [use case standard](use-cases/README.md) gives the structure and the rules, and the [template](use-cases/TEMPLATE.md) is the starting point. The steps to add one are in [CONTRIBUTING.md](../CONTRIBUTING.md#add-a-use-case).

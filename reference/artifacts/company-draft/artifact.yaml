@@ -1,0 +1,11 @@
+id: company-draft
+version: 1.0.0
+description: A structured draft of the business model, the capabilities and the strategy of a company, with the source of each statement and every unknown marked.
+format: json
+contract:
+  required_fields:
+    - business_model
+    - capabilities
+    - strategy
+    - source_references
+    - unknowns

@@ -1,0 +1,24 @@
+id: brief.structure
+version: 1.0.0
+objective: Structure an incomplete company brief into a draft of the business model, the capabilities and the strategy, with the source of every statement and every unknown marked.
+
+input_artifacts:
+  - company-brief
+
+output_artifacts:
+  - company-draft
+
+execution:
+  mode: adaptive
+
+skills:
+  - business.modeling
+  - capability.mapping
+  - strategy.articulation
+  - claim.verification
+
+acceptance:
+  source-traceability: Every statement in the draft cites the part of the brief it comes from.
+  unknowns-marked: Every element of the business model, the capabilities or the strategy that the brief does not support is marked unknown and not filled in.
+  model-complete: The draft addresses every element of the business model, even when the element is unknown.
+  company-type-neutral: The draft describes what the company sells and how it delivers it without assuming that it sells a product.

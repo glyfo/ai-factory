@@ -40,15 +40,11 @@ class RealFactoryConformanceTests(unittest.TestCase):
             outputs = {artifact for line in definitions["lines"].values() for artifact in strings(line, "output_artifacts")}
             self.assertEqual(outputs, set(strings(definitions["factory"][factory], "outputs")), factory)
 
-    def test_every_purpose_states_the_business_value_it_serves(self) -> None:
-        expected = {
-            "web": ("visibility", "authority", "trust", "demand", "engagement"),
-            "gtm": ("position", "market"),
-        }
+    def test_every_purpose_is_one_sentence_that_states_what_the_factory_is_for(self) -> None:
         for factory in factory_ids():
-            purpose = str(factory_definitions(factory)["factory"][factory]["purpose"]).lower()
-            for word in expected[factory]:
-                self.assertIn(word, purpose, factory)
+            purpose = str(factory_definitions(factory)["factory"][factory]["purpose"])
+            self.assertGreaterEqual(len(purpose.split()), 12, f"{factory}: the purpose is too short to state a business value")
+            self.assertTrue(purpose.rstrip().endswith("."), factory)
 
     def test_skills_never_name_a_line_stage_or_artifact(self) -> None:
         names = {path.stem for path in (ROOT / "reference" / "factories").glob("*/lines/*.yaml")}

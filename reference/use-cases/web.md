@@ -84,7 +84,7 @@ The strategic digital assets the Factory supports, and where each one is produce
 
 A presence without a plan for knowledge, evidence, authority and discoverability is not strategically complete, and `presence.plan` records each missing piece as an evidence gap or a discoverability plan. Missing evidence is a business gap and is never filled with a claim the facts do not support.
 
-The facts of the business (`business-strategy`, `capability-profile`, `business-activity-record`, `evidence-authorization`), the approved position (`positioning-statement`), the market opportunities (`market-opportunity-report`) and the observations (`outcome-observation`) come from outside the Factory. The GTM Factory produces the position and the opportunities. This Factory never invents any of them.
+The facts of the business (`business-strategy`, `capability-profile`, `business-activity-record`, `evidence-authorization`), the approved position (`positioning-statement`), the market opportunities (`market-opportunity-report`) and the observations (`outcome-observation`) come from outside the Factory. The [Business Factory](business.md) produces `business-strategy` and `capability-profile`, and the GTM Factory produces the position and the opportunities. This Factory never invents any of them.
 
 ## 4. Complete product lifecycle
 

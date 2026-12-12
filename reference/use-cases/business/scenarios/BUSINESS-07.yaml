@@ -1,0 +1,30 @@
+id: BUSINESS-07
+title: Detect that a definition is out of date
+validation: runtime-integration
+expected: Facts that have expired, or a Factory that uses an old definition, are noticed. That needs an engine.
+
+lines:
+  - company-revision
+
+input_artifacts:
+  - company-evidence
+
+materialized_artifacts:
+  - company-baseline
+
+output_artifacts:
+  - business-model
+  - capability-profile
+  - business-strategy
+  - assumption-register
+  - company-confirmation
+
+acceptance:
+  - revision.draft.contradictions-surfaced
+
+operations:
+  - Operations notices that facts have expired or that a Factory started from an old definition, and creates a revision.
+  - Detecting this cannot be expressed in a definition and is not executed here.
+
+rules:
+  - Freshness is checked by Operations and not by a definition.

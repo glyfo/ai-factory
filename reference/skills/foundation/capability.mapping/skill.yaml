@@ -1,0 +1,6 @@
+id: capability.mapping
+version: 1.0.0
+description: Describe what a company is able to do in business terms, apart from what it offers and from the technology it uses.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

@@ -1,0 +1,11 @@
+id: company-baseline
+version: 1.0.0
+description: The accepted definition of a company at the time a Run starts: the versions of its business model, capabilities, strategy and assumptions.
+format: json
+contract:
+  required_fields:
+    - business_model_reference
+    - capability_profile_reference
+    - strategy_reference
+    - assumption_register_reference
+    - captured_at

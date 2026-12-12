@@ -1,0 +1,11 @@
+id: assumption-register
+version: 1.0.0
+description: The assumptions and open questions of a company definition, each with its lens, its importance and the evidence that exists.
+format: json
+contract:
+  required_fields:
+    - assumptions
+    - lenses
+    - importance
+    - evidence
+    - open_questions
