@@ -1,5 +1,7 @@
 # Repository assessment of 0.7.4
 
+Status: historical record. It describes the repository at 0.7.4 and is not updated.
+
 Recorded before any structural change in 0.7.5. Method: read the specification, schemas, validator, tests and fixture, run the baseline, then probe the validator with deliberate mistakes.
 
 ## Baseline

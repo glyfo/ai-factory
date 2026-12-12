@@ -1,5 +1,7 @@
 # Candidate use cases
 
+Status: candidates, not definitions. Nothing here is validated.
+
 Candidates are documented here and are not in `factories/`, because an incomplete Factory must not be in the validated collection. Each one becomes a use case when its definitions are complete.
 
 | Priority | Factory | Business value | Architectural focus | What it should expose that Web does not |

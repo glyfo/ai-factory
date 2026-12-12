@@ -1,6 +1,36 @@
 # Use case 01: Web Factory
 
-Status: reference use case, version 0.7.5. The definitions are in `factories/web/`. The documentation follows the [use case standard](README.md). This document is not normative. The specification is [docs/specification.md](../specification.md), and the findings below feed the [gap register](../architecture/gap-register.md).
+Status: reference use case, the first complete one. The definitions are in `factories/web/`. The documentation follows the [use case standard](README.md). This document is not normative. The specification is [docs/specification.md](../specification.md), and the findings below feed the [gap register](../architecture/gap-register.md).
+
+This use case is an application of the architecture to one domain. It does not define universal rules, and it does not set the size of AI Factory.
+
+## Web Factory metrics
+
+These numbers describe the Web Factory only. They are generated from the definitions by `scripts/report_validation.py` and a test keeps them equal. The metrics of the architecture are reported separately in the [validation report](../architecture/validation-report.md).
+
+<!-- generated:usecase-web -->
+| Metric | Value |
+| --- | --- |
+| Lines | 9 |
+| Stages | 42 |
+| Skills | 15 |
+| Artifacts | 50 |
+| Human gates | 8 |
+| Production scenarios | 22 |
+| Scenarios classed representable | 19 |
+| Scenarios classed runtime-integration | 2 |
+| Scenarios classed outcome-evaluation | 1 |
+<!-- /generated:usecase-web -->
+
+How to read this document:
+
+| Statement | Means | Section |
+| --- | --- | --- |
+| Intended business value | What the Factory is designed to change. It has not been observed. | 2 |
+| Documented operational requirement | What Operations must do for this use case. No implementation exists in this repository. | 7 |
+| Specified | The definitions and scenarios exist and validate. | 5, 6, 9 |
+| Observed outcome | A business result seen in the market. None has been observed. | 8 |
+
 
 ## 1. Business context
 
@@ -9,6 +39,8 @@ A company needs customers, partners and AI systems to find it, understand it and
 The stakeholders are the business owner, who sets objectives and approves positioning, the people who run customer projects and own the facts, an editor, and the customers and agents who read the result. The need is a digital presence that stays true to the business and grows in value over time.
 
 ## 2. Business value
+
+This is the intended value. None of it has been observed.
 
 The Factory produces a business asset, not a technology product. Its value is the contribution of the presence to seven dimensions.
 
@@ -134,6 +166,8 @@ Skills are reused only where the semantics are equal: `brand.composition`, `clai
 
 ## 7. Operational continuity
 
+This section states documented requirements for Factory Operations. They are not implemented capabilities: no implementation exists in this repository.
+
 One website evolves through many Runs. Each Run is finite. Nothing runs indefinitely.
 
 ```text
@@ -146,7 +180,7 @@ Run: presence-evolution           → release-candidate  (starts from presence-r
 Run: presence-publication         → presence-release 2
 ```
 
-The identity of the site is the chain of releases. A `presence-release` names every asset with its identity and version and the release it replaced. A later Run starts from a `presence-baseline`, which Operations materializes from the latest accepted release. The two Artifacts are different contracts. The release records what was published. The baseline is the starting point of a change and adds the inventory and the captured time. A Line cannot receive and produce the same Artifact type, and the Factory respects that without renaming.
+The identity of the site is the chain of releases. A `presence-release` names every asset with its identity and version and the release it replaced. A later Run starts from a `presence-baseline`, which Operations materializes from the latest accepted release. The two Artifacts are different contracts. The release records what was published. The baseline is the starting point of a change and adds the inventory and the captured time. The Factory respects the rule of the specification on receiving and producing an Artifact type, without renaming.
 
 | Trigger | Production need | Line the Operations layer activates |
 | --- | --- | --- |
@@ -165,15 +199,15 @@ Responsibilities that belong to Operations and not to the definition: choosing w
 
 ## 8. Business and production evaluation
 
-Three kinds of evaluation are kept apart.
+The three kinds of evaluation are defined in the [Business Output Model](../business-output.md#three-kinds-of-evaluation). In the Web Factory they are produced as follows.
 
-| Evaluation | Question | Artifacts |
-| --- | --- | --- |
-| Technical acceptance | Does the asset satisfy its technical and functional requirements? | `technical-report`, `publication-verification` |
-| Business acceptance | Does the asset serve its business purpose? | `business-approval`, `editorial-approval`, `evidence-approval`, `release-approval` |
-| Business outcome | Did the published asset contribute to observed results over time? | `outcome-observation`, `outcome-evaluation` |
+| Evaluation | Artifacts |
+| --- | --- |
+| Technical acceptance | `technical-report`, `publication-verification` |
+| Business acceptance | `business-approval`, `editorial-approval`, `evidence-approval`, `release-approval` |
+| Business outcome | `outcome-observation`, `outcome-evaluation` |
 
-Outcomes need observations that arrive after the Run that produced the asset has ended. They enter a later Run as an Artifact that refers to the release (WEB-14). Technical and business acceptance never guarantee a market result, and `outcomes.evaluate` must state confounding factors and must not present correlation as proof.
+Observations arrive after the Run that produced the asset has ended and enter a later Run as an Artifact that refers to the release (WEB-14). `outcomes.evaluate` must state confounding factors and must not present correlation as proof.
 
 | Dimension | Indicators |
 | --- | --- |
@@ -221,7 +255,19 @@ Twenty-two scenarios, each in `docs/use-cases/web/scenarios/` with its Lines, Ar
 
 Successful, unsuccessful, exceptional and no-change cases are covered: WEB-01 to 05 and 09 succeed, WEB-06, 17 and 18 reject or fail, WEB-16 and 19 are exceptional, and WEB-13 is the no-change case.
 
-## 10. Architectural findings
+## 10. Validation status
+
+Status for each of the five validation levels, defined in [the specification](../specification.md#10-use-cases). The counts are in the [validation report](../architecture/validation-report.md).
+
+| Level | Status for the Web Factory |
+| --- | --- |
+| Specification conformance | The Web Factory adds no rule. The universal rules are tested on the fixture. |
+| Factory conformance | Validated. The Factory passes the same validator as the fixture, and its graphs equal `web/graph.md`. |
+| Scenario representability | Validated for the scenarios classed `representable`, and only as representability. No Run was executed. |
+| Runtime integration | Not executed. WEB-16 and WEB-18 need a runtime. |
+| Business outcome evaluation | Not executed. WEB-14 needs observations. No outcome has been observed. |
+
+## 11. Architectural findings
 
 Supported by the existing specification, without extension:
 

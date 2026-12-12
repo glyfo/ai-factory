@@ -1,5 +1,7 @@
 # Architecture decisions
 
+Status: evidence of architecture evolution, not normative.
+
 Each decision states the problem, the options tried in the order the [use case standard](../use-cases/README.md#gaps-and-decisions) requires, what was chosen and what was rejected. None adds an entity or a field to the definition format.
 
 ## ADR-001: Nine Lines instead of six
@@ -77,3 +79,28 @@ Rejected: an event and schedule language in the definition ([GAP-015](gap-regist
 ## ADR-010: Gap records are single-line YAML
 
 The brief proposes a record with block scalars. The repository YAML subset has none, so a test could not parse it. The record keeps the same fields with single-line values.
+
+## ADR-011: Three models and four areas
+
+Problem: the repository used "Factory Operations" for a lifecycle responsibility, a contract and an implementation, and the use case numbers could be read as the size of the architecture.
+
+Tried: a new `business` entity or field (rejected, because results are Artifacts and the Web Factory needed neither), a fourth model for the conformance framework (rejected, because it verifies the models and does not define production), keeping two concerns (rejected, because business acceptance and outcomes were documented but had no reference).
+
+Chosen: three models, Factory Definition, Factory Operations and Factory Business Output, with the lifecycle responsibilities kept apart from them, and four repository areas that group documents and tools without adding a model. The Business Output Model is explanatory and adds no entity, field or schema. See [core-domain.md](../core-domain.md#architectural-models).
+
+## ADR-012: One authoritative document per rule
+
+Problem: the same rule was written in several documents (Stage versioning in three, the Line receive and produce rule in three, the Stage and Skill test in two, the validation levels in three). Copies drift.
+
+Chosen: the specification owns normative rules and other documents link to it. The README holds a documentation map, and a test checks that the key rule sentences appear in one document only.
+
+Rejected: generating all copies. It would hide the question of which document is authoritative.
+
+## ADR-013: Metrics are generated and checked
+
+Problem: counts such as the number of Lines or tests were written by hand in several places, and the use case counts could be read as architecture counts.
+
+Chosen: `scripts/report_validation.py` computes architecture metrics, use case metrics, tests by validation level and executed results. Generated blocks hold them, and a test fails when a block or a count in the text drifts. Architecture and use case metrics are reported in separate tables.
+
+Rejected: a new schema or a metrics file in the definition. The numbers are derived and do not belong in definitions.
+

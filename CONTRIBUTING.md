@@ -11,6 +11,10 @@
 - Keep model and provider names out of Stage contracts. Put runtime choices in an Operations implementation or its configuration.
 - Add or update a test when a change affects a contract, reference, dependency, or acceptance criterion.
 
+## Documentation
+
+Every rule has one authoritative document, listed in the documentation map in the [README](README.md#documentation-map). Link to it instead of restating it. Normative rules belong in the specification. A document says whether it is normative, a contract, explanatory or evidence. Numbers in documents come from `python3 scripts/report_validation.py --write`: run it after changing definitions or tests, and do not edit the generated blocks by hand.
+
 ## Use cases
 
 A use case is a complete Factory plus a document. Follow the [use case standard](docs/use-cases/README.md). Do not add an incomplete Factory to `factories/`. Record a limitation you find in the [gap register](docs/architecture/gap-register.md) with its evidence, and do not change the specification to fit one example.
@@ -19,7 +23,7 @@ A use case is a complete Factory plus a document. Follow the [use case standard]
 
 The repository has one version, in `VERSION`. The specification, definitions, tooling and docs share it. Change `VERSION`, the `README.md` version line, the newest `CHANGELOG.md` heading and the `Version:` line in `docs/specification.md` in the same commit. The validator fails if they disagree.
 
-To release: merge to `main`, tag `v<VERSION>`, push the tag, and create a GitHub release with the changelog entry as notes. Never move or reuse a tag. Fix a mistake in a new patch version.
+To release: run `python3 scripts/report_validation.py --write`, merge to `main`, tag `v<VERSION>`, push the tag, and create a GitHub release with the changelog entry as notes. Never move or reuse a tag. Fix a mistake in a new patch version.
 
 ## Validate a change
 

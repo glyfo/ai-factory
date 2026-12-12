@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.7.6
+
+Consolidation of the architectural boundaries before 0.8.0. No schema, definition, Factory or conformance rule changed.
+
+### Added
+
+- `docs/business-output.md`: the Factory Business Output Model, an explanatory reference. It adds no entity, field or rule.
+- Three architectural models with explicit responsibilities (Factory Definition, Factory Operations, Factory Business Output), four areas of the repository, and a documentation map with one authoritative document per rule. See the README and `docs/core-domain.md`.
+- `scripts/report_validation.py`, which generates architecture metrics, use case metrics, tests by validation level and executed results from the definitions and the tests, and writes them into generated blocks of the documents.
+- `tests/test_documentation.py`: the metrics in the documents equal the computed ones, every rule has one source, and validation levels are named the same everywhere.
+- A `scope` field in every gap record (Factory Definition, Factory Operations, Factory Business Output, Conformance Framework, Reference Use Case, Runtime Implementation, Documentation).
+- A contract versus implementation section in `docs/operations.md`.
+- A Validation status section and a metrics block in the Web Factory document. Its numbers are labelled as use case metrics.
+
+### Changed
+
+- Validation levels are named Specification conformance, Factory conformance, Scenario representability, Runtime integration and Business outcome evaluation in every document.
+- The use case standard has eleven sections grouped by model, and states that a use case never redefines a universal rule.
+- Rules that were restated in several documents (Stage versioning, the Line receive and produce rule, the Stage and Skill test, validator checks, validation levels) now live in the specification and are linked elsewhere.
+- The gap register, decisions and the proposal for 0.8.0 are organized by affected scope.
+- The validation report is generated for its metrics and test results and reports architecture and use case metrics apart.
+
 ## 0.7.5
 
 Preparation for 0.8.0: use cases validate the specification and expose its limits. The definition format is unchanged.

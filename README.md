@@ -2,7 +2,7 @@
 
 **Transform intelligence into reusable production systems.**
 
-Version 0.7.5. Architecture specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, for example `v0.7.3`; `main` can be ahead of the latest release.
+Version 0.7.6. Architecture specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
 
 AI Factory is an architecture for designing and evolving AI-powered production systems. It turns validated production knowledge into reusable definitions, contracts, and Skills.
 
@@ -12,14 +12,48 @@ The architecture does not depend on a business domain, model provider, AI model,
 
 This repository is a reference specification. It defines what a Factory is made of, how definitions are validated, and what a runtime must record. It contains no orchestration, model adapters, executables, or storage. A definition says what must be produced and accepted. A separate implementation decides how. The validator only checks that definitions are consistent. The [use cases](#use-cases) are complete examples.
 
+## Architecture
+
+AI Factory defines the architecture of business-oriented production systems through three models. A conformance framework verifies that the architecture is consistent, reference use cases show that it applies, implementations realize it, and observed business outcomes evaluate whether it works. Architecture evolution uses the evidence from all of them to improve the specification.
+
+### Three models
+
+| Model | Responsibility |
+| --- | --- |
+| Factory Definition | The reusable structure and contracts of production, with five entities. |
+| Factory Operations | The responsibilities and contracts that govern execution, state, evidence, acceptance, continuity and recovery. |
+| Factory Business Output | The relation between business purpose, production objectives, produced Artifacts, deliverables, business acceptance and observed outcomes. |
+
+Operational records are not Definition entities. An Operations contract is not a runtime. Business Output adds no entity or schema field: results stay Artifacts. Factory Engineering, Factory Operations and Factory Evolution are lifecycle responsibilities and not models. The detail is in [core-domain.md](docs/core-domain.md#architectural-models).
+
+### Four areas
+
+| Area | Responsibility | Where |
+| --- | --- | --- |
+| Architecture specification | The models, the definition format and the contracts. | `docs/specification.md`, `docs/core-domain.md`, `docs/operations.md`, `docs/stage-contract.md`, `docs/observability.md`, `docs/business-output.md`, `schemas/` |
+| Conformance framework | Verifies consistency of definitions, documents and use cases. | `scripts/`, `tests/`, `tests/fixtures/` |
+| Reference use cases | Concrete applications of the architecture to a business domain. | `factories/`, `skills/`, `artifacts/`, `docs/use-cases/` |
+| Architecture evolution | Evidence, decisions and proposals for the next version. | `docs/architecture/` |
+
+### Documentation map
+
+Every rule has one authoritative document. Other documents link to it instead of restating it.
+
+| Topic | Authoritative document | Status |
+| --- | --- | --- |
+| Definition format, validator rules, validation levels, repository version | [specification.md](docs/specification.md) | Normative |
+| Entity responsibilities, boundaries, models, lifecycle | [core-domain.md](docs/core-domain.md) | Explanatory |
+| Runs, Artifact instances, evidence, contract versus implementation | [operations.md](docs/operations.md) | Contract |
+| Executors, human gates, attempts, proposed extensions | [stage-contract.md](docs/stage-contract.md) | Contract and proposals |
+| Records, views, OpenTelemetry mapping | [observability.md](docs/observability.md) | Contract |
+| Business purpose, deliverables, acceptance, outcomes | [business-output.md](docs/business-output.md) | Explanatory |
+| Use case structure and scenarios | [use-cases/README.md](docs/use-cases/README.md) | Standard |
+| Findings, decisions, validation results, the next version | [docs/architecture/](docs/architecture/gap-register.md) | Evidence, not normative |
+| Factory Specification invariants | This README | Normative |
+
 ## AI Factory Definition
 
-AI Factory has two separate concerns:
-
-- **AI Factory Definition** describes a reusable Factory Specification.
-- **Factory Operations** controls individual executions of that specification.
-
-AI Factory Definition has five entities. Together, they describe what a Factory can produce and how its production process is specified. They do not describe an execution in progress.
+The Factory Definition model has five entities. Together, they describe what a Factory can produce and how its production process is specified. They do not describe an execution in progress.
 
 | Entity | Responsibility | Example |
 | --- | --- | --- |
@@ -137,7 +171,7 @@ stages:
   - package.build
 ```
 
-A Line declares what it receives, what it delivers, and which Stages take part. It declares no edges. A Stage runs after the Stage that produces each of its input Artifacts, so order and parallelism follow from the Artifacts. If a Stage must run after another without consuming anything from it, an Artifact is missing. The validator rejects inputs with no provider or more than one, and cycles. `python3 scripts/validate_definitions.py --graph` prints the inferred graph of every Line.
+A Line declares what it receives, what it delivers, and which Stages take part. It declares no edges: order and parallelism follow from the Artifacts. The rules are in [the specification](docs/specification.md#3-line). `python3 scripts/validate_definitions.py --graph` prints the inferred graph of every Line.
 
 ## Stage
 
@@ -166,7 +200,7 @@ acceptance:
   style-consistency: The plan follows the style guide.
 ```
 
-The contract is the objective, the input and output Artifacts, and the acceptance criteria. Consumers depend on it. The Skills and the execution are guidance: an implementation can change them while it meets the contract. Acceptance maps a criterion id to one sentence. Every output is always validated against its Artifact contract, so that is not a criterion.
+The fields of a Stage, its contract and guidance, and its versioning rules are in [the specification](docs/specification.md#2-stage).
 
 A Stage is not an agent. A frontier model, specialized model, small language model, script, API, or human review can implement a Stage. The implementation can change when it continues to meet the Stage contract and acceptance criteria.
 
@@ -192,14 +226,7 @@ implementation:
 
 A Stage owns a production result. A Skill enables work needed to produce that result. For example, `outline.structure` can support report, presentation, and proposal Stages without knowing the complete Line.
 
-| | Stage | Skill |
-| --- | --- | --- |
-| Answers | **What** transformation happens and what is accepted. | **How** to do a kind of work well. |
-| Owns | Objective, Artifacts in and out, acceptance. | Instructions, knowledge, examples, code. |
-| Knows | The Artifacts it consumes and produces. | A technique. Never which Line, Stage or Artifact uses it. |
-| Named as | A production step: `package.build`. | A capability: `outline.structure`. |
-
-Test: *if it is replaced, does the accepted output of the Line change?* Yes: Stage. No: Skill. A Skill never declares Artifacts or acceptance, and its id never collides with a Stage id.
+The difference between a Stage and a Skill, and the test that separates them, are in [the specification](docs/specification.md#5-stage-and-skill).
 
 ## Artifact
 
@@ -219,7 +246,7 @@ Artifact definitions describe a reusable type and contract. Artifact instances r
 
 An Artifact can act as an input, intermediate result, output, reference, or evidence. These are contextual roles. A brief can be the output of a research Line and the input of report, presentation, and evaluation Lines without changing its type.
 
-Business output, product, and deliverable are not separate AI Factory Definition entities. Materialized results are Artifacts.
+Business output, product, and deliverable are not separate AI Factory Definition entities. Materialized results are Artifacts. See the [Business Output Model](docs/business-output.md).
 
 ## Composition
 
@@ -245,13 +272,13 @@ A use case is a complete Factory plus a document, validated with the same rules 
 
 | Use case | Factory | Shows |
 | --- | --- | --- |
-| [Web Factory](docs/use-cases/web.md) | `web` | A persistent business asset built, maintained and evolved by nine finite Lines: market intelligence, positioning, presence, knowledge, evidence, demand, assessment, evolution and publication. Twenty-two scenarios. |
+| [Web Factory](docs/use-cases/web.md) | `web` | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size and scenarios describe this use case only, and are reported in the [use case document](docs/use-cases/web.md#web-factory-metrics). |
 
 Candidates for next use cases, Media and Software first, are in [candidates.md](docs/use-cases/candidates.md). What the use cases revealed is in the [gap register](docs/architecture/gap-register.md), the [architecture decisions](docs/architecture/decisions.md), the [validation report](docs/architecture/validation-report.md) and the [proposal for 0.8.0](docs/architecture/proposal-0.8.0.md).
 
 ## Lifecycle
 
-AI Factory separates Factory Engineering, Factory Operations, and Factory Evolution.
+AI Factory separates Factory Engineering, Factory Operations, and Factory Evolution. They are lifecycle responsibilities, not models. See [core-domain.md](docs/core-domain.md#lifecycle-responsibilities).
 
 | Responsibility | Purpose |
 | --- | --- |
@@ -365,9 +392,10 @@ ai-factory/
 ├── schemas/         JSON Schema contracts for definitions and Operations records
 ├── docs/
 │   ├── specification.md   The normative specification
+│   ├── business-output.md The Business Output Model
 │   ├── use-cases/         Use case standard, use cases, scenarios, candidates
 │   └── architecture/      Gap register, decisions, validation report, proposal
-├── scripts/         Definition validator
+├── scripts/         Definition validator and metrics report
 └── tests/           Specification, Factory and scenario tests
     └── fixtures/    Minimal conformance Factory
 ```

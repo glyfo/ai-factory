@@ -52,7 +52,7 @@ acceptance:
   scene-completeness: Every scene states its subject, action, composition and duration.
 ```
 
-Every output is always validated against its Artifact contract. Do not write that as a criterion.
+The rules for acceptance, including what is not a criterion, are in [the specification](specification.md#2-stage).
 
 ## Executor and Skills
 
@@ -130,13 +130,7 @@ An Attempt shows how much of an attempt was logic, agent, and human work. Run, S
 
 ## Versioning
 
-| Change | Version |
-| --- | --- |
-| Skills or execution (guidance), with the contract unchanged | Minor or patch |
-| A new criterion that previously accepted results still pass | Minor |
-| Input Artifacts, output Artifacts, or tightened acceptance | Major |
-
-This keeps the principle in [Contracts and versions](core-domain.md#contracts-and-versions): the contract tells a consumer what it receives, and the method behind it can change.
+The versioning rules are in [the specification](specification.md#2-stage). The consequence for the executor is that the method can change in a minor version while the contract stays the same, which is the principle in [Contracts and versions](core-domain.md#contracts-and-versions).
 
 ## Proposed extensions
 

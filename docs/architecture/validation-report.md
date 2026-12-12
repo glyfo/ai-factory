@@ -1,44 +1,84 @@
-# Validation report, 0.7.5
+# Validation report
 
-What was actually run, and what was not. Nothing here is estimated.
+Status: evidence, not normative. The blocks between `generated` markers are written by `python3 scripts/report_validation.py --write` from the definitions and from the tests that were run. Do not edit them by hand. A test fails when a block is out of date. The text outside the blocks is written by hand.
 
-## Executed
+The five validation levels are defined in [the specification](../specification.md#10-use-cases). Results are reported by level, and the size of the architecture is reported apart from the size of a use case.
 
-| Command | Result |
+## Architecture metrics
+
+These describe the architecture and its conformance framework. They do not depend on any use case.
+
+<!-- generated:architecture -->
+| Metric | Value | Source |
+| --- | --- | --- |
+| Core entities | 5 | docs/specification.md section 1 |
+| Factory invariants | 14 | README.md |
+| Validator rules | 17 | docs/specification.md section 6 |
+| Validation levels | 5 | docs/specification.md section 10 |
+| Definition schemas | 7 | schemas/ |
+| Conformance fixture Stages | 4 | tests/fixtures/example/ |
+<!-- /generated:architecture -->
+
+## Use case metrics
+
+These describe one use case each. They are not the size of AI Factory.
+
+### Web Factory
+
+<!-- generated:usecase-web -->
+| Metric | Value |
 | --- | --- |
-| `python3 scripts/validate_definitions.py` | Passes. 1 Factory, 9 Lines, 42 Stages, 15 Skills, 50 Artifacts. |
-| `python3 scripts/validate_definitions.py --graph` | Prints the graph of all 9 Lines. The output equals `docs/use-cases/web/graph.md`. |
-| `python3 scripts/validate_definitions.py --root tests/fixtures/example` | Passes. The fixture is a separate Factory. |
-| `python3 -m unittest discover -s tests -v` | 46 tests, all pass. |
+| Lines | 9 |
+| Stages | 42 |
+| Skills | 15 |
+| Artifacts | 50 |
+| Human gates | 8 |
+| Production scenarios | 22 |
+| Scenarios classed representable | 19 |
+| Scenarios classed runtime-integration | 2 |
+| Scenarios classed outcome-evaluation | 1 |
+<!-- /generated:usecase-web -->
 
-The 46 tests are:
+## Tests by validation level
 
-| Group | Tests | What it checks |
+The number of tests defined in each file, counted from the source.
+
+<!-- generated:tests -->
+| Validation level | Tests defined | Tests |
 | --- | --- | --- |
-| `tests/test_definitions.py` | 26 | Specification conformance on the fixture: every validator rule has a negative test, version agreement, and the specification examples equal the fixture. Includes the three rules added in 0.7.5. |
-| `tests/test_factories.py` | 7 | Every Factory directory validates, lists exactly its Lines and Stages, outputs equal Line outputs, purpose states the business value, Skills name no Line, Stage or Artifact, every human gate names a role, graphs print. |
-| `tests/use_cases/test_web_scenarios.py` | 13 | The 22 scenarios exist and are well formed. Their Lines, input and output Artifacts and acceptance criteria exist. Artifacts flow between each scenario's Lines. The gap register is well formed and its evidence exists. The graph and scenario tables in the documents equal the definitions. |
+| Specification conformance | 26 | `tests/test_definitions.py` |
+| Factory conformance | 7 | `tests/test_factories.py` |
+| Scenario representability | 13 | `tests/use_cases/test_web_scenarios.py` |
+| Runtime integration | 0 | none in this repository |
+| Business outcome evaluation | 0 | none in this repository |
+| Consistency checks (not a validation level) | 12 | `tests/test_documentation.py` |
+<!-- /generated:tests -->
 
-The scenario tests were checked by mutation: removing a materialized Artifact from a scenario and renaming a criterion each made a test fail, and restoring them made it pass.
+## Executed results
 
-## Scenario results
+The result of running each group of tests with `python3 -m unittest discover -s tests -p <file>` when the report was generated. A level that cannot be executed in this repository is shown as not executed.
 
-| Class | Scenarios | Meaning |
+<!-- generated:executed -->
+| Validation level | Tests run | Result |
 | --- | --- | --- |
-| `representable` | 19 | The definitions contain what the scenario needs and its Artifacts flow between its Lines. Checked statically. |
-| `runtime-integration` | 2 (WEB-16, WEB-18) | Need execution or external effects. Not validated. |
-| `outcome-evaluation` | 1 (WEB-14) | Needs real observations. Not validated. |
+| Specification conformance | 26 | passed |
+| Factory conformance | 7 | passed |
+| Scenario representability | 13 | passed |
+| Runtime integration | 0 | not executed: needs a runtime or observed results |
+| Business outcome evaluation | 0 | not executed: needs a runtime or observed results |
+<!-- /generated:executed -->
 
-"Representable" is not "executed". No Run was executed in this repository, and no scenario is reported as passed.
+`python3 scripts/validate_definitions.py` also passes, and `--graph` output equals `docs/use-cases/web/graph.md`. Specification conformance covers the universal rules on the conformance fixture. Factory conformance covers every Factory under `factories/` with the same validator. Scenario representability is checked statically, and a scenario classed `representable` means only that its Lines, Artifacts and criteria exist and its Artifacts can flow between its Lines.
 
-## Not validated
+## What was not validated
 
-- No Run, Stage execution, acceptance verdict or publication was executed. The repository has no runtime.
-- Concurrency (WEB-16), publication failure (WEB-18) and delayed outcomes (WEB-14) need a runtime or real observations.
-- The tests check that acceptance criteria exist and are referenced. They do not judge whether a sentence is a good criterion or whether the set is sufficient.
-- The domain content is designed from the brief, not reviewed by practitioners and not tested against a real company.
-- Whether the confirmed gaps are real needs of the architecture or artifacts of one domain. That needs a second use case.
+- No Run, Stage execution, acceptance verdict or publication was executed. This repository has no runtime. Runtime integration is not executed.
+- No business outcome was observed. Business outcome evaluation is not executed. The business value in the use case documents is intended value.
+- Scenarios classed `runtime-integration` and `outcome-evaluation` are not validated, and no scenario is reported as passed.
+- The tests check that acceptance criteria exist and are referenced. They do not judge whether a sentence is a good criterion or whether the set is enough.
+- The Web Factory content is designed from a brief. Practitioners have not reviewed it, and no company has used it.
+- Whether the confirmed gaps are needs of the architecture or only of one domain needs a second use case.
 
 ## Remaining limitations
 
-Fifteen gaps are recorded in the [gap register](gap-register.md). Two are Confirmed ([GAP-001](gap-register.md#gap-001), [GAP-002](gap-register.md#gap-002)), three are Candidates ([GAP-007](gap-register.md#gap-007), [GAP-008](gap-register.md#gap-008), [GAP-011](gap-register.md#gap-011)), five are deferred to Operations or runtime, four are resolved, and one is rejected. There are no unresolved validation failures.
+The findings are in the [gap register](gap-register.md), classified by the scope they affect. There are no unresolved validation failures.

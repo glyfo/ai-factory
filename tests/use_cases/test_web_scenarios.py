@@ -99,6 +99,7 @@ class WebScenarioTests(unittest.TestCase):
     def test_every_gap_in_the_register_is_well_formed(self) -> None:
         text = (ROOT / "docs/architecture/gap-register.md").read_text(encoding="utf-8")
         categories = {"Definition", "Artifact Contract", "Operations", "Validation", "Documentation", "Runtime", "Business Model"}
+        scopes = {"Factory Definition", "Factory Operations", "Factory Business Output", "Conformance Framework", "Reference Use Case", "Runtime Implementation", "Documentation"}
         statuses = {"Candidate", "Confirmed", "Resolved by existing specification", "Resolved through documentation", "Resolved through domain contracts",
                     "Deferred to Operations or runtime", "Accepted for architectural evolution", "Rejected"}
         blocks = re.findall(r"```yaml\n(.*?)```", text, re.S)
@@ -107,6 +108,7 @@ class WebScenarioTests(unittest.TestCase):
             gap = __import__("support").VALIDATOR.parse_yaml(block)
             self.assertIn(gap["category"], categories, gap["gap_id"])
             self.assertIn(gap["status"], statuses, gap["gap_id"])
+            self.assertIn(gap["scope"], scopes, gap["gap_id"])
             self.assertIn(gap["scenario"], SCENARIOS, gap["gap_id"])
             for field in ("requirement", "existing_rule", "observed_limitation", "evidence", "workaround", "proposed_resolution", "target_version"):
                 self.assertTrue(str(gap.get(field, "")).strip(), f"{gap['gap_id']} {field}")

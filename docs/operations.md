@@ -1,8 +1,21 @@
 # Factory Operations contract
 
+Status: the contract of the Factory Operations model. The record formats are normative through `schemas/artifact-instance.schema.json` and `schemas/evidence.schema.json`. The responsibilities below are requirements for an implementation, not capabilities of this repository.
+
 This reference defines the boundary between AI Factory Definition and an Operations implementation. It does not define a runtime, storage layout, command, provider, or orchestration engine.
 
 Factory Operations creates Artifact instances and Evidence records. These records support traceability, release decisions, and Factory Evolution. They are not AI Factory Definition entities.
+
+## Contract and implementation
+
+| | Operations contract | Operations implementation |
+| --- | --- | --- |
+| What it is | What must be recorded, decided and kept. | The software and people that do it. |
+| Where | This document, the schemas, [stage-contract.md](stage-contract.md) and [observability.md](observability.md). | Outside this repository. |
+| Examples | A Run has one lifecycle. A stale baseline is refused. A failed publication leaves the previous release in place. | A scheduler, a store, a queue, a model provider, a restore script. |
+| Status here | Specified. | Not present. Nothing is implemented in this repository. |
+
+A requirement that a use case lists for Operations is a documented requirement. It becomes an implemented capability only when an implementation exists, and an observed result only when the business has seen it. See [business-output.md](business-output.md#specified-implemented-observed).
 
 ## Run state
 

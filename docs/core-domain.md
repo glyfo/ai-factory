@@ -1,4 +1,34 @@
-# AI Factory Definition reference
+# Architecture models and Factory Definition reference
+
+Status: explanatory. The normative description of the definition format is [the specification](specification.md). This document explains the architecture around it and the boundaries between its parts.
+
+## Architectural models
+
+AI Factory has three architectural models. Each has one responsibility and one authoritative document. The models describe different things, so none of them contains another.
+
+| Model | Responsibility | Authoritative document | Status |
+| --- | --- | --- | --- |
+| Factory Definition | The reusable structure and contracts of production: Factory, Line, Stage, Skill and Artifact. | [specification.md](specification.md), explained here | Normative, checked by the validator |
+| Factory Operations | The responsibilities and contracts that govern execution: Run state, Artifact instances, evidence, acceptance, continuity and recovery. | [operations.md](operations.md), with [stage-contract.md](stage-contract.md) and [observability.md](observability.md) | Contract. The records have schemas. A runtime implements it |
+| Factory Business Output | The relation between business purpose, production objectives, produced Artifacts, deliverables, business acceptance and observed outcomes. | [business-output.md](business-output.md) | Explanatory. Adds no entity, field or rule |
+
+- Operational records (Run, Stage execution, Attempt, Artifact instance, evidence) are not Factory Definition entities.
+- The Operations contract is not its runtime implementation. The contract says what must be recorded and decided. An implementation chooses storage, orchestration and tools, and lives outside this repository.
+- Materialized production results remain Artifacts in every model. Business value is documented, not added to the definition.
+
+The repository is organized in four areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), the reference use cases (Factories and their documents) and architecture evolution (the gap register, decisions and proposals). The [README](../README.md#architecture) maps them to paths.
+
+## Lifecycle responsibilities
+
+Factory Engineering, Factory Operations and Factory Evolution are lifecycle responsibilities: what people and systems do over time. They are not models.
+
+| Lifecycle responsibility | Works with |
+| --- | --- |
+| Factory Engineering | Writes and releases Factory Definition. |
+| Factory Operations | Executes Factory Definition under the Operations contract and records what happened. |
+| Factory Evolution | Reads Operations records, conformance results and observed outcomes, and proposes a new version of the definition or the contract. |
+
+The words overlap on purpose: the Operations lifecycle responsibility is carried out by an implementation of the Operations model. Only the model has a contract. The lifecycle has no contract.
 
 ## Scope
 
@@ -20,15 +50,11 @@ Factory, Line, and Stage form the organizational hierarchy. Skills and Artifacts
 
 ## Contracts and versions
 
-A Stage has a contract and guidance. The **contract** is its objective, input Artifacts, output Artifacts, and acceptance criteria. Consumers depend on it. The **guidance** is its Skills and execution (mode and executor). An implementation can change the guidance while it meets the contract. See the [Stage contract](stage-contract.md). The contract tells a consumer what it receives. It does not expose the producer's reasoning, provider, or tool chain, and a consumer does not depend on the executor or model.
-
-Definitions use semantic versions. A contract change that can break a consumer or reject a previously accepted result is major (remove or change an input or output, tighten acceptance). A guidance change, or a new criterion that previously accepted results still pass, is minor. A wording change is patch. A change to the definition file format is covered by the specification version, not by definition versions. Producers retain the type version, validation result, and provenance with each Artifact instance.
+A Stage has a contract and guidance. The contract tells a consumer what it receives. It does not expose the producer's reasoning, provider, or tool chain, and a consumer does not depend on the executor or model. An implementation can change the guidance while it meets the contract. The fields of each part and the versioning rules are in [the specification](specification.md#2-stage). Producers retain the type version, validation result, and provenance with each Artifact instance. See the [Stage contract](stage-contract.md).
 
 ## Composition
 
-A Line lists its Stages. The production graph follows from the Artifacts each Stage consumes and produces. The validator rejects inputs with no provider or more than one, and cycles. Sequential, parallel and convergent work are shapes of that graph.
-
-A Line cannot receive and produce the same Artifact type, because consumers would have two providers. Model a new version of an Artifact the Line receives as a distinct type.
+Sequential, parallel and convergent work are shapes of the graph that a Line's Artifacts define. The rules of that graph, including the rule that a Line cannot receive and produce the same Artifact type, are in [the specification](specification.md#3-line). Model a new version of an Artifact that a Line receives as a distinct type.
 
 Artifact contracts provide the boundary between Lines and Factories. A consumer checks type, contract version, validation status, freshness, permissions, and its own acceptance requirements before reuse.
 
@@ -40,7 +66,7 @@ Use frontier intelligence for discovery and open problems. Use specialized model
 
 ## Engineering, operations, and evolution
 
-Factory Engineering discovers production methods, compares alternatives, validates results, codifies knowledge, and releases approved definitions. Factory Operations runs approved definitions. Factory Evolution uses production evidence to improve a future definition.
+Factory Engineering discovers production methods, compares alternatives, validates results, codifies knowledge, and releases approved definitions. Factory Operations runs approved definitions. Factory Evolution uses production evidence, conformance results and observed outcomes to improve a future definition. These are the lifecycle responsibilities described above.
 
 Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence a Stage produces is an Artifact, for example a quality report. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. A Run and its attempts are Factory Operations records that preserve provenance without expanding AI Factory Definition.
 
@@ -58,13 +84,13 @@ Evidence can include quality reports, cost reports, failure reports, benchmarks,
 | Task | Internal execution unit |
 | Run | Operational execution record |
 | Evidence | Artifact when a Stage produces it; Operations record otherwise. |
-| Business output | Declared output Artifact |
+| Business output | Declared output Artifact. See the [Business Output Model](business-output.md) |
 | Deliverable | Artifact used for delivery |
 | Workflow | Line execution structure |
 
 ## Invariants
 
-The fourteen invariants in the [README](../README.md#factory-specification-invariants) apply to every implementation. The repository validator checks definition shape, identifier uniqueness, reference resolution, Artifact providers inferred from each Line, dependency cycles, unconsumed Line inputs, unused Stage files, Stage and Skill id collisions, Line outputs, and Factory output declarations. Factory Operations must enforce Artifact compatibility, freshness, permissions, and instance provenance.
+The fourteen invariants in the [README](../README.md#factory-specification-invariants) apply to every implementation. The rules that the repository validator checks are in [the specification](specification.md#6-validator). Factory Operations must enforce Artifact compatibility, freshness, permissions, and instance provenance.
 
 ## Open questions
 
