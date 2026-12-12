@@ -8,7 +8,7 @@ A use case is a concrete application of AI Factory to a business domain: a compl
 
 These rules govern use cases in this repository. Tests check them.
 
-1. A Factory is a complete use case: it has its document, its graph document, its scenarios and its scenario test. An incomplete Factory is not added to `reference/factories/`, and candidates are listed in [candidates.md](candidates.md).
+1. A Factory is a complete use case: it has its document, its graph document and its scenarios. An incomplete Factory is not added to `reference/factories/`, and candidates are listed in [candidates.md](candidates.md).
 2. A use case document follows the [template](TEMPLATE.md) sections, in order, and opens with its own metrics, which are generated from the definitions.
 3. A scenario names Lines, Artifacts and acceptance criteria that exist, and classifies itself as `representable`, `runtime-integration` or `outcome-evaluation`. A scenario that needs execution or observations is never reported as passed.
 4. [reference/README.md](../README.md) lists every Factory in its use case table.

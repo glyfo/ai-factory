@@ -1,0 +1,25 @@
+id: GTM-02
+title: Update the business position
+validation: representable
+expected: A new position replaces the old one only after the business role approves it.
+
+lines:
+  - positioning-definition
+
+input_artifacts:
+  - business-strategy
+  - market-opportunity-report
+
+output_artifacts:
+  - positioning-statement
+
+acceptance:
+  - positioning.define.differentiation-stated
+  - positioning.define.strategy-alignment
+  - positioning.approve.position-adopted
+
+operations:
+  - Operations supplies a current market-opportunity-report as the input of the Run.
+
+rules:
+  - Positioning changes without a new market analysis, so it is a Line of its own.

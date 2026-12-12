@@ -1,0 +1,25 @@
+id: GTM-04
+title: Reject a position that the evidence does not support
+validation: representable
+expected: A proposal that fails its criteria or the approval does not become a positioning-statement.
+
+lines:
+  - market-intelligence
+  - positioning-definition
+
+input_artifacts:
+  - business-strategy
+  - market-signal
+
+output_artifacts:
+  - market-opportunity-report
+
+acceptance:
+  - positioning.define.strategy-alignment
+  - positioning.approve.decision-recorded
+
+operations:
+  - Operations applies the acceptance criteria and the recovery policy, and decides whether the Run retries or fails.
+
+rules:
+  - Only Operations decides whether a Stage execution retries or fails.

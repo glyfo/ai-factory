@@ -11,11 +11,11 @@ These numbers describe the Web Factory only. They are generated from the definit
 <!-- generated:usecase-web -->
 | Metric | Value |
 | --- | --- |
-| Lines | 9 |
-| Stages | 42 |
-| Skills | 15 |
-| Artifacts | 50 |
-| Human gates | 8 |
+| Lines | 7 |
+| Stages | 38 |
+| Skills | 14 |
+| Artifacts | 47 |
+| Human gates | 7 |
 | Production scenarios | 22 |
 | Scenarios classed representable | 19 |
 | Scenarios classed runtime-integration | 2 |
@@ -42,17 +42,15 @@ The stakeholders are the business owner, who sets objectives and approves positi
 
 This is the intended value. None of it has been observed.
 
-The Factory produces a business asset, not a technology product. Its value is the contribution of the presence to seven dimensions.
+The Factory produces a business asset, not a technology product. Its value is the contribution of the presence to five dimensions. The market position that the presence applies comes from the [GTM Factory](gtm.md).
 
 | Dimension | Business objective | Lines that contribute |
 | --- | --- | --- |
-| Positioning | Establish a differentiated market position. | `positioning-definition`, `presence-development`, `presence-evolution` |
 | Visibility | Increase discovery by customers and AI systems. | `presence-development`, `presence-assessment`, `knowledge-production` |
 | Authority | Demonstrate relevant and specialized knowledge. | `knowledge-production`, `presence-assessment` |
 | Trust | Reduce perceived risk through verified evidence. | `evidence-production`, `presence-development` |
 | Demand | Develop interest in business capabilities. | `demand-development`, `presence-evolution` |
 | Engagement | Enable meaningful customer interactions. | `presence-development`, `presence-evolution` |
-| Market intelligence | Learn from market behavior and feedback. | `market-intelligence`, `presence-assessment` |
 
 Technical outputs such as a built site or a published page are means. The value is what they change for the business, and that is observed later, not produced.
 
@@ -60,7 +58,6 @@ Technical outputs such as a built site or a published page are means. The value 
 
 | Asset | Artifact | Identity and lifecycle | Business objective |
 | --- | --- | --- | --- |
-| Market position | `positioning-statement` | Versioned and approved. Replaced when the strategy changes. | Positioning |
 | Digital presence | `presence-release` | One per publication, each naming the release it replaced. | Visibility, engagement |
 | Pages and structure | `presence-build`, `release-candidate` | Every page has a stable identity and a version. | Visibility, engagement |
 | Knowledge | `knowledge-asset` | Stable identity, version, review date. Refreshed, consolidated or retired. | Authority, visibility |
@@ -73,7 +70,7 @@ The strategic digital assets the Factory supports, and where each one is produce
 
 | Strategic digital asset | Artifact | Line |
 | --- | --- | --- |
-| Corporate identity and positioning | `positioning-statement`, `brand-profile` | `positioning-definition` |
+| Corporate identity and positioning | `positioning-statement` (from the GTM Factory), `brand-profile` | `presence-development`, `presence-evolution` apply them |
 | Product and service representations | `presence-plan`, `presence-content` | `presence-development`, `presence-evolution` |
 | Solution and industry pages | `presence-plan`, `presence-content` | `presence-development`, `presence-evolution` |
 | Blog and editorial content | `knowledge-asset` | `knowledge-production` |
@@ -87,13 +84,13 @@ The strategic digital assets the Factory supports, and where each one is produce
 
 A presence without a plan for knowledge, evidence, authority and discoverability is not strategically complete, and `presence.plan` records each missing piece as an evidence gap or a discoverability plan. Missing evidence is a business gap and is never filled with a claim the facts do not support.
 
-The facts of the business (`business-strategy`, `capability-profile`, `business-activity-record`, `evidence-authorization`) and the observations (`market-signal`, `outcome-observation`) come from outside the Factory. The Factory never invents them.
+The facts of the business (`business-strategy`, `capability-profile`, `business-activity-record`, `evidence-authorization`), the approved position (`positioning-statement`), the market opportunities (`market-opportunity-report`) and the observations (`outcome-observation`) come from outside the Factory. The GTM Factory produces the position and the opportunities. This Factory never invents any of them.
 
 ## 4. Complete product lifecycle
 
 ```text
-Understand the market        market-intelligence
-Establish positioning        positioning-definition
+Understand the market        GTM Factory (market-intelligence)
+Establish positioning        GTM Factory (positioning-definition)
 Build digital presence       presence-development, presence-publication
 Demonstrate capabilities     evidence-production, presence-evolution
 Publish knowledge            knowledge-production, presence-evolution
@@ -101,7 +98,7 @@ Develop authority            distributed (see below)
 Attract demand               demand-development
 Enable engagement            presence-development, presence-evolution
 Observe business outcomes    presence-assessment
-Identify opportunities       presence-assessment, market-intelligence
+Identify opportunities       presence-assessment, GTM Factory (market-intelligence)
 Improve existing assets      presence-evolution, presence-publication
 Repeat
 ```
@@ -119,32 +116,30 @@ Operational integrity, security, accessibility, freshness, recovery, migration a
 
 ## 5. Factory composition
 
-Nine Lines. Each has its own production objective, its own input and output contracts and its own acceptance criteria.
+Seven Lines. Each has its own production objective, its own input and output contracts and its own acceptance criteria.
 
 | Line | Stages | Receives | Delivers |
 | --- | --- | --- | --- |
 | `demand-development` | 3 | `market-opportunity-report`, `business-strategy`, `outcome-evaluation` | `demand-development-plan` |
 | `evidence-production` | 6 | `business-activity-record`, `evidence-authorization`, `brand-profile` | `evidence-asset` |
 | `knowledge-production` | 6 | `knowledge-opportunity`, `knowledge-inventory`, `business-strategy`, `brand-profile` | `knowledge-asset` |
-| `market-intelligence` | 2 | `business-strategy`, `market-signal` | `market-opportunity-report` |
-| `positioning-definition` | 2 | `business-strategy`, `market-opportunity-report` | `positioning-statement` |
 | `presence-assessment` | 5 | `presence-baseline`, `business-strategy`, `outcome-observation` | `presence-assessment-report`, `agentic-readiness-report`, `outcome-evaluation`, `authority-gap-report`, `improvement-proposals` |
 | `presence-development` | 8 | `positioning-statement`, `capability-profile`, `brand-profile` | `release-candidate`, `claim-register` |
 | `presence-evolution` | 6 | `change-request`, `change-material`, `presence-baseline`, `brand-profile` | `release-candidate`, `claim-register` |
 | `presence-publication` | 4 | `release-candidate`, `publication-target` | `presence-release` |
 
-The six candidate Lines of the brief were evaluated against the specification. The result is nine, not six.
+Six candidate Lines were evaluated against the specification. Two of them, market intelligence and positioning, belong to the GTM Factory. The result is seven Lines in this Factory.
 
 | Candidate | Decision | Reason |
 | --- | --- | --- |
-| `market-intelligence` | Kept. | Independent objective and a reusable output. |
+| `market-intelligence` | Moved to the GTM Factory. | The market view is a go-to-market decision. This Factory takes its result as an input. |
 | `presence-development` | Kept, narrowed to the initial production. | Positioning and publication moved out. |
 | `knowledge-production` | Kept. | A knowledge asset has its own identity and lifecycle. |
 | `evidence-production` | Kept. | Evidence needs authorization and verification that content does not. |
 | `demand-development` | Kept. | Produces a plan, which Operations turns into change requests. |
 | `presence-evolution` | Kept. | Changes the published asset from a baseline. |
 | Audit and integrity | Added as `presence-assessment`. | A Stage always runs, so a no-change result (WEB-13) needs a Line that can end with an empty proposal list and cause no change Run. |
-| Positioning | Added as `positioning-definition`. | Positioning changes without the presence changing (WEB-02), and in the other direction. |
+| Positioning | Moved to the GTM Factory as `positioning-definition`. | The position is decided before the presence exists and changes independently of it (WEB-02). This Factory takes the approved position as an input. |
 | Publication | Added as `presence-publication`. | Publishing must be repeatable without rebuilding (WEB-18, WEB-19) and must be the only step that touches the outside. |
 | Authority development | Not a Line. | It is an outcome. See the section above. |
 
@@ -156,13 +151,13 @@ Design rules the Factory follows.
 
 - **Claims are first class.** Every factual statement links to a claim with a support status. A claim without support is omitted or listed as a gap, never written as fact (WEB-06). Missing evidence is a business gap and not a reason to write something stronger than the facts.
 - **Technical and business acceptance are different Artifacts.** `technical-report` records measured checks. `business-approval` records a decision by a business role. They are produced by different Stages.
-- **Eight human gates.** `positioning.approve`, `presence.review`, `knowledge.approve`, `evidence.authorize`, `evidence.review`, `demand.review`, `change.review` and `release.approve`. Each acceptance sentence names the decision and the role.
+- **Seven human gates.** `presence.review`, `knowledge.approve`, `evidence.authorize`, `evidence.review`, `demand.review`, `change.review` and `release.approve`. Each acceptance sentence names the decision and the role.
 - **Deterministic steps are explicit.** `presence.build`, `candidate.assemble`, `knowledge.package`, `evidence.package`, `release.publish`, `release.record` and `change.candidate.assemble` use `executor: logic`.
 - **Knowledge.** research, plan, write, verify, approve, package. Acceptance covers source fidelity, original contribution, audience relevance, business alignment, editorial quality, traceability and freshness. Publication frequency is not an acceptance criterion.
 - **Evidence.** extract, verify, authorize, compose, review, package. Acceptance covers factual accuracy, metric integrity, customer authorization, confidentiality, traceability and expiry.
 - **Agentic presence.** Planned in `presence.plan` and assessed in `agentic.assess` along three dimensions: discoverability, understandability and actionability. Structured data, APIs and agent protocols are implementation choices and appear in no definition.
 
-Skills are reused only where the semantics are equal: `brand.composition`, `claim.verification`, `copy.writing`, `quality.assessment`, `change.analysis`, `outcome.analysis` and `market.research` are shared across Lines. `information.architecture`, `semantic.markup`, `positioning.definition`, `web.auditing` and `release.management` are specific to web.
+Skills are reused only where the semantics are equal: `brand.composition`, `claim.verification`, `copy.writing`, `quality.assessment`, `change.analysis`, `outcome.analysis` and `market.research` are shared across Lines. `information.architecture`, `semantic.markup`, `web.auditing` and `release.management` are specific to web.
 
 ## 7. Operational continuity
 
@@ -171,7 +166,7 @@ This section states documented requirements for Factory Operations. They are not
 One website evolves through many Runs. Each Run is finite. Nothing runs indefinitely.
 
 ```text
-Run: positioning-definition       → positioning-statement
+Run (GTM Factory): positioning-definition → positioning-statement
 Run: presence-development         → release-candidate
 Run: presence-publication         → presence-release 1
 Run: presence-assessment          → improvement-proposals
@@ -187,7 +182,7 @@ The identity of the site is the chain of releases. A `presence-release` names ev
 | New business capability | Update digital representation. | `presence-evolution` |
 | Completed customer project | Produce verified evidence. | `evidence-production` |
 | Knowledge opportunity | Produce editorial content. | `knowledge-production` |
-| Market signal | Evaluate positioning or demand. | `market-intelligence` |
+| Market signal | Update the market view and, on request, the position. | `market-intelligence` and `positioning-definition` of the GTM Factory |
 | Content expiration | Refresh or retire assets. | `presence-assessment`, then `knowledge-production` or `presence-evolution` |
 | Technical issue | Restore operational integrity. | `presence-assessment`, `presence-publication` |
 | Scheduled assessment | Evaluate existing value. | `presence-assessment` |
@@ -217,7 +212,6 @@ Observations arrive after the Run that produced the asset has ended and enter a 
 | Trust | Verified evidence coverage and customer confidence signals. |
 | Demand | Qualified interest and commercial opportunities. |
 | Engagement | Meaningful customer interactions. |
-| Market intelligence | Actionable findings from market observations. |
 | Integrity | Availability, security, accuracy and freshness. |
 
 Indicators are read against objectives. Publication volume, raw traffic or technical performance alone are not measures of business value.
@@ -228,8 +222,8 @@ Twenty-two scenarios, each in `reference/use-cases/web/scenarios/` with its Line
 
 | ID | Scenario | Lines | Validation |
 | --- | --- | --- | --- |
-| [WEB-01](web/scenarios/WEB-01.yaml) | Establish initial digital presence | `market-intelligence`, `positioning-definition`, `presence-development`, `presence-publication` | representable |
-| [WEB-02](web/scenarios/WEB-02.yaml) | Update business positioning | `positioning-definition`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-01](web/scenarios/WEB-01.yaml) | Establish initial digital presence | `presence-development`, `presence-publication` | representable |
+| [WEB-02](web/scenarios/WEB-02.yaml) | Apply an updated position to the presence | `presence-evolution`, `presence-publication` | representable |
 | [WEB-03](web/scenarios/WEB-03.yaml) | Introduce a new product or service | `presence-evolution`, `presence-publication` | representable |
 | [WEB-04](web/scenarios/WEB-04.yaml) | Produce and publish a knowledge asset | `knowledge-production`, `presence-evolution`, `presence-publication` | representable |
 | [WEB-05](web/scenarios/WEB-05.yaml) | Produce a verified case study | `evidence-production`, `presence-evolution`, `presence-publication` | representable |

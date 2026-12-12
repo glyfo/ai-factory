@@ -1,6 +1,6 @@
 # GTM candidate: stage 0 analysis
 
-Status: analysis of a candidate use case, for review. It defines no Factory, Skill or Artifact, it is not normative, and it changes nothing in Core, in the Web Factory or in any shared contract. The industry research that the full brief asks for has not been done, so every statement about the GTM industry here is a hypothesis.
+Status: analysis that led to the first scope of the GTM Factory, kept as a record of the two decisions. It is not normative. Both decisions are taken (section 7), and decision 1 is executed in the [GTM use case](gtm.md). The industry research that the full brief asks for has not been done, so every statement about the GTM industry here is a hypothesis.
 
 ## 1. Scope
 
@@ -72,9 +72,9 @@ The use case rules in the [standard](README.md) also apply before a Factory can 
 
 A Line input is valid when it is an input of the Line, whether or not any Factory produces it (VAL-003). Moving the Lines would therefore pass validation even if the GTM Factory did not exist. Contract compatibility between Factories is not verified, and a shared Artifact identifier does not schedule or connect anything: it is Operations that supplies an accepted instance as the input of a Run.
 
-### Recommendation
+### Decision
 
-B, executed in one change that creates the GTM Factory with the moved Lines and bumps the Web Factory to 2.0.0. It needs approval before anything changes, and it is not done.
+Alternative B, approved and executed in one change: the GTM Factory is created with the two moved Lines, and the Web Factory is at version 2.0.0 without them.
 
 ## 5. Decision 2: the brand contract
 
@@ -99,9 +99,9 @@ The definitions do not say which fields a Stage reads. A contract lists only its
 | Extend `brand-profile` with new required fields | Every producer and every stored instance must change, and the six Stages above are affected by a contract they cannot check. Adding fields to a shared contract is not harmless. |
 | A composite contract that contains the platform and the profile | Avoids a new type, but consumers receive more than they need, and the two parts cannot be accepted separately. |
 
-### Recommendation
+### Decision
 
-The upstream `brand-platform`. It keeps `brand-profile` 1.0.0 for its four Lines, and the new contract is owned by the Factory that produces it. It needs approval and is not done.
+The upstream `brand-platform`, approved. It is not defined yet: the validator rejects an Artifact that no Stage uses, so the contract is written together with the Line that produces it, when the brand is added to the GTM Factory.
 
 ## 6. Open for later stages
 
@@ -112,9 +112,7 @@ The upstream `brand-platform`. It keeps `brand-profile` 1.0.0 for its four Lines
 - Which operational requirements can be tested without an engine.
 - The reference scenarios, including the ones where the model fails.
 
-## 7. Decisions requested
+## 7. Decisions taken
 
-1. Decision 1: approve alternative B, or choose A or C.
-2. Decision 2: approve the upstream `brand-platform`, or choose another option.
-
-Until both are decided, no definition is written and neither Core nor the Web Factory is changed.
+1. Decision 1: alternative B, executed.
+2. Decision 2: the upstream `brand-platform`, to be defined with its Line.

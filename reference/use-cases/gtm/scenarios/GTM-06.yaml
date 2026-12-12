@@ -1,0 +1,34 @@
+id: GTM-06
+title: Detect that a published presence rests on an old position
+validation: runtime-integration
+expected: A change request reaches the Web Factory after the position changes. Detecting that the presence is out of date needs an engine.
+
+lines:
+  - positioning-definition
+  - presence-evolution
+
+input_artifacts:
+  - business-strategy
+  - market-opportunity-report
+  - brand-profile
+  - change-request
+
+materialized_artifacts:
+  - presence-baseline
+  - change-material
+
+output_artifacts:
+  - positioning-statement
+  - release-candidate
+  - claim-register
+
+acceptance:
+  - positioning.approve.position-adopted
+  - change.plan.scope-stated
+
+operations:
+  - Operations notices that the published presence rests on a position that is no longer current, and creates the change request.
+  - Staleness across Factories cannot be expressed in a definition and is not executed here.
+
+rules:
+  - Freshness is checked by Operations and not by a definition.

@@ -2,7 +2,7 @@
 
 **The specification for defining AI Factories.**
 
-Version 0.7.11. The repository has one version, in [`VERSION`](VERSION): the specification, the tools and the documents share it. Read a released version from its tag, `v` followed by the version. `main` can be ahead of the latest release.
+Version 0.7.12. The repository has one version, in [`VERSION`](VERSION): the specification, the tools and the documents share it. Read a released version from its tag, `v` followed by the version. `main` can be ahead of the latest release.
 
 ## What it is
 

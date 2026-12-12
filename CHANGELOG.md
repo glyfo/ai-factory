@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.12
+
+The GTM Factory is created, with the two Lines that decide a market position, and the Web Factory takes the result as an input. No Core requirement, schema or validator rule changed.
+
+### Added
+
+- **GTM Factory** (`gtm` 0.1.0): the Lines `market-intelligence` and `positioning-definition`, their four Stages, the Skill `positioning.definition` (now in `reference/skills/gtm/`), a use case document, a graph document and six scenarios (GTM-01 to GTM-06). Its outputs are `market-opportunity-report` and `positioning-statement`.
+- `reference/use-cases/gtm-stage-0.md`: the analysis behind the two decisions (where those Lines live, and how to evolve the brand contract), with the baseline and the applicable requirements.
+
+### Changed
+
+- **Web Factory 2.0.0.** It no longer has the Lines `market-intelligence` and `positioning-definition`, and it no longer outputs the two Artifacts. It takes `positioning-statement` and `market-opportunity-report` as inputs, as its Lines already declared. It has 7 Lines, and the purpose and the use case document are updated. Scenarios WEB-01 and WEB-02 start from the approved position as an input.
+- **Scenario tests are generic.** `conformance/tests/use_cases/test_scenarios.py` replaces the test of the Web Factory and covers every Factory, including a scenario that crosses from one Factory to another by Artifact id. A use case no longer needs its own scenario test.
+- The Factory purpose tests and the human gate test run on every Factory.
+
+### Decided, not yet defined
+
+- The brand contract is evolved with an upstream `brand-platform` Artifact, and `brand-profile` stays as it is. The new Artifact is defined together with the Line that produces it, because an Artifact that no Stage uses is rejected.
+
 ## 0.7.11
 
 The Core Specification now contains only requirements for people who define a factory or build an engine. No schema, Factory or validator rule changed, and the validator reports the same errors as in 0.7.10.

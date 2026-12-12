@@ -1,0 +1,31 @@
+id: GTM-05
+title: Hand the approved position to another Factory
+validation: representable
+expected: The positioning-statement that this Factory produces is an input that the Web Factory consumes. Only the identifiers are checked.
+
+lines:
+  - positioning-definition
+  - presence-development
+
+input_artifacts:
+  - business-strategy
+  - market-opportunity-report
+  - capability-profile
+  - brand-profile
+
+output_artifacts:
+  - positioning-statement
+  - release-candidate
+  - claim-register
+
+acceptance:
+  - positioning.approve.decision-recorded
+  - claims.register.unsupported-not-asserted
+  - presence.plan.evidence-gaps-listed
+
+operations:
+  - Operations supplies the accepted positioning-statement as the input of the Web Run.
+  - Sharing an Artifact id does not schedule or connect the two Runs.
+
+rules:
+  - Artifacts flow between Factories by id, and no definition connects the Factories.

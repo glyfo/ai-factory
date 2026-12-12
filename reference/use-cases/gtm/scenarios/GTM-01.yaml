@@ -1,0 +1,30 @@
+id: GTM-01
+title: Establish a market position from observed signals
+validation: representable
+expected: An approved position exists, supported by a report of opportunities that states its assumptions and unknowns.
+
+lines:
+  - market-intelligence
+  - positioning-definition
+
+input_artifacts:
+  - business-strategy
+  - market-signal
+
+output_artifacts:
+  - market-opportunity-report
+  - positioning-statement
+
+acceptance:
+  - market.analyze.signal-traceability
+  - opportunity.identify.uncertainty-recorded
+  - positioning.define.proof-needs-listed
+  - positioning.approve.decision-recorded
+
+operations:
+  - Operations passes the market-opportunity-report to the second Run as its input.
+  - Operations keeps the positioning-statement so that other Factories can take it as an input.
+
+rules:
+  - A Stage input has exactly one provider in its Line.
+  - The Factory states unknowns and does not fill them in.

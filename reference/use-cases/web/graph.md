@@ -1,6 +1,6 @@
 # Web Factory graphs
 
-The production graph of every Line, inferred from the Artifacts each Stage consumes and produces. This is the output of `python3 conformance/validate_definitions.py --graph`, and a test keeps it equal.
+The production graph of every Line, inferred from the Artifacts each Stage consumes and produces. This is the part of the output of `python3 conformance/validate_definitions.py --graph` that belongs to this Factory, and a test keeps them equal.
 
 ```text
 demand-development 1.0.0
@@ -21,12 +21,6 @@ knowledge-production 1.0.0
   knowledge.verify    <- knowledge.research, knowledge.write, knowledge-inventory
   knowledge.approve   <- knowledge.plan, knowledge.write, knowledge.verify
   knowledge.package   <- knowledge.write, knowledge.verify, knowledge.approve
-market-intelligence 1.0.0
-  market.analyze        <- market-signal, business-strategy
-  opportunity.identify  <- market.analyze, business-strategy
-positioning-definition 1.0.0
-  positioning.define   <- business-strategy, market-opportunity-report
-  positioning.approve  <- positioning.define
 presence-assessment 1.0.0
   presence.assess          <- presence-baseline, business-strategy
   agentic.assess           <- presence-baseline

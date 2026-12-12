@@ -30,7 +30,7 @@ REPORT = ROOT / "conformance" / "validation-report.md"
 LEVELS = (
     ("Specification conformance", ("conformance/tests/test_definitions.py",), "test_definitions.py"),
     ("Factory conformance", ("conformance/tests/test_factories.py",), "test_factories.py"),
-    ("Scenario representability", ("conformance/tests/use_cases/test_web_scenarios.py",), "test_web_scenarios.py"),
+    ("Scenario representability", ("conformance/tests/use_cases/test_scenarios.py",), "test_scenarios.py"),
     ("Runtime integration", (), None),
     ("Business outcome evaluation", (), None),
 )

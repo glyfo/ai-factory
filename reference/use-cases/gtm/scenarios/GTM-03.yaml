@@ -1,0 +1,24 @@
+id: GTM-03
+title: Refresh the market view without changing the position
+validation: representable
+expected: The report of opportunities is updated and no positioning Run is created.
+
+lines:
+  - market-intelligence
+
+input_artifacts:
+  - business-strategy
+  - market-signal
+
+output_artifacts:
+  - market-opportunity-report
+
+acceptance:
+  - market.analyze.strategy-relevance
+  - opportunity.identify.opportunity-evidence
+
+operations:
+  - Operations creates a positioning Run only when a person asks for one.
+
+rules:
+  - A Line can end with its own outputs and cause nothing else to run.

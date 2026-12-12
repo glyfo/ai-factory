@@ -1,10 +1,8 @@
 id: web
 name: Web Factory
-version: 1.0.0
-purpose: Build, maintain and increase the business value of a company's digital presence: positioning, visibility, authority, trust, demand, engagement and market intelligence.
+version: 2.0.0
+purpose: Build, maintain and increase the business value of a company's digital presence: visibility, authority, trust, demand and engagement, starting from an approved market position that another Factory provides.
 outputs:
-  - market-opportunity-report
-  - positioning-statement
   - release-candidate
   - claim-register
   - knowledge-asset
@@ -17,8 +15,6 @@ outputs:
   - improvement-proposals
   - presence-release
 lines:
-  - market-intelligence
-  - positioning-definition
   - presence-development
   - knowledge-production
   - evidence-production

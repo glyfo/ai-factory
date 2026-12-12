@@ -22,16 +22,32 @@ These describe the architecture and its conformance framework. They do not depen
 
 These describe one use case each. They are not the size of AI Factory.
 
+### GTM Factory
+
+<!-- generated:usecase-gtm -->
+| Metric | Value |
+| --- | --- |
+| Lines | 2 |
+| Stages | 4 |
+| Skills | 2 |
+| Artifacts | 6 |
+| Human gates | 1 |
+| Production scenarios | 6 |
+| Scenarios classed representable | 5 |
+| Scenarios classed runtime-integration | 1 |
+| Scenarios classed outcome-evaluation | 0 |
+<!-- /generated:usecase-gtm -->
+
 ### Web Factory
 
 <!-- generated:usecase-web -->
 | Metric | Value |
 | --- | --- |
-| Lines | 9 |
-| Stages | 42 |
-| Skills | 15 |
-| Artifacts | 50 |
-| Human gates | 8 |
+| Lines | 7 |
+| Stages | 38 |
+| Skills | 14 |
+| Artifacts | 47 |
+| Human gates | 7 |
 | Production scenarios | 22 |
 | Scenarios classed representable | 19 |
 | Scenarios classed runtime-integration | 2 |
@@ -47,7 +63,7 @@ The number of tests defined in each file, counted from the source.
 | --- | --- | --- |
 | Specification conformance | 33 | `conformance/tests/test_definitions.py` |
 | Factory conformance | 12 | `conformance/tests/test_factories.py` |
-| Scenario representability | 11 | `conformance/tests/use_cases/test_web_scenarios.py` |
+| Scenario representability | 12 | `conformance/tests/use_cases/test_scenarios.py` |
 | Runtime integration | 0 | none in this repository |
 | Business outcome evaluation | 0 | none in this repository |
 | Consistency checks (not a validation level) | 18 | `conformance/tests/test_documentation.py` |
@@ -62,7 +78,7 @@ The result of running each group of tests with `python3 -m unittest discover -s 
 | --- | --- | --- |
 | Specification conformance | 33 | passed |
 | Factory conformance | 12 | passed |
-| Scenario representability | 11 | passed |
+| Scenario representability | 12 | passed |
 | Runtime integration | 0 | not executed: needs a runtime or observed results |
 | Business outcome evaluation | 0 | not executed: needs a runtime or observed results |
 <!-- /generated:executed -->

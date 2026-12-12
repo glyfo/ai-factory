@@ -32,7 +32,7 @@ Edit the Stage, Skill, Artifact, Line or Factory. Bump its version by the specif
 2. Create `reference/factories/<id>/` with `factory.yaml`, `lines/` and `stages/`. Add the Skills in `reference/skills/` and the Artifact contracts in `reference/artifacts/` that they need. Reuse an existing one only when its meaning is equal.
 3. Copy [TEMPLATE.md](reference/use-cases/TEMPLATE.md) to `reference/use-cases/<id>.md` and fill the eleven sections.
 4. Add `reference/use-cases/<id>/graph.md` with the output of `--graph` for the Lines of the Factory.
-5. Add one scenario file per scenario in `reference/use-cases/<id>/scenarios/` and a scenario test `conformance/tests/use_cases/test_<id>_scenarios.py`. Copy the existing one.
+5. Add one scenario file per scenario in `reference/use-cases/<id>/scenarios/`. The scenario tests in `conformance/tests/use_cases/test_scenarios.py` cover every Factory, so there is no test to write. Scenarios are named with the Factory id in capitals and a number, from 01.
 6. Add a row to the use case table in [reference/README.md](reference/README.md).
 7. Run `python3 conformance/report_validation.py --write` and `python3 conformance/check.py`. A missing part fails a test that names it.
 

@@ -1,16 +1,13 @@
 id: WEB-02
-title: Update business positioning
+title: Apply an updated position to the presence
 validation: representable
 expected: A new approved position is applied to the published presence as one verified release.
 
 lines:
-  - positioning-definition
   - presence-evolution
   - presence-publication
 
 input_artifacts:
-  - business-strategy
-  - market-opportunity-report
   - brand-profile
   - change-request
   - publication-target
@@ -20,13 +17,11 @@ materialized_artifacts:
   - change-material
 
 output_artifacts:
-  - positioning-statement
   - release-candidate
   - claim-register
   - presence-release
 
 acceptance:
-  - positioning.define.differentiation-stated
   - change.plan.scope-stated
   - claims.check.changed-claims-verified
   - change.review.change-fit
@@ -34,8 +29,7 @@ acceptance:
 
 operations:
   - Operations resolves the presence-baseline from the latest accepted presence-release.
-  - Operations places the approved positioning-statement in the change-material.
+  - Operations places the new approved positioning-statement, which the GTM Factory produces, in the change-material.
 
 rules:
-  - A Line cannot receive and produce the same Artifact type.
-  - Positioning changes independently of the presence, so it has its own Line.
+  - The position reaches this Factory only as an Artifact, inside the change material.

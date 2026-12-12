@@ -87,5 +87,5 @@ The validator and the tests also check rules that belong to this repository and 
 | Check | Verified by |
 | --- | --- |
 | The version agrees across `VERSION`, `README.md`, `CHANGELOG.md` and the specification. | `test_validator_rejects_a_version_that_disagrees_across_files` |
-| Every Factory is a complete use case. | `test_every_factory_has_its_document_graph_scenarios_and_test` |
+| Every Factory is a complete use case. | `test_every_factory_has_its_document_graph_and_scenarios` |
 | Generated metrics equal the definitions and the tests. | `test_generated_blocks_equal_the_computed_ones` |
