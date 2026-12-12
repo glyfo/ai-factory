@@ -9,7 +9,9 @@ GTM is meant as an example Factory, a use case that shows Core applied to a busi
 - A plan for a particular company (its portfolio, prices, staffing offer or market entry) is out of scope. A neutral reference scenario replaces it.
 - The model must stay industry-agnostic: product, service, consulting, staffing, software and managed-service companies are all valid inputs.
 
-This stage covers the baseline, the requirements that apply, the status of the earlier GTM evaluation, and the two open decisions. The industry research, the domain model, the Factory proposal, the economics and the roadmap are later stages.
+The work is done against the latest version of Core. Until 1.0.0 there is no obligation to stay compatible with earlier versions, and earlier evaluations are not considered.
+
+This stage covers the baseline, the requirements that apply and the two open decisions. The industry research, the domain model, the Factory proposal, the economics and the roadmap are later stages.
 
 ## 2. Baseline
 
@@ -36,23 +38,7 @@ The result shows that the existing definitions conform to the validation rules. 
 
 The use case rules in the [standard](README.md) also apply before a Factory can be added to `reference/factories/`. Retired identifiers are not used. The versioning and release rules in CONTRIBUTING describe how this repository is published and are not requirements on a Factory.
 
-## 4. The earlier evaluation
-
-The evaluation made at tag `v0.7.8` (`git show v0.7.8:evolution/evaluation-gtm-factory.md`) proposed ten Lines in three phases. It was written before any industry research. Each Line is kept here as a hypothesis, with a first reading from the repository alone.
-
-| Line | First reading |
-| --- | --- |
-| `company-definition` | Plausible. The Web Factory already takes `business-strategy` and `capability-profile` as inputs that nothing produces. |
-| `market-intelligence`, `positioning-definition` | Open: decision 1. |
-| `brand-development` | Depends on decision 2. |
-| `offer-definition` | Plausible. The domain model may need a service or use case concept next to the offer, to cover consulting and staffing. |
-| `gtm-model-definition` | Needs refinement. It combines segments, channels, motion and hypotheses in one output. |
-| `campaign-production`, `campaign-launch` | Too narrow. They assume email. The unit may be a commercial asset and an external activation. |
-| `gtm-learning`, `gtm-model-evolution` | May be one Line. They use the same baseline and release pattern as the Web Factory. |
-
-The ten-Line scope is not assumed to be right. The research stage decides what survives.
-
-## 5. Decision 1: where market-intelligence and positioning-definition live
+## 4. Decision 1: where market-intelligence and positioning-definition live
 
 ### Facts from the repository
 
@@ -90,7 +76,7 @@ A Line input is valid when it is an input of the Line, whether or not any Factor
 
 B, executed in one change that creates the GTM Factory with the moved Lines and bumps the Web Factory to 2.0.0. It needs approval before anything changes, and it is not done.
 
-## 6. Decision 2: the brand contract
+## 5. Decision 2: the brand contract
 
 ### Facts from the repository
 
@@ -102,7 +88,7 @@ B, executed in one change that creates the GTM Factory with the moved Lines and 
 | Stages that consume it | `evidence.compose`, `knowledge.write`, `presence.plan`, `presence.write`, `presence.design`, `change.apply` |
 | Stages that use the Skill `brand.composition` | `knowledge.write`, `presence.design`, `presence.write`, `change.apply` |
 
-The definitions do not say which fields a Stage reads. A contract lists only its required fields, so the effect of a change on a consumer cannot be derived from the definitions. Consumers outside this repository (engines and stored instances) cannot be known from it either.
+The definitions do not say which fields a Stage reads. A contract lists only its required fields, so the effect of a change on a consumer cannot be derived from the definitions.
 
 ### Alternatives
 
@@ -117,16 +103,16 @@ The definitions do not say which fields a Stage reads. A contract lists only its
 
 The upstream `brand-platform`. It keeps `brand-profile` 1.0.0 for its four Lines, and the new contract is owned by the Factory that produces it. It needs approval and is not done.
 
-## 7. Open for later stages
+## 6. Open for later stages
 
-- Industry research with primary sources, a capability matrix, the common production model and a comparison with the ten Lines above.
+- Industry research with primary sources, a capability matrix and the common production model, from which the Lines of the Factory are derived.
 - The domain model for commercial production, which Artifact contracts it needs, and which concepts stay inside composite contracts.
 - Per-element production (several segments, offers, campaigns or messages): whether composite Artifacts and separate Runs are enough, or a minimal limitation can be reproduced. Core defers cardinality, and no construct is assumed.
 - How GTM would give commercial requirements to a Media Factory, which does not exist yet.
 - Which operational requirements can be tested without an engine.
 - The reference scenarios, including the ones where the model fails.
 
-## 8. Decisions requested
+## 7. Decisions requested
 
 1. Decision 1: approve alternative B, or choose A or C.
 2. Decision 2: approve the upstream `brand-platform`, or choose another option.
