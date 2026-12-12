@@ -57,6 +57,8 @@ These do not change the definition format. They belong in `docs/operations.md`, 
 
 ## Method before the 0.8.0 freeze
 
+The [GTM evaluation](evaluation-gtm-factory.md) offers a second route to the evidence for the first two items, because GTM needs per-element production and produces the inputs of another Factory. The order below can start with GTM instead of Media.
+
 1. Formalize the Media use case, with per-scene production, against the cardinality draft.
 2. Formalize the Software use case, which needs incremental production and dependency preservation.
 3. Re-evaluate the confirmed and candidate gaps with three use cases.

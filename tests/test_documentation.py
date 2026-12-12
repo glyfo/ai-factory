@@ -42,7 +42,7 @@ STATUS_DOCUMENTS = (
     "docs/core-domain.md", "docs/operations.md", "docs/stage-contract.md", "docs/observability.md", "docs/business-output.md",
     "docs/use-cases/README.md", "docs/use-cases/web.md", "docs/use-cases/candidates.md", "docs/architecture/gap-register.md",
     "docs/architecture/decisions.md", "docs/architecture/proposal-0.8.0.md", "docs/architecture/validation-report.md",
-    "docs/architecture/assessment-0.7.4.md",
+    "docs/architecture/assessment-0.7.4.md", "docs/architecture/evaluation-gtm-factory.md",
 )
 
 

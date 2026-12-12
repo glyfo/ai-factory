@@ -323,7 +323,7 @@ A use case is a concrete application of AI Factory to a business domain: a compl
 | Use case | Status | Document | What it shows |
 | --- | --- | --- | --- |
 | Web Factory (`web`) | Complete, validated for representability | [web.md](docs/use-cases/web.md) | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size is in the [use case document](docs/use-cases/web.md#web-factory-metrics). |
-| Media, Software | Candidates, next | [candidates.md](docs/use-cases/candidates.md) | Per-element production, and incremental production with dependencies. |
+| GTM, Media, Software | Candidates, next. GTM is [evaluated](docs/architecture/evaluation-gtm-factory.md) | [candidates.md](docs/use-cases/candidates.md) | Producing the inputs of another Factory and per-element production (GTM), per-element production (Media), incremental production with dependencies (Software). |
 | Knowledge, Research, Education, Marketing | Candidates, later | [candidates.md](docs/use-cases/candidates.md) | See the document. |
 
 What the use cases revealed is in the [gap register](docs/architecture/gap-register.md), the [architecture decisions](docs/architecture/decisions.md), the [validation report](docs/architecture/validation-report.md) and the [proposal for 0.8.0](docs/architecture/proposal-0.8.0.md).
