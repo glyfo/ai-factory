@@ -1,10 +1,11 @@
 # spec/schemas/
 
-JSON Schema contracts, in two groups.
+JSON Schema contracts, in three groups.
 
 | Group | Schemas | Used by |
 | --- | --- | --- |
 | Factory Definition | `factory`, `line`, `stage`, `skill`, `artifact` | The validator, on every definition. |
 | Factory Operations records | `artifact-instance`, `evidence` | An Operations implementation. See [operations.md](../operations.md). |
+| Artifact package | `aifact-manifest` | A tool that reads a package. See [artifact-package.md](../artifact-package.md). |
 
-The validator reads only the Factory Definition schemas and supports a small subset of JSON Schema. A schema changes only with a demonstrated need.
+The validator reads the Factory Definition schemas, and the reference package tool reads the manifest schema and the instance schema. Both use the same small subset of JSON Schema. A schema changes only with a demonstrated need.

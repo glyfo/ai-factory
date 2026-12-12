@@ -84,6 +84,20 @@ def validate_value(value: object, schema: dict[str, Any], location: str, errors:
     if expected_type in types and not isinstance(value, types[expected_type]):
         errors.append(f"{location}: expected {expected_type}")
         return
+    if expected_type == "integer" and (isinstance(value, bool) or not isinstance(value, int)):
+        errors.append(f"{location}: expected integer")
+        return
+    if isinstance(value, int) and not isinstance(value, bool) and value < schema.get("minimum", value):
+        errors.append(f"{location}: must be at least {schema['minimum']}")
+    branches = schema.get("oneOf")
+    if isinstance(branches, list):
+        matching = 0
+        for branch in branches:
+            branch_errors: list[str] = []
+            validate_value(value, branch, location, branch_errors)
+            matching += not branch_errors
+        if matching != 1:
+            errors.append(f"{location}: must match exactly one of the allowed forms")
     if isinstance(value, str):
         if len(value) < schema.get("minLength", 0):
             errors.append(f"{location}: must not be empty")
@@ -361,10 +375,7 @@ def validate(root: Path = ROOT, factory: str | None = None) -> list[str]:
         execution = stage.get("execution")
         if isinstance(execution, dict) and execution.get("mode") == "deterministic" and execution.get("executor", "logic") != "logic":
             errors.append(f"{location}: deterministic mode requires executor 'logic'")
-    used_artifacts = {a for stage in stage_map.values() for field in ("input_artifacts", "output_artifacts") for a in strings(stage, field)}
     used_skills = {k for stage in stage_map.values() for k in strings(stage, "skills")}
-    for artifact_id in sorted(artifact_ids - used_artifacts):
-        errors.append(f"Artifact '{artifact_id}': not used by any Stage")
     for skill_id in sorted(skill_ids - used_skills):
         errors.append(f"Skill '{skill_id}': not used by any Stage")
     for skill_id in skill_ids & set(stage_map):
@@ -423,6 +434,18 @@ def consumers_report(root: Path, artifact_id: str) -> list[str]:
     ]
 
 
+def validate_artifact_definition(path: Path) -> list[str]:
+    """Validate one Artifact definition on its own, with no Factory, Line or Stage (DEF-050, DEF-051)."""
+    try:
+        definition = parse_yaml(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        return [f"{path.name}: cannot be read: {error}"]
+    errors: list[str] = []
+    schema = json.loads((ROOT / "spec" / "schemas" / "artifact.schema.json").read_text(encoding="utf-8"))
+    validate_value(definition, schema, path.name, errors)
+    return errors
+
+
 def option(arguments: list[str], name: str) -> str | None:
     if name not in arguments:
         return None
@@ -436,6 +459,16 @@ def main(argv: list[str] | None = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
     root_option = option(arguments, "--root")
     root = Path(root_option).resolve() if root_option else ROOT
+    artifact = option(arguments, "--artifact")
+    if artifact is not None:
+        errors = validate_artifact_definition(Path(artifact))
+        if errors:
+            print("Artifact definition validation failed:", file=sys.stderr)
+            for error in errors:
+                print(f"- {error}", file=sys.stderr)
+            return 1
+        print("Artifact definition validation passed.")
+        return 0
     consumers = option(arguments, "--consumers")
     if consumers is not None:
         try:

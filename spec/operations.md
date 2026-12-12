@@ -103,6 +103,17 @@ validation:
 
 Instances follow `spec/schemas/artifact-instance.schema.json` (OPS-007).
 
+The origin, `produced_by`, has four forms, and an Artifact that no Factory produced is recorded as what it is (PKG-013). A Run, a Line and a Stage are never invented for it.
+
+| Origin | Fields | Meaning |
+| --- | --- | --- |
+| Factory | `factory_version`, `line`, `stage`, `run` | A Factory execution produced it. |
+| Direct | `kind: direct`, `producer` | A person, a model or a program produced it from the contract. |
+| Imported | `kind: imported`, `source` | It was made elsewhere and brought in. |
+| Unknown | `kind: unknown` | The origin is not known and stays unknown. |
+
+An instance can carry `digest`, the content digest of an [Artifact package](artifact-package.md), as `algorithm: sha256` and a `value`. This makes the content digest option of OPS-007 checkable.
+
 ### Artifact exchange
 
 Stages exchange references and not content (OPS-008). A Run carries the instance `id` and `location` of each Artifact, and a consumer Stage resolves the location when it needs the content.

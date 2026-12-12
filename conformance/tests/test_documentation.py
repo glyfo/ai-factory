@@ -37,7 +37,7 @@ RULES = {
     "A Line MUST NOT declare edges": ("spec/specification.md",),
     "Five kinds of validation are kept apart": ("conformance/validation-levels.md",),
     "| Each Stage input has exactly one provider.": ("spec/specification.md",),
-    "| Every Skill and every Artifact is used by a Stage.": ("spec/specification.md",),
+    "| Every Skill is used by a Stage.": ("spec/specification.md",),
 }
 
 # Rewordings of requirements that the specification owns. They must not appear in any other document.
@@ -199,10 +199,10 @@ class DocumentationConsistencyTests(unittest.TestCase):
 
     def test_every_requirement_is_traced_once_and_verified_by_something_real(self) -> None:
         body = read("spec/specification.md")
-        ids = re.findall(r"\b(?:DEF|VAL|OPS|BIZ|CONF)-\d{3}\b", body)
-        defined = re.findall(r"\*\*((?:DEF|OPS|BIZ|CONF)-\d{3})\*\*", body) + re.findall(r"^\| (VAL-\d{3}) \|", body, re.M)
+        ids = re.findall(r"\b(?:DEF|VAL|OPS|BIZ|CONF|PKG)-\d{3}\b", body)
+        defined = re.findall(r"\*\*((?:DEF|OPS|BIZ|CONF|PKG)-\d{3})\*\*", body) + re.findall(r"^\| (VAL-\d{3}) \|", body, re.M)
         self.assertEqual(len(defined), len(set(defined)), "a requirement is defined twice")
-        rows = re.findall(r"^\| ((?:DEF|VAL|OPS|BIZ|CONF)-\d{3}) \| (.+) \|$", read("conformance/traceability.md"), re.M)
+        rows = re.findall(r"^\| ((?:DEF|VAL|OPS|BIZ|CONF|PKG)-\d{3}) \| (.+) \|$", read("conformance/traceability.md"), re.M)
         traced = [row[0] for row in rows]
         self.assertEqual(len(traced), len(set(traced)), "a requirement is traced twice")
         self.assertEqual(set(defined), set(traced), "the specification and the traceability list different requirements")

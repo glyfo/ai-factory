@@ -7,6 +7,7 @@ Use cases: AI Factories built with Core to show that Core applies to a business 
 | `factories/` | One directory per Factory, with its Lines and Stages. |
 | `skills/` | Skill definitions, in groups. |
 | `artifacts/` | Artifact type definitions and contracts. |
+| `packages/` | Example AIFact packages, each as a working directory and as a `.aifact` file. |
 | `use-cases/` | The use case standard and template, one document per use case with its graph and scenarios, and the candidates. |
 
 ## Use cases

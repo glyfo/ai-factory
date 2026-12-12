@@ -1,6 +1,6 @@
 # AI Factory Core Specification
 
-Version: 0.7.14
+Version: 0.8.0
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
@@ -50,6 +50,7 @@ The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. A requirement 
 | Factory definition | What an implementer writes to define an AI Factory: a Factory with its Lines, Stages, Skills and Artifacts. Each file is a definition. |
 | Engine | Software and people that execute AI Factories under the Operations contract. Also called an implementation. Core does not include one. |
 | Run | The operational record of one execution of a versioned Line. An Operations record, not a definition. |
+| AIFact package | A ZIP archive with the extension `.aifact` that carries one Artifact with its contract: a portable representation, not an entity. |
 
 ## 3. Architecture
 
@@ -212,6 +213,8 @@ Each line lists the providers of the Stage's inputs: Stages first, in Line order
 
 **DEF-050** An Artifact type MUST have `id`, `version`, `description`, `format` and `contract`.
 
+**DEF-051** An Artifact type MUST be valid on its own. It does not need a Stage, a Line or a Factory that uses it, and it is validated without any of them.
+
 ### Stage and Skill
 
 | | Stage | Skill |
@@ -246,7 +249,7 @@ Normative. A validator MUST implement every rule and report the error shown. A r
 | VAL-013 | Every Skill entrypoint exists. | `missing implementation entrypoint` |
 | VAL-014 | Every Line is listed by the Factory in its directory. | `Line '<id>': not listed by Factory '<id>'` |
 | VAL-015 | Every Stage and Line is inside a directory that holds a `factory.yaml`. | `is not inside a Factory directory with a factory.yaml` |
-| VAL-016 | Every Skill and every Artifact is used by a Stage. | `Skill '<id>': not used by any Stage`, `Artifact '<id>': not used by any Stage` |
+| VAL-016 | Every Skill is used by a Stage. | `Skill '<id>': not used by any Stage` |
 | DEF-002 | Ids are unique and match their pattern. | `duplicate ID`, `does not match required pattern` |
 | DEF-003 | Versions are semantic. | `does not match required pattern` |
 
@@ -287,3 +290,35 @@ Normative for the rules below, and otherwise informative. [business-output.md](b
 **BIZ-001** Business purpose, deliverables, business acceptance and observed outcomes MUST NOT be represented by a new entity, schema field or validator rule. A materialized result is an Artifact.
 
 **BIZ-003** A production result MUST NOT declare a business outcome achieved. Outcomes enter a later Run as observations.
+
+## 9. Artifact package
+
+Normative for the package format and for the tools that read it. [artifact-package.md](artifact-package.md) explains the format, the layout, the manifest and the limits. An AIFact package is a representation of an Artifact and of its contract. It adds no entity, no Operations record and no rule to the Factory Definition model.
+
+**PKG-001** An AIFact package MUST be a ZIP archive, SHOULD use the extension `.aifact` and MUST have the media type `application/vnd.ai-factory.artifact+zip`. It represents one Artifact: one contract, one content and optional evidence.
+
+**PKG-002** A package MUST have as its first entry, stored and at the start of the archive, a file `mimetype` that contains exactly the media type, followed by `manifest.json`, `contract/artifact.yaml` and at least one file under `content/`. It MAY have `contract/schema.json`, `contract/CONTRACT.md` and files under `evidence/`. It MUST NOT have any other entry.
+
+**PKG-003** `manifest.json` MUST conform to `spec/schemas/aifact-manifest.schema.json`. A reader MUST reject a `package_version` it does not support, and MUST NOT guess.
+
+**PKG-004** The manifest MUST list every file of the package except `mimetype` and `manifest.json`, each with `path`, `media_type`, `sha256` and `size`, and MUST name an entrypoint that is one of them. A listed file that is missing, an unlisted file, and a size or digest that differs MUST each be reported as an integrity failure. The manifest MUST NOT list itself, so that no digest depends on its own value.
+
+**PKG-005** The content digest of an Artifact MUST be computed from the inventory, as the SHA-256 of the lines `<sha256>  <path>` of the files under `content/` in path order, and MUST NOT be stored in the manifest. An Artifact instance MAY carry it in `digest`.
+
+**PKG-006** The contract in the package MUST be the contract of the Artifact version that the manifest names, and a package MUST be resolved from its own contract and never from a mutable remote reference. A consumer decides compatibility by Artifact id and contract version, and a breaking contract change is a major version (DEF-016).
+
+**PKG-007** A package and its working directory MUST be equivalent: packing then unpacking MUST preserve every path and every byte, and repacking unchanged content MUST NOT change the Artifact id, the contract version or the content digest.
+
+**PKG-008** A tool SHOULD pack deterministically, with a fixed order of entries and fixed metadata, so that the same content gives the same bytes. A tool MUST NOT require compression, and a reader MUST accept stored and deflated entries and reject every other method.
+
+**PKG-009** A reader MUST reject a package with an absolute path, a path with `..`, `.` or an empty segment, a backslash, a duplicate entry (case differences included), a symbolic link or special file, an encrypted entry, or an entry outside the layout.
+
+**PKG-010** A reader MUST enforce limits on the number of entries, the size of an entry, the total size and the compression ratio, and MUST count the bytes it reads and not trust the sizes the archive declares. The default limits are in [artifact-package.md](artifact-package.md#limits).
+
+**PKG-011** Inspecting, validating and unpacking a package MUST NOT execute its content or follow a reference in it. Content is untrusted data.
+
+**PKG-012** Validation MUST be reported in separate layers, package, integrity, definition, content and provenance, and a layer that cannot be evaluated because an earlier one failed MUST say so. Validating a package MUST NOT need a Factory, a Line, a Stage or a Run. Acceptance, operational and business validation are not decided by a package and MUST be reported as not evaluated.
+
+**PKG-013** The origin of an Artifact instance, `produced_by`, MUST be one of: a Factory execution (`factory_version`, `line`, `stage`, `run`), `direct` with a `producer`, `imported` with a `source`, or `unknown`. A producer MUST NOT invent a Factory, a Line, a Stage, a Run or validation evidence for an Artifact that a Factory did not produce, and an unknown origin MUST stay unknown.
+
+**PKG-014** A valid package is not an accepted Artifact. A consumer MUST decide acceptance under OPS-009 by verifying integrity and validating the content against the contract itself, and MUST NOT rely only on validation or acceptance that the package declares about itself. A package without Factory execution provenance MAY satisfy a content contract, and does not show that a Factory execution conformed.

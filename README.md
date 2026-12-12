@@ -2,7 +2,7 @@
 
 **The specification for defining AI Factories.**
 
-Version 0.7.14. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
+Version 0.8.0. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
 
 ## What it is
 
@@ -57,6 +57,7 @@ ai-factory/
 │   ├── models.md          The three models
 │   ├── operations.md      The Operations contract
 │   ├── business-output.md The Business Output model
+│   ├── artifact-package.md The AIFact package (.aifact)
 │   └── schemas/           JSON Schema contracts
 ├── conformance/     The tools and tests that check the specification
 │   └── tests/             Tests by validation level
@@ -64,6 +65,7 @@ ai-factory/
     ├── factories/         Factory definitions
     ├── skills/            Skill definitions
     ├── artifacts/         Artifact definitions
+    ├── packages/          Example AIFact packages
     └── use-cases/         The use case standard and the use cases
 ```
 
@@ -91,6 +93,7 @@ Every rule has one authoritative document. Other documents link to it instead of
 | Executors, human gates, attempts | [stage-contract.md](spec/stage-contract.md) | Contract and proposals |
 | Records, views, OpenTelemetry mapping | [observability.md](spec/observability.md) | Contract |
 | Business purpose, deliverables, acceptance, outcomes | [business-output.md](spec/business-output.md) | Explanatory |
+| Portable Artifact packages (`.aifact`) | [artifact-package.md](spec/artifact-package.md) | Explanatory, with requirements in the specification |
 | Validation levels, how requirements are verified | [validation-levels.md](conformance/validation-levels.md), [traceability.md](conformance/traceability.md) | Conformance |
 | Metrics and test results by validation level | [validation-report.md](conformance/validation-report.md) | Generated |
 | Versions and releases | [CONTRIBUTING.md](CONTRIBUTING.md#versions-and-releases) | Process |

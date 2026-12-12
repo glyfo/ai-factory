@@ -19,6 +19,7 @@ AI Factory Core has three architectural models. Each has one responsibility and 
 | Factory Business Output | The relation between business purpose, production objectives, produced Artifacts, deliverables, business acceptance and observed outcomes. | [business-output.md](business-output.md) | Explanatory. Adds no entity, field or rule |
 
 - Operational records (Run, Stage execution, Attempt, Artifact instance, evidence) are not Factory Definition entities.
+- An Artifact package (`.aifact`) is a portable representation of an Artifact and its contract. It is not an entity and not a fourth model, and a Factory is not needed to produce one. See [artifact-package.md](artifact-package.md).
 - The Operations contract is not its runtime implementation. The contract says what must be recorded and decided. An implementation chooses storage, orchestration and tools, and lives outside this repository.
 - Materialized production results remain Artifacts in every model. Business value is documented, not added to the definition.
 

@@ -145,7 +145,7 @@ class DefinitionValidationTests(unittest.TestCase):
         (repository / "reference/factories/stray/stages/stray.step.yaml").write_text(source.read_text(encoding="utf-8").replace("id: brief.extract", "id: stray.step"), encoding="utf-8")
         self.assertTrue(any("Stage 'stray.step': reference/factories/stray/stages/stray.step.yaml is not inside a Factory directory" in error for error in VALIDATOR.validate(repository)))
 
-    def test_validator_rejects_a_skill_and_an_artifact_no_stage_uses(self) -> None:
+    def test_validator_rejects_a_skill_no_stage_uses_and_accepts_an_artifact_no_stage_uses(self) -> None:
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)
         (repository / "reference/skills/unused").mkdir()
@@ -155,7 +155,7 @@ class DefinitionValidationTests(unittest.TestCase):
         (repository / "reference/artifacts/unused/artifact.yaml").write_text("id: unused-artifact\nversion: 1.0.0\ndescription: Unused.\nformat: json\ncontract:\n  required_fields:\n    - field\n", encoding="utf-8")
         errors = VALIDATOR.validate(repository)
         self.assertIn("Skill 'unused.skill': not used by any Stage", errors)
-        self.assertIn("Artifact 'unused-artifact': not used by any Stage", errors)
+        self.assertEqual([error for error in errors if "unused-artifact" in error], [])
 
     def test_validator_rejects_a_duplicate_id(self) -> None:
         temporary_directory, repository = self.copy_repository()

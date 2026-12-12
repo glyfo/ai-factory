@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.8.0
+
+Artifacts can be packaged and produced without a Factory. An Artifact is a unit of production that has a contract, and a Factory is one mechanism to produce it, not a prerequisite. No Factory definition, Line, Stage or Skill changed, and every existing Artifact instance is still valid.
+
+### Added
+
+- **AIFact package** (`.aifact`): a ZIP archive that carries one Artifact with its contract, content and optional evidence. Section 9 of the specification (PKG-001 to PKG-014), `spec/artifact-package.md` and the schema `spec/schemas/aifact-manifest.schema.json`. The first entry is a `mimetype` file, as in EPUB and OpenDocument, so the format is recognized without its extension. The extension is `.aifact` because `.afa` belongs to another archiver. The media type is `application/vnd.ai-factory.artifact+zip`.
+- **Reference tool** `conformance/aifact.py`: `create`, `seal`, `validate`, `inspect`, `accept`, `pack` and `unpack`, with the standard library only. It reports package, integrity, definition, content and provenance separately, and says that acceptance, operational and business validation were not evaluated.
+- **Origin of an Artifact instance.** `produced_by` is a Factory execution, `direct`, `imported` or `unknown`. An Artifact that no Factory produced no longer needs an invented Run, and an unknown origin stays unknown. The instance can carry a `digest`.
+- **DEF-051**: an Artifact definition is valid on its own, and `validate_definitions.py --artifact` validates one.
+- **Seven example packages** in `reference/packages/`, neutral and invented: single Markdown, structured JSON with a schema, hybrid, composite with binary content, a website, and two produced by Factories (`business-strategy` and `positioning-statement`), taken by the GTM and the Web Factory through their contracts.
+- **Tests** in `conformance/tests/test_packages.py`, including unsafe archives that are built by the tests and not stored: path traversal, absolute paths, duplicate entries, symbolic links, compression bombs, size and entry limits, unsupported compression, altered digests and a package that must not run its content.
+
+### Changed
+
+- **VAL-016** covers Skills only. An Artifact that no Stage uses is a valid contract (DEF-051). The error `Artifact '<id>': not used by any Stage` is no longer reported, so the validator accepts more definition sets than before and rejects none that it accepted.
+- The schema subset of the validator supports `integer`, `minimum` and `oneOf`.
+
+### Compatibility
+
+Additive. The Factory form of `produced_by` has the same fields, so every instance written against 0.7.14 conforms. A tool that relied on the validator to report an unused Artifact has to check that itself.
+
 ## 0.7.14
 
 The GTM Factory defines the brand. No Core requirement or validation rule changed, and the validator reports the same errors as in 0.7.13.

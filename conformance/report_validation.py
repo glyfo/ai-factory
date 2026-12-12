@@ -28,7 +28,7 @@ REPORT = ROOT / "conformance" / "validation-report.md"
 
 # Validation levels, in the order of conformance/validation-levels.md, with the tests that exercise them.
 LEVELS = (
-    ("Specification conformance", ("conformance/tests/test_definitions.py",), "test_definitions.py"),
+    ("Specification conformance", ("conformance/tests/test_definitions.py", "conformance/tests/test_packages.py"), ("test_definitions.py", "test_packages.py")),
     ("Factory conformance", ("conformance/tests/test_factories.py",), "test_factories.py"),
     ("Scenario representability", ("conformance/tests/use_cases/test_scenarios.py",), "test_scenarios.py"),
     ("Runtime integration", (), None),
@@ -128,7 +128,10 @@ def render_executed() -> str:
         if pattern is None:
             rows.append(f"| {level} | 0 | not executed: needs a runtime or observed results |")
             continue
-        ran, ok = run_group(pattern)
+        ran, ok = 0, True
+        for single in (pattern,) if isinstance(pattern, str) else pattern:
+            count, passed = run_group(single)
+            ran, ok = ran + count, ok and passed
         rows.append(f"| {level} | {ran} | {'passed' if ok else 'FAILED'} |")
     return "\n".join(rows)
 
