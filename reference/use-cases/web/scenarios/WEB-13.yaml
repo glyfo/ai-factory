@@ -27,6 +27,3 @@ operations:
 
 rules:
   - A Stage always runs, so no-change is a valid result and the Run still becomes done.
-
-gaps:
-  - GAP-005

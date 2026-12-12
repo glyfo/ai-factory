@@ -24,7 +24,7 @@ assert _SPEC and _SPEC.loader
 VALIDATOR = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(VALIDATOR)
 
-REPORT = ROOT / "evolution" / "validation-report.md"
+REPORT = ROOT / "conformance" / "validation-report.md"
 
 # Validation levels, in the order of the Validation levels table of spec/specification.md, with the tests that exercise them.
 LEVELS = (

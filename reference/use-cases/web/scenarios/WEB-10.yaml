@@ -41,8 +41,3 @@ operations:
 
 rules:
   - Triggers are operational and are not in the definition.
-
-gaps:
-  - GAP-001
-  - GAP-003
-  - GAP-004

@@ -30,6 +30,3 @@ operations:
 
 rules:
   - Observed indicators are inputs, not Artifacts the Factory can declare achieved.
-
-gaps:
-  - GAP-003

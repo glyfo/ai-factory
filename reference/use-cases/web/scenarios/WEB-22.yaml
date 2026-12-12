@@ -31,7 +31,3 @@ operations:
 
 rules:
   - A whole-presence change is one composite change because collections are not supported.
-
-gaps:
-  - GAP-002
-  - GAP-012

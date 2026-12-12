@@ -1,12 +1,12 @@
 # Use case 01: Web Factory
 
-Status: reference use case, the first complete one. The definitions are in `reference/factories/web/`. The documentation follows the [use case standard](README.md). This document is not normative. The specification is [spec/specification.md](../../spec/specification.md), and the findings below feed the [gap register](../../evolution/gap-register.md).
+Status: reference use case, the first complete one. The definitions are in `reference/factories/web/`. The documentation follows the [use case standard](README.md). This document is not normative. The specification is [spec/specification.md](../../spec/specification.md), and the findings below are this use case's own notes on it.
 
 This use case is an application of the architecture to one domain. It does not define universal rules, and it does not set the size of AI Factory.
 
 ## Web Factory metrics
 
-These numbers describe the Web Factory only. They are generated from the definitions by `conformance/report_validation.py` and a test keeps them equal. The metrics of the architecture are reported separately in the [validation report](../../evolution/validation-report.md).
+These numbers describe the Web Factory only. They are generated from the definitions by `conformance/report_validation.py` and a test keeps them equal. The metrics of the architecture are reported separately in the [validation report](../../conformance/validation-report.md).
 
 <!-- generated:usecase-web -->
 | Metric | Value |
@@ -115,7 +115,7 @@ Operational integrity, security, accessibility, freshness, recovery, migration a
 | Recovery | `presence-publication` with an earlier release candidate, and the rollback reference in `publication-record` |
 | Migration and retirement | `change.apply.retirement-safe` and a change plan of kind retire or migrate |
 
-**Authority** is an externally observed outcome. No Line produces it. It is approached by four production objectives: knowledge, evidence, accurate claims and discoverability. `presence-assessment` measures the distance and `authority.gaps.identify` lists the gaps, and the report never declares authority achieved. See the decision in [decisions.md](../../evolution/decisions.md).
+**Authority** is an externally observed outcome. No Line produces it. It is approached by four production objectives: knowledge, evidence, accurate claims and discoverability. `presence-assessment` measures the distance and `authority.gaps.identify` lists the gaps, and the report never declares authority achieved.
 
 ## 5. Factory composition
 
@@ -193,7 +193,7 @@ The identity of the site is the chain of releases. A `presence-release` names ev
 | Scheduled assessment | Evaluate existing value. | `presence-assessment` |
 | Authorized business request | Evolve the presence. | `presence-evolution` |
 
-The triggers describe operational needs. No definition mentions events or schedules ([GAP-010](../../evolution/gap-register.md#gap-010), [GAP-015](../../evolution/gap-register.md#gap-015)).
+The triggers describe operational needs. No definition mentions events or schedules.
 
 Responsibilities that belong to Operations and not to the definition: choosing which Line to activate, materializing `presence-baseline`, `change-material`, `knowledge-opportunity` and `knowledge-inventory`, refusing a stale publication, restoring a release after a failure, and collecting `outcome-observation`.
 
@@ -224,40 +224,40 @@ Indicators are read against objectives. Publication volume, raw traffic or techn
 
 ## 9. Production scenarios
 
-Twenty-two scenarios, each in `reference/use-cases/web/scenarios/` with its Lines, Artifacts, acceptance criteria, operational dependencies, applicable rules and gaps.
+Twenty-two scenarios, each in `reference/use-cases/web/scenarios/` with its Lines, Artifacts, acceptance criteria, operational dependencies, and applicable rules.
 
-| ID | Scenario | Lines | Validation | Gaps |
-| --- | --- | --- | --- | --- |
-| [WEB-01](web/scenarios/WEB-01.yaml) | Establish initial digital presence | `market-intelligence`, `positioning-definition`, `presence-development`, `presence-publication` | representable | GAP-004 |
-| [WEB-02](web/scenarios/WEB-02.yaml) | Update business positioning | `positioning-definition`, `presence-evolution`, `presence-publication` | representable | GAP-001, GAP-004 |
-| [WEB-03](web/scenarios/WEB-03.yaml) | Introduce a new product or service | `presence-evolution`, `presence-publication` | representable | GAP-001 |
-| [WEB-04](web/scenarios/WEB-04.yaml) | Produce and publish a knowledge asset | `knowledge-production`, `presence-evolution`, `presence-publication` | representable | GAP-001, GAP-003 |
-| [WEB-05](web/scenarios/WEB-05.yaml) | Produce a verified case study | `evidence-production`, `presence-evolution`, `presence-publication` | representable | GAP-001 |
-| [WEB-06](web/scenarios/WEB-06.yaml) | Reject unsupported business claims | `evidence-production`, `presence-development` | representable | none |
-| [WEB-07](web/scenarios/WEB-07.yaml) | Identify a knowledge or evidence gap | `presence-assessment` | representable | GAP-003 |
-| [WEB-08](web/scenarios/WEB-08.yaml) | Discover an organic visibility opportunity | `presence-assessment` | representable | GAP-003 |
-| [WEB-09](web/scenarios/WEB-09.yaml) | Improve a commercial interaction | `demand-development`, `presence-evolution`, `presence-publication` | representable | GAP-001, GAP-003 |
-| [WEB-10](web/scenarios/WEB-10.yaml) | Refresh outdated content | `presence-assessment`, `knowledge-production`, `presence-evolution`, `presence-publication` | representable | GAP-001, GAP-003, GAP-004 |
-| [WEB-11](web/scenarios/WEB-11.yaml) | Consolidate overlapping content | `presence-assessment`, `knowledge-production`, `presence-evolution`, `presence-publication` | representable | GAP-001, GAP-002 |
-| [WEB-12](web/scenarios/WEB-12.yaml) | Retire obsolete content or capabilities | `presence-evolution`, `presence-publication` | representable | GAP-001, GAP-012 |
-| [WEB-13](web/scenarios/WEB-13.yaml) | Complete an assessment without actionable changes | `presence-assessment` | representable | GAP-005 |
-| [WEB-14](web/scenarios/WEB-14.yaml) | Evaluate delayed business outcomes | `presence-assessment`, `demand-development` | outcome-evaluation | GAP-009 |
-| [WEB-15](web/scenarios/WEB-15.yaml) | Preserve unaffected assets during incremental changes | `presence-evolution` | representable | GAP-004 |
-| [WEB-16](web/scenarios/WEB-16.yaml) | Handle concurrent production requests | `presence-evolution`, `presence-publication` | runtime-integration | GAP-006 |
-| [WEB-17](web/scenarios/WEB-17.yaml) | Reject an invalid production candidate | `presence-evolution` | representable | none |
-| [WEB-18](web/scenarios/WEB-18.yaml) | Handle publication failure | `presence-publication` | runtime-integration | GAP-013 |
-| [WEB-19](web/scenarios/WEB-19.yaml) | Recover a previously accepted release | `presence-publication` | representable | GAP-004 |
-| [WEB-20](web/scenarios/WEB-20.yaml) | Maintain traceability across multiple Runs | `presence-development`, `presence-publication`, `presence-evolution`, `presence-publication` | representable | GAP-004 |
-| [WEB-21](web/scenarios/WEB-21.yaml) | Evaluate agentic discoverability and authorized interaction | `presence-assessment`, `presence-evolution`, `presence-publication` | representable | GAP-008 |
-| [WEB-22](web/scenarios/WEB-22.yaml) | Migrate or retire the complete digital presence | `presence-evolution`, `presence-publication` | representable | GAP-002, GAP-012 |
+| ID | Scenario | Lines | Validation |
+| --- | --- | --- | --- |
+| [WEB-01](web/scenarios/WEB-01.yaml) | Establish initial digital presence | `market-intelligence`, `positioning-definition`, `presence-development`, `presence-publication` | representable |
+| [WEB-02](web/scenarios/WEB-02.yaml) | Update business positioning | `positioning-definition`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-03](web/scenarios/WEB-03.yaml) | Introduce a new product or service | `presence-evolution`, `presence-publication` | representable |
+| [WEB-04](web/scenarios/WEB-04.yaml) | Produce and publish a knowledge asset | `knowledge-production`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-05](web/scenarios/WEB-05.yaml) | Produce a verified case study | `evidence-production`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-06](web/scenarios/WEB-06.yaml) | Reject unsupported business claims | `evidence-production`, `presence-development` | representable |
+| [WEB-07](web/scenarios/WEB-07.yaml) | Identify a knowledge or evidence gap | `presence-assessment` | representable |
+| [WEB-08](web/scenarios/WEB-08.yaml) | Discover an organic visibility opportunity | `presence-assessment` | representable |
+| [WEB-09](web/scenarios/WEB-09.yaml) | Improve a commercial interaction | `demand-development`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-10](web/scenarios/WEB-10.yaml) | Refresh outdated content | `presence-assessment`, `knowledge-production`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-11](web/scenarios/WEB-11.yaml) | Consolidate overlapping content | `presence-assessment`, `knowledge-production`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-12](web/scenarios/WEB-12.yaml) | Retire obsolete content or capabilities | `presence-evolution`, `presence-publication` | representable |
+| [WEB-13](web/scenarios/WEB-13.yaml) | Complete an assessment without actionable changes | `presence-assessment` | representable |
+| [WEB-14](web/scenarios/WEB-14.yaml) | Evaluate delayed business outcomes | `presence-assessment`, `demand-development` | outcome-evaluation |
+| [WEB-15](web/scenarios/WEB-15.yaml) | Preserve unaffected assets during incremental changes | `presence-evolution` | representable |
+| [WEB-16](web/scenarios/WEB-16.yaml) | Handle concurrent production requests | `presence-evolution`, `presence-publication` | runtime-integration |
+| [WEB-17](web/scenarios/WEB-17.yaml) | Reject an invalid production candidate | `presence-evolution` | representable |
+| [WEB-18](web/scenarios/WEB-18.yaml) | Handle publication failure | `presence-publication` | runtime-integration |
+| [WEB-19](web/scenarios/WEB-19.yaml) | Recover a previously accepted release | `presence-publication` | representable |
+| [WEB-20](web/scenarios/WEB-20.yaml) | Maintain traceability across multiple Runs | `presence-development`, `presence-publication`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-21](web/scenarios/WEB-21.yaml) | Evaluate agentic discoverability and authorized interaction | `presence-assessment`, `presence-evolution`, `presence-publication` | representable |
+| [WEB-22](web/scenarios/WEB-22.yaml) | Migrate or retire the complete digital presence | `presence-evolution`, `presence-publication` | representable |
 
-**Representable** means the definitions contain the Lines, Artifacts and criteria the scenario needs, and its Artifacts can flow between its Lines. A test checks exactly that. It does not mean a Run was executed. **runtime-integration** and **outcome-evaluation** scenarios need execution or real observations and are not counted as validated. See the [validation report](../../evolution/validation-report.md).
+**Representable** means the definitions contain the Lines, Artifacts and criteria the scenario needs, and its Artifacts can flow between its Lines. A test checks exactly that. It does not mean a Run was executed. **runtime-integration** and **outcome-evaluation** scenarios need execution or real observations and are not counted as validated. See the [validation report](../../conformance/validation-report.md).
 
 Successful, unsuccessful, exceptional and no-change cases are covered: WEB-01 to 05 and 09 succeed, WEB-06, 17 and 18 reject or fail, WEB-16 and 19 are exceptional, and WEB-13 is the no-change case.
 
 ## 10. Validation status
 
-Status for each of the five validation levels, defined in [the specification](../../spec/specification.md#validation-levels). The counts are in the [validation report](../../evolution/validation-report.md).
+Status for each of the five validation levels, defined in [the specification](../../spec/specification.md#validation-levels). The counts are in the [validation report](../../conformance/validation-report.md).
 
 | Level | Status for the Web Factory |
 | --- | --- |
@@ -278,16 +278,14 @@ Supported by the existing specification, without extension:
 - No-change results, through a separate assessment Line.
 - Reuse of Skills across Lines.
 
-Needs clarification, now documented:
+Needs clarification, documented here:
 
-- The baseline and release pattern ([GAP-004](../../evolution/gap-register.md#gap-004)).
-- No-change completion ([GAP-005](../../evolution/gap-register.md#gap-005)).
+- The baseline and release pattern: a later Run starts from a baseline that Operations materializes from the latest release, and the two are different contracts.
+- No-change completion: a Stage always runs, so a no-change result needs its own assessment Line that can end with an empty proposal list.
 
-Cannot be represented without a workaround, and recorded as confirmed gaps:
+Cannot be represented without a workaround:
 
-- Optional or heterogeneous inputs per Run ([GAP-001](../../evolution/gap-register.md#gap-001)). The workaround is the composite `change-material`.
-- Collections and per-element production ([GAP-002](../../evolution/gap-register.md#gap-002)).
+- Optional or heterogeneous inputs per Run. The workaround is the composite `change-material`, which hides the type and provenance of each item.
+- Collections and per-element production. A consolidation or a migration of many assets is one composite change.
 
-Candidates that one use case does not prove: acceptance categories ([GAP-007](../../evolution/gap-register.md#gap-007)), roles of human gates ([GAP-008](../../evolution/gap-register.md#gap-008)) and the provider of a Line input ([GAP-011](../../evolution/gap-register.md#gap-011)).
-
-The full register is in [gap-register.md](../../evolution/gap-register.md). The proposal for 0.8.0 is in [proposal-0.8.0.md](../../evolution/proposal-0.8.0.md).
+Not proven by one use case: whether acceptance needs a category, whether a human gate needs a named role as a field, and whether the validator should say which Line inputs no Line delivers. Notes on these belong in `evolution/`.

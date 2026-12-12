@@ -37,6 +37,3 @@ operations:
 rules:
   - A Stage input has exactly one provider in its Line.
   - Line outputs are consumed by later Lines only through Operations.
-
-gaps:
-  - GAP-004

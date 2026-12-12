@@ -41,9 +41,8 @@ RULES = {
 
 STATUS_DOCUMENTS = (
     "spec/models.md", "spec/operations.md", "spec/stage-contract.md", "spec/observability.md", "spec/business-output.md",
-    "reference/use-cases/README.md", "reference/use-cases/web.md", "reference/use-cases/candidates.md", "evolution/gap-register.md",
-    "evolution/decisions.md", "evolution/proposal-0.8.0.md", "evolution/validation-report.md",
-    "evolution/assessment-0.7.4.md", "evolution/evaluation-gtm-factory.md",
+    "reference/use-cases/README.md", "reference/use-cases/web.md", "reference/use-cases/candidates.md",
+    "conformance/validation-report.md", "evolution/README.md",
 )
 
 
@@ -55,7 +54,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
                 self.assertIn(REPORT.block(name, body), text, f"{path.relative_to(ROOT)} block {name} is out of date: run conformance/report_validation.py --write")
 
     def test_executed_results_match_the_defined_tests_and_passed(self) -> None:
-        text = read("evolution/validation-report.md")
+        text = read("conformance/validation-report.md")
         block = text.split("<!-- generated:executed -->", 1)[1].split("<!-- /generated:executed -->", 1)[0]
         for level, files, pattern in REPORT.LEVELS:
             row = re.search(rf"^\| {re.escape(level)} \| (\d+) \| (.+) \|$", block, re.M)
@@ -78,7 +77,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
 
     def test_validation_levels_are_named_the_same_way_everywhere(self) -> None:
         old_names = (re.compile(r"Scenario validation"), re.compile(r"(?<![Bb]usiness )(?<![\w-])Outcome evaluation(?! needs)"))
-        historical = ("CHANGELOG.md", "evolution/assessment-0.7.4.md")
+        historical = ("CHANGELOG.md",)
         for name in documents():
             if name in historical:
                 continue
@@ -87,13 +86,13 @@ class DocumentationConsistencyTests(unittest.TestCase):
         specification = read("spec/specification.md")
         for level, _, _ in REPORT.LEVELS:
             self.assertIn(f"| {level} |", specification)
-            self.assertIn(f"| {level} |", read("evolution/validation-report.md"))
+            self.assertIn(f"| {level} |", read("conformance/validation-report.md"))
 
     def test_use_case_metrics_are_not_presented_as_architecture_metrics(self) -> None:
         pattern = re.compile(r"\b(\d+|nine|forty-two|fifteen|fifty|twenty-two) (Lines|Stages|Skills|Artifact contracts|scenarios)\b", re.I)
         for name in ("README.md", "spec/specification.md", "spec/models.md", "spec/operations.md", "spec/business-output.md", "spec/stage-contract.md", "reference/use-cases/README.md"):
             self.assertIsNone(pattern.search(read(name)), f"{name} states the size of a use case")
-        report = read("evolution/validation-report.md")
+        report = read("conformance/validation-report.md")
         self.assertLess(report.index("## Architecture metrics"), report.index("## Use case metrics"))
 
     def test_architecture_metrics_have_the_expected_meaning(self) -> None:
@@ -208,14 +207,6 @@ class DocumentationConsistencyTests(unittest.TestCase):
             self.assertIn(f"| {model} |", core)
         for area in ("Architecture specification", "Conformance framework", "Reference use cases", "Architecture evolution"):
             self.assertIn(f"| {area} |", read("README.md"))
-
-    def test_gap_scopes_cover_every_gap_and_use_only_the_allowed_scopes(self) -> None:
-        register = read("evolution/gap-register.md")
-        scopes = re.findall(r"^scope: (.+)$", register, re.M)
-        self.assertEqual(len(scopes), len(re.findall(r"^gap_id: ", register, re.M)))
-        self.assertTrue(set(scopes) <= {"Factory Definition", "Factory Operations", "Factory Business Output", "Conformance Framework", "Reference Use Case", "Runtime Implementation", "Documentation"})
-        for gap_id in re.findall(r"^gap_id: (GAP-\d+)$", register, re.M):
-            self.assertIn(f"[{gap_id}](#{gap_id.lower()})", register)
 
     def test_no_documented_web_factory_count_disagrees_with_the_definitions(self) -> None:
         web = factory_definitions("web")

@@ -45,7 +45,7 @@ How technical acceptance, business acceptance and observed outcomes are produced
 
 ## 9. Production scenarios
 
-A table of the scenarios, each with its Lines, validation class and gaps. Include successful, unsuccessful, exceptional and no-change cases.
+A table of the scenarios, each with its Lines and validation class. Include successful, unsuccessful, exceptional and no-change cases.
 
 ## 10. Validation status
 
@@ -53,4 +53,4 @@ The status for each of the five validation levels, and what was not executed.
 
 ## 11. Architectural findings
 
-What the specification supports, what needs clarification, what cannot be represented, and the gaps recorded in the register.
+What the specification supports, what needs clarification and what cannot be represented. Keep longer notes in `evolution/`.

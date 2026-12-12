@@ -38,6 +38,3 @@ operations:
 
 rules:
   - Evidence is independently maintainable and traceable, so it has its own Line.
-
-gaps:
-  - GAP-001

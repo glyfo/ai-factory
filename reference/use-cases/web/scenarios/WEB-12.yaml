@@ -31,7 +31,3 @@ operations:
 
 rules:
   - A Line cannot receive and produce the same Artifact type.
-
-gaps:
-  - GAP-001
-  - GAP-012

@@ -40,7 +40,3 @@ operations:
 
 rules:
   - Knowledge is a separate asset with its own identity, so it has its own Line.
-
-gaps:
-  - GAP-001
-  - GAP-003

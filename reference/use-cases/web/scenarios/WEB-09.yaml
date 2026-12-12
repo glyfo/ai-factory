@@ -37,7 +37,3 @@ operations:
 
 rules:
   - Demand development plans and the presence changes are separate productions.
-
-gaps:
-  - GAP-001
-  - GAP-003

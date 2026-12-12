@@ -26,6 +26,3 @@ operations:
 
 rules:
   - Authority is an observed outcome, so the report never declares it achieved.
-
-gaps:
-  - GAP-003

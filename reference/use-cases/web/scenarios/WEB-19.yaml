@@ -23,6 +23,3 @@ operations:
 
 rules:
   - Publication is its own Line, so a release can be republished without rebuilding it.
-
-gaps:
-  - GAP-004

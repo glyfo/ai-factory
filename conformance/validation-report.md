@@ -48,10 +48,10 @@ The number of tests defined in each file, counted from the source.
 | --- | --- | --- |
 | Specification conformance | 33 | `conformance/tests/test_definitions.py` |
 | Factory conformance | 12 | `conformance/tests/test_factories.py` |
-| Scenario representability | 13 | `conformance/tests/use_cases/test_web_scenarios.py` |
+| Scenario representability | 11 | `conformance/tests/use_cases/test_web_scenarios.py` |
 | Runtime integration | 0 | none in this repository |
 | Business outcome evaluation | 0 | none in this repository |
-| Consistency checks (not a validation level) | 18 | `conformance/tests/test_documentation.py` |
+| Consistency checks (not a validation level) | 17 | `conformance/tests/test_documentation.py` |
 <!-- /generated:tests -->
 
 ## Executed results
@@ -63,7 +63,7 @@ The result of running each group of tests with `python3 -m unittest discover -s 
 | --- | --- | --- |
 | Specification conformance | 33 | passed |
 | Factory conformance | 12 | passed |
-| Scenario representability | 13 | passed |
+| Scenario representability | 11 | passed |
 | Runtime integration | 0 | not executed: needs a runtime or observed results |
 | Business outcome evaluation | 0 | not executed: needs a runtime or observed results |
 <!-- /generated:executed -->
@@ -77,8 +77,8 @@ The result of running each group of tests with `python3 -m unittest discover -s 
 - Scenarios classed `runtime-integration` and `outcome-evaluation` are not validated, and no scenario is reported as passed.
 - The tests check that acceptance criteria exist and are referenced. They do not judge whether a sentence is a good criterion or whether the set is enough.
 - The Web Factory content is designed from a brief. Practitioners have not reviewed it, and no company has used it.
-- Whether the confirmed gaps are needs of the architecture or only of one domain needs a second use case.
+- Whether the limits that the Web Factory shows (optional inputs, collections) are needs of the architecture or only of one domain needs a second use case.
 
 ## Remaining limitations
 
-The findings are in the [gap register](gap-register.md), classified by the scope they affect. There are no unresolved validation failures.
+There are no unresolved validation failures. Notes and open questions are kept in `evolution/`, which is a free folder.

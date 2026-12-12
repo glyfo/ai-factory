@@ -23,6 +23,3 @@ operations:
 
 rules:
   - Publication touches only the declared destination.
-
-gaps:
-  - GAP-013

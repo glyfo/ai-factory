@@ -38,15 +38,15 @@ Edit the Stage, Skill, Artifact, Line or Factory. Bump its version by the specif
 
 ### Change a scenario
 
-Edit the file in `reference/use-cases/<id>/scenarios/`, keep its class honest (`representable`, `runtime-integration` or `outcome-evaluation`), and refer only to gaps that exist. Update the scenario table in the use case document. `check.py` verifies that the Lines, Artifacts and criteria it names exist and that its Artifacts can flow.
+Edit the file in `reference/use-cases/<id>/scenarios/`, keep its class honest (`representable`, `runtime-integration` or `outcome-evaluation`). Update the scenario table in the use case document. `check.py` verifies that the Lines, Artifacts and criteria it names exist and that its Artifacts can flow.
 
-### Record a gap or a decision
+### Keep notes, ideas and proposals
 
-Add the gap to the [gap register](evolution/gap-register.md) with its evidence in the repository, its scope and its status. A candidate is not a confirmed limitation. Add a decision to [decisions.md](evolution/decisions.md) with the alternatives rejected. Do not change the specification to fit one example.
+Put them in `evolution/`. It is a free folder: any markdown file, with no template and no registry. Only the rules every document follows apply (links resolve, no em dash).
 
 ### Change the specification
 
-A change to a requirement needs a confirmed gap in [the gap register](evolution/gap-register.md), and usually two use cases. Give the requirement an identifier in [the specification](spec/specification.md), add it to Annex A with the test that verifies it, then change the validator, the schemas and the fixture, and add a negative test for it. The examples in the specification must equal the fixture, and `check.py` fails when a requirement has no index row or names a test that does not exist. Record the change in the changelog.
+A change to a requirement SHOULD be supported by what the use cases show. Give the requirement an identifier in [the specification](spec/specification.md), add it to Annex A with the test that verifies it, then change the validator, the schemas and the fixture, and add a negative test for it. The examples in the specification must equal the fixture, and `check.py` fails when a requirement has no index row or names a test that does not exist. Record the change in the changelog.
 
 ### Release
 

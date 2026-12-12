@@ -29,6 +29,3 @@ operations:
 
 rules:
   - Delayed evaluation is a later production that refers to the earlier release.
-
-gaps:
-  - GAP-009

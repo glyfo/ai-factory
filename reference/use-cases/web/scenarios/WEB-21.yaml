@@ -36,6 +36,3 @@ operations:
 
 rules:
   - Capabilities such as structured data or agent interfaces are not core entities.
-
-gaps:
-  - GAP-008

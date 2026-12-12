@@ -30,6 +30,3 @@ operations:
 
 rules:
   - The definition can state the precondition but cannot enforce it.
-
-gaps:
-  - GAP-006

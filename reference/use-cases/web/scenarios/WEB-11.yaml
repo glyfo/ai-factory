@@ -39,7 +39,3 @@ operations:
 
 rules:
   - Each Run produces one asset, so a consolidation of many assets is one composite change.
-
-gaps:
-  - GAP-001
-  - GAP-002

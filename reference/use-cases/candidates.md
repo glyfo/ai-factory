@@ -6,17 +6,17 @@ Candidates are documented here and are not in `reference/factories/`, because an
 
 | Priority | Factory | Business value | Architectural focus | What it should expose that Web does not |
 | --- | --- | --- | --- | --- |
-| 1 | GTM | Market entry of an early-stage company: coherent brand, offer and channels, and learning. | Per-element production, producing the inputs of another Factory, and compliance gates. | The first Factory upstream of another (it supplies the Web Factory's company inputs). [Evaluated](../../evolution/evaluation-gtm-factory.md), not yet formalized. |
-| 2 | Media | Attention, education and distribution. | Multimodal composition and production cardinality. | One asset per scene, parallel production of clips, a final composition. This is the case that tests [GAP-002](../../evolution/gap-register.md#gap-002). |
+| 1 | GTM | Market entry of an early-stage company: coherent brand, offer and channels, and learning. | Per-element production, producing the inputs of another Factory, and compliance gates. | The first Factory upstream of another (it supplies the Web Factory's company inputs). |
+| 2 | Media | Attention, education and distribution. | Multimodal composition and production cardinality. | One asset per scene, parallel production of clips, a final composition. This is the case that tests per-element production. |
 | 3 | Software | Business capabilities and operational improvement. | Incremental production and dependency preservation. | A product with versioned dependencies, tests as acceptance, and release of increments that must not break what exists. |
 | 4 | Knowledge | Accessible and reliable knowledge. | Provenance, freshness and persistent collections. | A collection as the product. Overlaps with `knowledge-production` and should reuse its Artifacts if their meaning is equal. |
 | 5 | Research | Evidence and decision support. | Exploration, verification and uncertainty. | Open-ended production with uncertain results, using `exploratory` mode. |
 | 6 | Education | Capability development. | Structured composition and delayed outcome evaluation. | Learning outcomes observed long after production. Tests the outcome pattern of WEB-14. |
-| 7 | Marketing | Market development. | Cross-Factory composition and outcome feedback. | Overlaps GTM. Decide after GTM whether it is a separate Factory. It would be a test of cross-Factory exchange ([GAP-011](../../evolution/gap-register.md#gap-011)). |
+| 7 | Marketing | Market development. | Cross-Factory composition and outcome feedback. | Overlaps GTM. Decide after GTM whether it is a separate Factory. It would be a test of cross-Factory exchange. |
 
 ## GTM
 
-The [GTM evaluation](../../evolution/evaluation-gtm-factory.md) finds it representable with the current specification, and more demanding than Media on per-element production because offers, segments, campaigns and emails are all collections. It also reverses the direction the Marketing candidate assumed: the Web Factory consumes company inputs that no Line produces today, and GTM would produce them. Two decisions are open before formalizing (where the market intelligence and positioning Lines live, and how to change the brand contract).
+GTM looks representable with the current specification, and more demanding than Media on per-element production because offers, segments, campaigns and emails are all collections. It also reverses the direction the Marketing candidate assumed: the Web Factory consumes company inputs (`business-strategy`, `brand-profile`, `capability-profile`) that no Line produces today, and GTM would produce them. Two decisions are open before formalizing: where the `market-intelligence` and `positioning-definition` Lines live, and how to change the brand contract the Web Factory consumes. Nothing has been formalized.
 
 ## Why Media and Software next
 

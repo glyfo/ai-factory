@@ -18,7 +18,6 @@ from support import ROOT, factory_definitions, load, strings
 SCENARIOS = {path.stem: load(path) for path in sorted((ROOT / "reference/use-cases/web/scenarios").glob("WEB-*.yaml"))}
 WEB = factory_definitions("web")
 CLASSES = {"representable", "runtime-integration", "outcome-evaluation"}
-GAPS = set(re.findall(r"^gap_id: (GAP-\d+)$", (ROOT / "evolution/gap-register.md").read_text(encoding="utf-8"), re.M))
 
 
 class WebScenarioTests(unittest.TestCase):
@@ -33,8 +32,6 @@ class WebScenarioTests(unittest.TestCase):
                 self.assertTrue(str(scenario.get(field, "")).strip(), f"{scenario_id} {field}")
             for field in ("lines", "output_artifacts", "acceptance", "operations", "rules"):
                 self.assertTrue(strings(scenario, field), f"{scenario_id} {field}")
-            for gap in strings(scenario, "gaps"):
-                self.assertIn(gap, GAPS, f"{scenario_id} refers to {gap}")
 
     def test_scenario_lines_exist(self) -> None:
         for scenario_id, scenario in SCENARIOS.items():
@@ -95,33 +92,6 @@ class WebScenarioTests(unittest.TestCase):
         self.assertIn(f"{len(WEB['lines'])} Lines", document.replace("Nine Lines", "9 Lines"))
         for line_id, line in WEB["lines"].items():
             self.assertIn(f"| `{line_id}` | {len(strings(line, 'stages'))} |", document)
-
-    def test_every_gap_in_the_register_is_well_formed(self) -> None:
-        text = (ROOT / "evolution/gap-register.md").read_text(encoding="utf-8")
-        categories = {"Definition", "Artifact Contract", "Operations", "Validation", "Documentation", "Runtime", "Business Model"}
-        scopes = {"Factory Definition", "Factory Operations", "Factory Business Output", "Conformance Framework", "Reference Use Case", "Runtime Implementation", "Documentation"}
-        statuses = {"Candidate", "Confirmed", "Resolved by existing specification", "Resolved through documentation", "Resolved through domain contracts",
-                    "Deferred to Operations or runtime", "Accepted for architectural evolution", "Rejected"}
-        blocks = re.findall(r"```yaml\n(.*?)```", text, re.S)
-        self.assertEqual(len(blocks), len(GAPS))
-        for block in blocks:
-            gap = __import__("support").VALIDATOR.parse_yaml(block)
-            self.assertIn(gap["category"], categories, gap["gap_id"])
-            self.assertIn(gap["status"], statuses, gap["gap_id"])
-            self.assertIn(gap["scope"], scopes, gap["gap_id"])
-            self.assertIn(gap["scenario"], SCENARIOS, gap["gap_id"])
-            for field in ("requirement", "existing_rule", "observed_limitation", "evidence", "workaround", "proposed_resolution", "target_version"):
-                self.assertTrue(str(gap.get(field, "")).strip(), f"{gap['gap_id']} {field}")
-
-    def test_confirmed_gaps_cite_evidence_in_the_repository(self) -> None:
-        text = (ROOT / "evolution/gap-register.md").read_text(encoding="utf-8")
-        for block in re.findall(r"```yaml\n(.*?)```", text, re.S):
-            gap = __import__("support").VALIDATOR.parse_yaml(block)
-            if gap["status"] == "Confirmed":
-                paths = re.findall(r"(?:reference|spec|evolution)/[\w./-]+", str(gap["evidence"]))
-                self.assertTrue(paths or "WEB-" in str(gap["evidence"]), gap["gap_id"])
-                for path in paths:
-                    self.assertTrue((ROOT / path.rstrip(".,")).exists(), f"{gap['gap_id']}: {path}")
 
 
 if __name__ == "__main__":

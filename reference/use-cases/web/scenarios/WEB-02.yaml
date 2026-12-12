@@ -39,7 +39,3 @@ operations:
 rules:
   - A Line cannot receive and produce the same Artifact type.
   - Positioning changes independently of the presence, so it has its own Line.
-
-gaps:
-  - GAP-001
-  - GAP-004

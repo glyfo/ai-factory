@@ -2,7 +2,7 @@
 
 **The core architecture that every AI Factory is defined with.**
 
-Version 0.7.8. AI Factory Core specification: [spec/specification.md](spec/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
+Version 0.7.9. AI Factory Core specification: [spec/specification.md](spec/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
 
 ## What AI Factory Core is
 
@@ -56,7 +56,7 @@ ai-factory/
 │   ├── skills/            Skill definitions, in groups
 │   ├── artifacts/         Artifact type definitions and contracts
 │   └── use-cases/         Standard, template, one document per use case, its scenarios and graph
-└── evolution/       4. Architecture evolution: gap register, decisions, validation report, proposals
+└── evolution/       4. Architecture evolution: a free folder for notes, ideas, evaluations and proposals
 ```
 
 Every directory has a `README.md` that says what goes in it. To find the rule for something, use the [documentation map](#documentation-map).
@@ -94,7 +94,7 @@ Operational records are not Definition entities. An Operations contract is not a
 | Architecture specification | The models, the definition format and the contracts. | `spec/` |
 | Conformance framework | Verifies consistency of definitions, documents and use cases. | `conformance/` |
 | Reference use cases | Concrete applications of the architecture to a business domain. | `reference/` |
-| Architecture evolution | Evidence, decisions and proposals for the next version. | `evolution/` |
+| Architecture evolution | A free folder for notes, ideas, evaluations and proposals. No required structure. | `evolution/` |
 
 ### Documentation map
 
@@ -109,7 +109,8 @@ Every rule has one authoritative document. Other documents link to it instead of
 | Records, views, OpenTelemetry mapping | [observability.md](spec/observability.md) | Contract |
 | Business purpose, deliverables, acceptance, outcomes | [business-output.md](spec/business-output.md) | Explanatory |
 | Use case structure and scenarios | [use-cases/README.md](reference/use-cases/README.md) | Standard |
-| Findings, decisions, validation results, the next version | [evolution/](evolution/gap-register.md) | Evidence, not normative |
+| Metrics and test results by validation level | [validation-report.md](conformance/validation-report.md) | Generated evidence |
+| Notes, ideas, evaluations, proposals | [evolution/](evolution/README.md) | Free, not normative |
 | Factory Specification invariants | This README | Normative |
 
 ## AI Factory Definition
@@ -334,10 +335,10 @@ A use case is a concrete application of AI Factory to a business domain: a compl
 | Use case | Status | Document | What it shows |
 | --- | --- | --- | --- |
 | Web Factory (`web`) | Complete, validated for representability | [web.md](reference/use-cases/web.md) | A persistent business asset, a company's digital presence, built, maintained and evolved by finite Lines that connect through Artifacts. Its size is in the [use case document](reference/use-cases/web.md#web-factory-metrics). |
-| GTM, Media, Software | Candidates, next. GTM is [evaluated](evolution/evaluation-gtm-factory.md) | [candidates.md](reference/use-cases/candidates.md) | Producing the inputs of another Factory and per-element production (GTM), per-element production (Media), incremental production with dependencies (Software). |
+| GTM, Media, Software | Candidates, next | [candidates.md](reference/use-cases/candidates.md) | Producing the inputs of another Factory and per-element production (GTM), per-element production (Media), incremental production with dependencies (Software). |
 | Knowledge, Research, Education, Marketing | Candidates, later | [candidates.md](reference/use-cases/candidates.md) | See the document. |
 
-What the use cases revealed is in the [gap register](evolution/gap-register.md), the [architecture decisions](evolution/decisions.md), the [validation report](evolution/validation-report.md) and the [proposal for 0.8.0](evolution/proposal-0.8.0.md).
+The metrics and test results by validation level are in the [validation report](conformance/validation-report.md).
 
 ## Lifecycle
 
@@ -432,7 +433,7 @@ The [AI Factory Definition reference](spec/models.md) defines the Factory Specif
 
 ## Adoption strategy
 
-Start from the specification and the Web Factory, then add the Media and Software use cases before 0.8.0. Keep runtime implementation in a separate repository or package.
+Start from the specification and the Web Factory, then add the GTM, Media and Software use cases. Keep runtime implementation in a separate repository or package.
 
 | Phase | Objective |
 | --- | --- |

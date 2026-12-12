@@ -22,7 +22,7 @@ AI Factory Core has three architectural models. Each has one responsibility and 
 - The Operations contract is not its runtime implementation. The contract says what must be recorded and decided. An implementation chooses storage, orchestration and tools, and lives outside this repository.
 - Materialized production results remain Artifacts in every model. Business value is documented, not added to the definition.
 
-The repository is organized in four areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), the reference use cases (Factories and their documents) and architecture evolution (the gap register, decisions and proposals). The [README](../README.md#architecture) maps them to paths.
+The repository is organized in four areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), the reference use cases (Factories and their documents) and architecture evolution (a free folder for notes, ideas, evaluations and proposals). The [README](../README.md#architecture) maps them to paths.
 
 ## Lifecycle responsibilities
 
@@ -100,7 +100,7 @@ The fourteen invariants in the [README](../README.md#factory-specification-invar
 
 ## Open questions
 
-The use cases add evidence to these questions. See the [gap register](../evolution/gap-register.md) and the [proposal for 0.8.0](../evolution/proposal-0.8.0.md).
+The use cases add evidence to these questions.
 
 - **Cardinality.** When a Line needs per-element execution (for example, one clip per scene with independent retries), adopt cardinality: an Artifact reference ending in `[]` is an ordered collection; a Stage that declares an input as one and receives a collection runs once per element, and its outputs are collected in order. At most one input can trigger repetition, a repeated Stage cannot declare collection outputs, an empty collection fails the Stage, and each execution has its own attempts and acceptance.
 - A Stage cannot appear twice in one Line.

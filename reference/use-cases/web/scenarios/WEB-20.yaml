@@ -35,6 +35,3 @@ operations:
 
 rules:
   - Provenance is carried in Artifact contracts and recorded by Operations.
-
-gaps:
-  - GAP-004
