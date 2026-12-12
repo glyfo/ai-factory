@@ -2,9 +2,9 @@
 
 Status: the contract of the Factory Operations model. The record formats are normative through `spec/schemas/artifact-instance.schema.json` and `spec/schemas/evidence.schema.json`. The responsibilities below are requirements for an implementation, not capabilities of this repository.
 
-This reference defines the boundary between AI Factory Definition and an Operations implementation. It does not define a runtime, storage layout, command, provider, or orchestration engine.
+This reference defines the boundary between the Factory Definition model and an Operations implementation. It does not define a runtime, storage layout, command, provider, or orchestration engine.
 
-Factory Operations creates Artifact instances and Evidence records. These records support traceability, release decisions, and Factory Evolution. They are not AI Factory Definition entities.
+Factory Operations creates Artifact instances and Evidence records. These records support traceability, release decisions, and Factory Evolution. They are not entities of the Factory Definition model.
 
 ## Contract and implementation
 
@@ -34,6 +34,55 @@ wait_reason: plan_approval
 
 A Stage definition has no operational state. Its execution inside a Run moves from `pending` to `running`, then to `done` or `failed`. An unsuccessful attempt can retry while the recovery policy permits it. Operations records every attempt.
 
+```text
+Run                                  Stage execution
+requested → running                  pending → running
+              ├── done                           ├── done
+              └── failed                         └── failed
+```
+
+A Run records the execution state, the attempts, the produced Artifact instances, the evidence, the cost, the duration and the final decision. A Line can have many Runs, and a Run never changes the Line. A Line is a reusable definition and does not become `done` or `failed`: its Runs do.
+
+```text
+Line: document-to-package v1.0.0
+  ├── Run: run-001
+  ├── Run: run-002
+  └── Run: run-003
+```
+
+A release decision is a final operational gate and not a Run status. If release is required, approval moves the Run to `done` and rejection moves it to `failed`.
+
+## Operation cycle
+
+The factory definition describes the approved production method. Factory Operations creates a Run for one request and controls the execution until the Run ends in `done` or `failed`.
+
+```mermaid
+flowchart LR
+  subgraph Definition[Factory definition]
+    Specification[Factory definition\nFactory · Line · Stage · Skill · Artifact]
+  end
+
+  subgraph Operations[Factory Operations]
+    Inputs[Input Artifact instances] --> Run[Create Run]
+    Specification --> Run
+    Run --> Route[Intake and routing]
+    Route --> Execute[Execute ready Stage]
+    Execute --> Verify[Verify acceptance criteria]
+    Verify -->|accepted| Record[Record Artifact instance and evidence]
+    Record --> More{More ready Stages?}
+    More -->|yes| Execute
+    More -->|no| Release[Apply release policy]
+    Verify -->|failed within recovery policy| Execute
+    Verify -->|escalated| Human[Human decision]
+    Human -->|accepted| Record
+    Human -->|rejected| Failed[Run: failed]
+    Verify -->|cannot recover| StageFailed[Stage execution: failed]
+    StageFailed --> Failed
+    Release -->|approved or not required| Done[Run: done]
+    Release -->|rejected| Failed
+  end
+```
+
 ## Artifact instances
 
 An Artifact definition describes a reusable type and contract. An Artifact instance records one produced result.
@@ -52,19 +101,19 @@ validation:
   status: passed
 ```
 
-Validate instances against `spec/schemas/artifact-instance.schema.json`. Store an immutable location or a content digest with each instance.
+Instances follow `spec/schemas/artifact-instance.schema.json` (OPS-007).
 
 ### Artifact exchange
 
-Stages exchange Artifact instance references, never content. A Run carries the instance `id` and `location` of each Artifact. A consumer Stage resolves the location when it needs the content.
+Stages exchange references and not content (OPS-008). A Run carries the instance `id` and `location` of each Artifact, and a consumer Stage resolves the location when it needs the content.
 
 - A reference is immutable. A changed result is a new instance, never an overwritten one. A human `edit` follows the same rule.
 - Run state and Attempts hold references and validation status, not Artifact content. A large file and a small JSON file weigh the same in the Run.
-- A consumer accepts an instance only when its type, contract version, and validation status meet the consumer's requirements.
+- Whether a consumer accepts an instance is set by OPS-009.
 
 ## Evidence records
 
-Evidence can record quality, cost, failures, benchmarks, and human feedback. Evidence a Stage produces, such as a review report, is an Artifact in AI Factory Definition. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. It is not a Core Domain entity. `spec/schemas/evidence.schema.json` gives Operations a consistent record format.
+Evidence can record quality, cost, failures, benchmarks, and human feedback. Evidence a Stage produces, such as a review report, is an Artifact in the Factory Definition model. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. It is not a Core Domain entity. `spec/schemas/evidence.schema.json` gives Operations a consistent record format.
 
 ```yaml
 id: review-report-001
@@ -78,9 +127,9 @@ Use evidence to compare an implementation with a Stage's acceptance criteria. Pr
 
 ## Semantic evaluation as a Skill capability
 
-A Skill can use deterministic validation, semantic evaluation, human review, or a combination of these capabilities. The capability produces evidence. It does not add an entity to AI Factory Definition and does not change Run or Stage-execution state.
+A Skill can use deterministic validation, semantic evaluation, human review, or a combination of these capabilities. The capability produces evidence. It does not add an entity to the Factory Definition model and does not change Run or Stage-execution state.
 
-For example, a quality-assessment Skill produces a report Artifact. It can combine measurable checks with semantic judgments about source fidelity or style consistency. Factory Operations applies the Stage acceptance criteria and recovery policy to the report. Operations alone decides whether a Stage execution or Run continues, retries, completes, or fails.
+For example, a quality-assessment Skill produces a report Artifact. It can combine measurable checks with semantic judgments about source fidelity or style consistency. Factory Operations applies the Stage acceptance criteria and recovery policy to the report, and the decision follows the Operations requirements in [the specification](specification.md#7-factory-operations-contract).
 
 | Report result | Operations action | Stage execution | Run |
 | --- | --- | --- | --- |
@@ -91,4 +140,4 @@ For example, a quality-assessment Skill produces a report Artifact. It can combi
 
 ## Compatibility
 
-Consumers accept an Artifact only when its type and compatible contract version meet the consumer's declared requirements. A breaking contract change creates a new major version. A producer must retain provenance and validation status so that consumers can decide whether to reuse an existing instance.
+What a consumer checks before it accepts an instance, and what a producer keeps, is set by OPS-009. A breaking contract change is a major version, as the Stage versioning requirement says.

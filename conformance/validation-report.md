@@ -12,7 +12,6 @@ These describe the architecture and its conformance framework. They do not depen
 | Metric | Value | Source |
 | --- | --- | --- |
 | Core entities | 5 | spec/specification.md, Entities |
-| Factory invariants | 14 | README.md |
 | Validator rules | 19 | spec/specification.md section 6 |
 | Validation levels | 5 | spec/specification.md, Validation levels |
 | Definition schemas | 7 | spec/schemas/ |
@@ -51,7 +50,7 @@ The number of tests defined in each file, counted from the source.
 | Scenario representability | 11 | `conformance/tests/use_cases/test_web_scenarios.py` |
 | Runtime integration | 0 | none in this repository |
 | Business outcome evaluation | 0 | none in this repository |
-| Consistency checks (not a validation level) | 17 | `conformance/tests/test_documentation.py` |
+| Consistency checks (not a validation level) | 18 | `conformance/tests/test_documentation.py` |
 <!-- /generated:tests -->
 
 ## Executed results

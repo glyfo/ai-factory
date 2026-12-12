@@ -1,6 +1,6 @@
 # Reference material
 
-These sources guide implementation choices. They do not add AI Factory Definition entities.
+These sources guide implementation choices. They do not add entities to the Factory Definition model.
 
 | Topic | Resource | Use in AI Factory |
 | --- | --- | --- |

@@ -4,7 +4,7 @@ Status: explanatory. The normative description of the definition format is [the 
 
 ## Naming
 
-The terms AI Factory Core, AI Factory, Reference Factory and Engine are defined in [the specification](specification.md#terms). This section explains how to use them.
+The terms AI Factory Core, Core Specification, AI Factory, Factory definition and Engine are defined in [the specification](specification.md#terms). This section explains how to use them.
 
 Core is the common part and an AI Factory is the specific part. A rule belongs in Core when every AI Factory needs it, whatever its domain. A concept that belongs to one domain, such as a page, a campaign or a brand, is an Artifact contract of that Factory, and never a Core entity. A strategy such as a go-to-market or a business strategy is something a Factory produces, as Artifacts, and Core has no strategy concept.
 
@@ -22,7 +22,7 @@ AI Factory Core has three architectural models. Each has one responsibility and 
 - The Operations contract is not its runtime implementation. The contract says what must be recorded and decided. An implementation chooses storage, orchestration and tools, and lives outside this repository.
 - Materialized production results remain Artifacts in every model. Business value is documented, not added to the definition.
 
-The repository is organized in three areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), and the reference use cases (Factories and their documents). The [README](../README.md#architecture) maps them to paths.
+The repository is organized in three areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), and the reference use cases (Factories and their documents). The [README](../README.md#repository-layout) shows them in the layout.
 
 ## Lifecycle responsibilities
 
@@ -36,11 +36,17 @@ Factory Engineering, Factory Operations and Factory Evolution are lifecycle resp
 
 The words overlap on purpose: the Operations lifecycle responsibility is carried out by an implementation of the Operations model. Only the model has a contract. The lifecycle has no contract.
 
+```text
+Factory Engineering → factory definitions → Factory Operations
+        ↑                                          │
+        └──────── operational evidence ← produced Artifacts
+```
+
 ## Scope
 
 AI Factory defines reusable production specifications. It does not define a model provider, agent framework, runtime, orchestration engine, storage system, or deployment platform.
 
-AI Factory Definition contains Factory, Line, Stage, Skill, and Artifact. Together, they form the Factory Specification model. A new entity needs a distinct responsibility that the existing five entities cannot represent.
+The Factory Definition model contains Factory, Line, Stage, Skill, and Artifact. Together, they describe a factory definition. A new entity needs a distinct responsibility that the existing five entities cannot represent.
 
 ## Entity responsibilities
 
@@ -60,7 +66,21 @@ A Stage has a contract and guidance. The contract tells a consumer what it recei
 
 ## Composition
 
-Sequential, parallel and convergent work are shapes of the graph that a Line's Artifacts define. The rules of that graph, including the rule that a Line cannot receive and produce the same Artifact type, are in [the specification](specification.md#line). Model a new version of an Artifact that a Line receives as a distinct type.
+Artifacts connect Lines in several patterns. The rules of the graph that a Line's Artifacts define are in [the specification](specification.md#line).
+
+```text
+Sequential:  Line A → Artifact A → Line B → Artifact B
+
+Parallel:    Brief → Report Line
+                   → Presentation Line
+                   → Summary Line
+
+Convergent:  Style Guide ─────┐
+             Product Profile ─┼── Campaign Line → Campaign
+             Market Research ─┘
+```
+
+Factories can also compose across domains. A research report can feed a publishing Factory and a marketing Factory without either depending on the other's runtime.
 
 Artifact contracts provide the boundary between Lines and Factories. A consumer checks type, contract version, validation status, freshness, permissions, and its own acceptance requirements before reuse.
 
@@ -74,7 +94,7 @@ Use frontier intelligence for discovery and open problems. Use specialized model
 
 Factory Engineering discovers production methods, compares alternatives, validates results, codifies knowledge, and releases approved definitions. Factory Operations runs approved definitions. Factory Evolution uses production evidence, conformance results and observed outcomes to improve a future definition. These are the lifecycle responsibilities described above.
 
-Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence a Stage produces is an Artifact, for example a quality report. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. A Run and its attempts are Factory Operations records that preserve provenance without expanding AI Factory Definition.
+Evidence can include quality reports, cost reports, failure reports, benchmarks, and human feedback. Evidence a Stage produces is an Artifact, for example a quality report. Evidence Operations records, such as cost, attempt results and feedback, is an Operations record, like a Run. A Run and its attempts are Factory Operations records that preserve provenance without expanding the Factory Definition model.
 
 ## Boundaries
 
@@ -94,9 +114,22 @@ Evidence can include quality reports, cost reports, failure reports, benchmarks,
 | Deliverable | Artifact used for delivery |
 | Workflow | Line execution structure |
 
-## Invariants
+## Principles
 
-The fourteen invariants in the [README](../README.md#factory-specification-invariants) apply to every implementation. The rules that the repository validator checks are in [the specification](specification.md#6-validation-rules). Factory Operations must enforce Artifact compatibility, freshness, permissions, and instance provenance.
+- Start with the desired Artifact, then discover the required transformations and choose an execution strategy.
+- Represent every materialized production result as an Artifact.
+- Reuse compatible, valid Artifacts and Skills before producing new ones.
+- Define contracts at production boundaries without prescribing internal reasoning.
+- Give capable intelligence enough flexibility to solve open problems. Add structure after validating the process.
+- Use advanced intelligence to engineer production systems when possible, then use specialized or deterministic execution for known work.
+- Keep definitions independent of models, providers, and runtime technology.
+- Verify acceptance criteria before release.
+- Turn recurring evidence into improvements to Lines, Stages, Skills, contracts, or acceptance criteria.
+- Keep the Factory Definition model limited to its five entities.
+
+## Requirements
+
+Every rule of the Factory Definition model, the validation rules and the Operations requirements has an identifier in [the specification](specification.md). The validator checks the definition and validation rules. An engine must meet the Operations requirements.
 
 ## Open questions
 

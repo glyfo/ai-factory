@@ -1,6 +1,6 @@
 # Stage contract
 
-Status: draft, version 1. Adopted in 0.7.1: `execution.executor` and the acceptance mapping. Everything under "Proposed extensions" is not in the schema. This reference defines how a Stage executes, how it uses Skills, and what Operations records about one attempt. It adds no entity to AI Factory Definition. It does not define a runtime, provider, protocol, or storage layout.
+Status: draft, version 1. Adopted in 0.7.1: `execution.executor` and the acceptance mapping. Everything under "Proposed extensions" is not in the schema. This reference defines how a Stage executes, how it uses Skills, and what Operations records about one attempt. It adds no entity to the Factory Definition model. It does not define a runtime, provider, protocol, or storage layout.
 
 ## Principle
 
@@ -75,10 +75,9 @@ The Skill type says how a Skill is consumed: `instructional` is read, `executabl
 
 Rules:
 
-- A Skill never decides, and never advances or concludes a Stage.
-- Operations alone decides whether a Stage execution continues, retries, completes, or fails.
+- Who decides that a Stage execution continues, retries, completes or fails is set by the Operations requirements in [the specification](specification.md#7-factory-operations-contract). A Skill never takes part in that decision.
 - A tool an agent calls is an executable Skill. A Skill encapsulates any external API.
-- A Stage and a Skill never share an id. A Stage is a production step. A Skill is a capability.
+- A Stage is a production step and a Skill is a capability. The rule that separates them is in [the specification](specification.md#stage-and-skill).
 
 ## Human gate
 

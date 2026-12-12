@@ -13,7 +13,7 @@ It validates the definitions, runs every test, and prints the results by validat
 - Keep IDs stable. A renamed ID needs an explicit migration for every consumer.
 - Use semantic versions for Factories, Lines, Stages, Skills and Artifact types. The rules are in [the specification](spec/specification.md#stage).
 - Define an Artifact before a Line or Stage references it.
-- Name a Stage as a production step and a Skill as a capability. They never share an id.
+- Name a Stage as a production step and a Skill as a capability. The rule is in [the specification](spec/specification.md#stage-and-skill).
 - Keep the repository a specification. Do not add runtime code, provider adapters or generated Artifact instances.
 - Keep model and provider names out of Stage contracts.
 - Every rule has one authoritative document, listed in the [documentation map](README.md#documentation-map). Link to it instead of restating it. A document says whether it is normative, a contract, explanatory or evidence.
@@ -33,7 +33,7 @@ Edit the Stage, Skill, Artifact, Line or Factory. Bump its version by the specif
 3. Copy [TEMPLATE.md](reference/use-cases/TEMPLATE.md) to `reference/use-cases/<id>.md` and fill the eleven sections.
 4. Add `reference/use-cases/<id>/graph.md` with the output of `--graph` for the Lines of the Factory.
 5. Add one scenario file per scenario in `reference/use-cases/<id>/scenarios/` and a scenario test `conformance/tests/use_cases/test_<id>_scenarios.py`. Copy the existing one.
-6. Add a row to the use case table in the README.
+6. Add a row to the use case table in [reference/README.md](reference/README.md).
 7. Run `python3 conformance/report_validation.py --write` and `python3 conformance/check.py`. A missing part fails a test that names it.
 
 ### Change a scenario
@@ -46,4 +46,4 @@ A change to a requirement SHOULD be supported by what the use cases show. Give t
 
 ### Release
 
-The repository has one version, in `VERSION`. In one commit, change `VERSION`, the version line of the README, the newest heading of `CHANGELOG.md` and the `Version:` line of the specification. The validator fails if they disagree. Then run `python3 conformance/report_validation.py --write` and `python3 conformance/check.py`, merge to `main`, tag `v<VERSION>`, push the tag and create a GitHub release with the changelog entry as notes. Never move or reuse a tag. Fix a mistake in a new patch version.
+Follow the versioning requirements of [the specification](spec/specification.md#9-versioning-and-releases). Run `python3 conformance/report_validation.py --write` and `python3 conformance/check.py`, then merge to `main`, tag, push the tag and create the GitHub release with the changelog entry as notes.

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.10
+
+No schema, Factory or validator rule changed, and the validator reports the same errors as in 0.7.9. The README is rewritten for people who define a Factory, build an engine or contribute to the specification, and use cases are separated from the specification.
+
+### Changed
+
+- **README.** It says what AI Factory Core is, who it is for, shows a four-step example, the layout, the check command and the documentation map. It has about 100 lines instead of 447. Its reference content moved: the Run lifecycle diagrams and the operation cycle to `spec/operations.md`, the composition patterns, the lifecycle diagram and the principles to `spec/models.md`, and the meaning of the execution modes to the Stage section of the specification.
+- **Vocabulary.** A factory definition is what an implementer writes, and the Core Specification is the document. The terms "AI Factory Definition" and "Factory Specification" are no longer used. The Terms table of the specification has six rows.
+- **Use cases are separate from the specification.** The Reference Factory conformance class and the requirements UC-001 to UC-005 and CONF-002 are removed from the specification, and their identifiers are retired and never reused. Their rules are now in `reference/use-cases/README.md`, the use case table is in `reference/README.md`, and the root README only links to it. The specification sections are renumbered: versioning is section 9 and deferred features section 10. The specification has 57 requirements instead of 62.
+- **Requirements.** The README invariants are removed. Each one was already covered by a requirement, and three gaps are closed: DEF-005 (an Artifact type can be reused), OPS-009 (a consumer also checks freshness and permissions) and VER-003 (a release is made only when the validation passes).
+- **Repeated rules.** Rewordings of requirements in `stage-contract.md`, `observability.md`, `models.md` and `CONTRIBUTING.md` now link to the specification, and a test rejects them.
+
+### Removed
+
+- The README sections Run, Factory, Line, Stage, Skill, Artifact, Composition, Lifecycle, Factory operation cycle, Semantic evaluation capabilities, Principles, Factory Specification invariants and Adoption strategy. Everything they held is in the specification, `models.md` or `operations.md`, except the adoption roadmap, which is dropped.
+- The "Factory invariants" metric of the validation report.
+
 ## 0.7.9
 
 A requirement and a directory were removed. No schema, Factory or validator rule changed, and the validator reports the same errors as in 0.7.8. The specification stays open: it is a working specification.

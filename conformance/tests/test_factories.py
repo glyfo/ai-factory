@@ -87,12 +87,12 @@ class UseCaseCompletenessTests(unittest.TestCase):
             self.assertIn(f"<!-- generated:usecase-{factory} -->", document, factory)
             self.assertRegex(document, r"(?m)^Status: ", factory)
 
-    def test_every_factory_is_listed_in_the_readme_use_case_table(self) -> None:
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        table = readme.split("## Use cases", 1)[1].split("## Lifecycle", 1)[0]
+    def test_every_factory_is_listed_in_the_reference_use_case_table(self) -> None:
+        readme = (ROOT / "reference/README.md").read_text(encoding="utf-8")
+        table = readme.split("## Use cases", 1)[1].split("The [use case standard]", 1)[0]
         for factory in factory_ids():
             self.assertIn(f"(`{factory}`)", table, factory)
-            self.assertIn(f"reference/use-cases/{factory}.md", table, factory)
+            self.assertIn(f"use-cases/{factory}.md", table, factory)
 
     def test_no_candidate_is_also_a_complete_factory(self) -> None:
         candidates = (ROOT / "reference/use-cases/candidates.md").read_text(encoding="utf-8")

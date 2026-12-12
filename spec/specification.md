@@ -1,6 +1,6 @@
 # AI Factory Core Specification
 
-Version: 0.7.9
+Version: 0.7.10
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
@@ -22,7 +22,7 @@ To give every AI Factory one common, verifiable definition, so that Factories bu
 
 In scope: the five entities and their file format, the validation rules, the Operations contract requirements, the Business Output model rules, the conformance classes and the repository version rule.
 
-Out of scope: a runtime, an engine, orchestration, model adapters, storage, provider configuration, and any business domain. A concept that belongs to one domain is an Artifact contract of that domain's Factory. It is not part of Core.
+Out of scope: a runtime, an engine, orchestration, model adapters, storage, provider configuration, and any business domain. A concept that belongs to one domain is an Artifact contract of that domain's Factory. It is not part of Core. Use cases, which apply Core to a business domain, are not part of this specification: they live in `reference/` and follow their own standard.
 
 ### How to read this document
 
@@ -34,7 +34,7 @@ Normative.
 
 ### Requirement language
 
-The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. A requirement identifier is an area and a number: DEF (Factory Definition), VAL (validation), OPS (Factory Operations), BIZ (Business Output), UC (use cases), VER (versioning), CONF (conformance).
+The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. A requirement identifier is an area and a number: DEF (Factory Definition), VAL (validation), OPS (Factory Operations), BIZ (Business Output), VER (versioning), CONF (conformance).
 
 ### Formatting conventions
 
@@ -44,11 +44,11 @@ The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. A requirement 
 
 | Term | Meaning |
 | --- | --- |
-| AI Factory Core | The architecture that all AI Factories are defined with: the Factory Definition, Factory Operations and Factory Business Output models, the definition format, and the conformance framework. This specification. |
-| AI Factory | A production system defined with Core: a Factory with its Lines, Stages, Skills and Artifacts, for example GTM, Media, Marketing, Web or Software. |
-| Reference Factory | An AI Factory in this repository that applies Core to a business domain, to show that Core applies. It is evidence for Core and not part of Core. |
+| AI Factory Core | The project and the architecture that every AI Factory is defined with: the three models, the definition format and the conformance framework. |
+| Core Specification | This document. It is the normative part of AI Factory Core. |
+| AI Factory | A production system defined with Core, for example GTM, Media, Marketing, Web or Software. |
+| Factory definition | What an implementer writes to define an AI Factory: a Factory with its Lines, Stages, Skills and Artifacts. Each file is a definition. |
 | Engine | Software and people that execute AI Factories under the Operations contract. Also called an implementation. Core does not include one. |
-| Definition | A Factory, Line, Stage, Skill or Artifact type, described in a file. |
 | Run | The operational record of one execution of a versioned Line. An Operations record, not a definition. |
 
 ## 3. Architecture
@@ -66,12 +66,9 @@ Normative.
 | Class | What conforms | Requirements |
 | --- | --- | --- |
 | Definition set | Factories, Skills and Artifacts described as definitions. | §5 and §6 |
-| Reference Factory | A Factory of this repository, as a complete use case. | §5, §6 and §9 |
 | Engine | An implementation that executes Factories. | §7 |
 
 **CONF-001** A definition set conforms when it satisfies the Factory Definition model (§5) and passes the validation rules (§6) with no exception for any Factory.
-
-**CONF-002** A Reference Factory conforms when it also satisfies the use case requirements (§9).
 
 **CONF-003** An engine conforms when it satisfies the Operations requirements (§7). This repository has no engine and no conformance suite for engines, so no engine is verified here.
 
@@ -111,6 +108,8 @@ The model has five entities: Factory, Line, Stage, Skill and Artifact. Runs, att
 
 **DEF-003** Every definition MUST have a semantic `version`.
 
+**DEF-005** An Artifact type MAY be used by any Stage, Line or Factory. A consumer MAY reuse an Artifact instance only as OPS-009 allows.
+
 ### Stage
 
 One file per Stage.
@@ -145,6 +144,15 @@ acceptance:
 | `execution.mode` | yes | `exploratory`, `adaptive`, `guided` or `deterministic`. |
 | `execution.executor` | no | `logic`, `agent` or `human`. |
 | `acceptance` | yes | Mapping of criterion id to one sentence. At least one entry. |
+
+Execution modes:
+
+| Mode | Use |
+| --- | --- |
+| `exploratory` | Discover a production method or resolve an open problem. |
+| `adaptive` | Select methods for a defined transformation. |
+| `guided` | Follow a structured process. |
+| `deterministic` | Run a known transformation with code or an API. |
 
 **DEF-010** A Stage MUST have the required fields above, and MUST NOT have any other field. `inputs`, `outputs`, `depends_on` and `when` are not Stage fields. `model`, `fallback`, `verification` and a structured `when` are proposals in [stage-contract.md](stage-contract.md) and are not in the schema.
 
@@ -231,7 +239,7 @@ Test: *if it is replaced, does the accepted output of the Line change?* Yes: Sta
 
 ## 6. Validation rules
 
-Normative. A validator MUST implement every rule and report the error shown. A rule that restates a requirement of §5 or §10 carries that requirement's identifier.
+Normative. A validator MUST implement every rule and report the error shown. A rule that restates a requirement of §5 or §9 carries that requirement's identifier.
 
 | ID | Rule | Error | Verified by |
 | --- | --- | --- | --- |
@@ -253,7 +261,7 @@ Normative. A validator MUST implement every rule and report the error shown. A r
 | VAL-016 | Every Skill and every Artifact is used by a Stage. | `Skill '<id>': not used by any Stage`, `Artifact '<id>': not used by any Stage` | `test_validator_rejects_a_skill_and_an_artifact_no_stage_uses` |
 | DEF-002 | Ids are unique and match their pattern. | `duplicate ID`, `does not match required pattern` | `test_validator_rejects_a_duplicate_id`, `test_validator_rejects_an_id_that_breaks_its_pattern` |
 | DEF-003 | Versions are semantic. | `does not match required pattern` | `test_validator_rejects_an_invalid_version` |
-| VER-002 | `VERSION`, `README.md`, `CHANGELOG.md` and this document agree (§10). | `states a different version`, `newest entry` | `test_validator_rejects_a_version_that_disagrees_across_files` |
+| VER-002 | `VERSION`, `README.md`, `CHANGELOG.md` and this document agree (§9). | `states a different version`, `newest entry` | `test_validator_rejects_a_version_that_disagrees_across_files` |
 
 A repository with no Factory is valid. Every Factory under `reference/factories/` is validated by the same rules, with no exception for a use case.
 
@@ -277,7 +285,7 @@ Normative for engines. [operations.md](operations.md) gives the record formats a
 
 **OPS-008** Stages MUST exchange Artifact instance references and MUST NOT exchange content.
 
-**OPS-009** A consumer MUST accept an instance only when its type, contract version and validation status meet the consumer's requirements. A producer MUST retain provenance and validation status.
+**OPS-009** A consumer MUST accept an instance only when its type, contract version, validation status, freshness and permissions meet the consumer's requirements. A producer MUST retain provenance and validation status.
 
 **OPS-010** An evidence record MUST conform to `spec/schemas/evidence.schema.json`. Evidence that a Stage produces is an Artifact, and evidence that Operations records is an Operations record.
 
@@ -295,22 +303,7 @@ Normative for the rules below, and otherwise informative. [business-output.md](b
 
 **BIZ-003** A production result MUST NOT declare a business outcome achieved. Outcomes enter a later Run as observations.
 
-## 9. Reference Factories and use cases
-
-Normative for this repository. The standard is in [use-cases/README.md](../reference/use-cases/README.md) and the starting point in [use-cases/TEMPLATE.md](../reference/use-cases/TEMPLATE.md).
-
-**UC-001** A Factory MUST be a complete use case: its document, its graph document, its scenarios and its scenario test. An incomplete Factory MUST NOT be added to `reference/factories/`, and candidates are listed in `reference/use-cases/candidates.md`.
-
-**UC-002** A use case document MUST follow the template sections, in order, and open with its own metrics, which are generated from the definitions.
-
-**UC-003** A scenario MUST name Lines, Artifacts and acceptance criteria that exist, and MUST classify itself as `representable`, `runtime-integration` or `outcome-evaluation`. A scenario that needs execution or observations MUST NOT be reported as passed.
-
-**UC-004** The README MUST list every Factory in its use case table.
-
-**UC-005** Metrics in documents MUST be generated by `conformance/report_validation.py` and kept equal to the definitions and the tests. The size of a use case MUST be reported apart from the size of the architecture.
-
-
-## 10. Versioning and releases
+## 9. Versioning and releases
 
 Normative.
 
@@ -318,11 +311,11 @@ Normative.
 
 **VER-002** The version MUST agree across `VERSION`, a line `Version <VERSION>.` near the top of `README.md`, the newest `## <version>` heading of `CHANGELOG.md` and the `Version:` line of this document. The validator rejects a repository where any of them disagree (§6).
 
-**VER-003** A release is a tag `v<VERSION>` on `main` and a GitHub release with the changelog entry as notes. A tag MUST NOT be moved or reused. A mistake is fixed in a new patch version.
+**VER-003** A release is a tag `v<VERSION>` on `main` and a GitHub release with the changelog entry as notes, made only when the validation passes. A tag MUST NOT be moved or reused. A mistake is fixed in a new patch version.
 
 **VER-004** The version is bumped in the same commit as the change that needs it. While the major version is 0, any change MAY be a patch version. From 1.0.0, a change to a requirement is a minor or major version, and documentation and tooling fixes are patch versions.
 
-## 11. Deferred features
+## 10. Deferred features
 
 Informative.
 
@@ -338,6 +331,7 @@ Normative. Every requirement identifier of this document appears here once. The 
 | DEF-002 | Ids match their pattern and are unique. | `test_validator_rejects_a_duplicate_id`, `test_validator_rejects_an_id_that_breaks_its_pattern` |
 | DEF-003 | Every definition has a semantic version. | `test_validator_rejects_an_invalid_version` |
 | DEF-004 | Definitions stay inside the YAML subset. | `test_fixture_validates` |
+| DEF-005 | An Artifact type can be reused. | review |
 | DEF-010 | A Stage has the required fields and no others. | `test_validator_rejects_a_missing_stage_objective`, `test_validator_rejects_removed_stage_fields` |
 | DEF-011 | Acceptance is a mapping of id to sentence. | `test_validator_rejects_an_invalid_acceptance_mapping` |
 | DEF-012 | Outputs are validated against the Artifact contract. | review |
@@ -383,16 +377,10 @@ Normative. Every requirement identifier of this document appears here once. The 
 | BIZ-001 | Business output adds no entity, field or rule. | `test_the_business_output_model_adds_no_entity_field_or_rule` |
 | BIZ-002 | Specified, implemented and observed are told apart. | review |
 | BIZ-003 | A result does not declare an outcome achieved. | review |
-| UC-001 | A Factory is a complete use case. | `test_every_factory_has_its_document_graph_scenarios_and_test` |
-| UC-002 | A use case document follows the template. | `test_every_use_case_document_follows_the_template` |
-| UC-003 | Scenarios are real and honestly classified. | `test_scenario_acceptance_refers_to_real_criteria_of_its_lines`, `test_scenarios_that_need_execution_are_not_classed_as_representable` |
-| UC-004 | Every Factory is in the README table. | `test_every_factory_is_listed_in_the_readme_use_case_table` |
-| UC-005 | Metrics are generated and use case size is apart. | `test_generated_blocks_equal_the_computed_ones`, `test_use_case_metrics_are_not_presented_as_architecture_metrics` |
 | VER-001 | One version for everything. | `test_validator_rejects_a_version_that_disagrees_across_files` |
 | VER-002 | The version agrees across files. | `test_validator_rejects_a_version_that_disagrees_across_files` |
 | VER-003 | Tags are not moved or reused. | review |
 | VER-004 | The version is bumped with the change. | review |
 | CONF-001 | A definition set conforms by passing the model and the rules. | `test_the_repository_validates` |
-| CONF-002 | A Reference Factory conforms by the use case rules. | `test_every_factory_has_its_document_graph_scenarios_and_test` |
 | CONF-003 | An engine conforms by the Operations requirements. | implementation |
 | CONF-004 | Results are reported by level, and unexecuted levels are not passed. | `test_executed_results_match_the_defined_tests_and_passed` |

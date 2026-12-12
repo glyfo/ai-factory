@@ -64,12 +64,9 @@ def table_rows(text: str, heading: str) -> int:
 
 def architecture_metrics() -> list[tuple[str, int, str]]:
     specification = (ROOT / "spec/specification.md").read_text(encoding="utf-8")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    invariants = readme.split("## Factory Specification invariants", 1)[1].split("The [AI Factory", 1)[0]
     fixture = ROOT / "conformance/tests/fixtures/example"
     return [
         ("Core entities", table_rows(specification, "### Entities"), "spec/specification.md, Entities"),
-        ("Factory invariants", len(re.findall(r"^\d+\. ", invariants, re.M)), "README.md"),
         ("Validator rules", table_rows(specification, "## 6. Validation rules"), "spec/specification.md section 6"),
         ("Validation levels", table_rows(specification, "Their names and order are the same in every document."), "spec/specification.md, Validation levels"),
         ("Definition schemas", len(list((ROOT / "spec" / "schemas").glob("*.schema.json"))), "spec/schemas/"),

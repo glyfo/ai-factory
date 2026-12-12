@@ -34,10 +34,20 @@ RULES = {
     "Every output MUST be validated against its Artifact contract": ("spec/specification.md",),
     "A Stage runs after the Stage that produces each of its input Artifacts": ("spec/specification.md",),
     "Only Operations decides whether a Run or a Stage execution continues": ("spec/specification.md",),
+    "A Line MUST NOT declare edges": ("spec/specification.md",),
     "Five kinds of validation are kept apart": ("spec/specification.md",),
     "| Each Stage input has exactly one provider.": ("spec/specification.md",),
     "| Every Skill and every Artifact is used by a Stage.": ("spec/specification.md",),
 }
+
+# Rewordings of requirements that the specification owns. They must not appear in any other document.
+RESTATEMENTS = (
+    "cannot receive and produce",
+    "never share an id",
+    "Operations alone decides",
+    "never decides, and never advances",
+    "Only Operations decides whether a Run continues",
+)
 
 STATUS_DOCUMENTS = (
     "spec/models.md", "spec/operations.md", "spec/stage-contract.md", "spec/observability.md", "spec/business-output.md",
@@ -75,6 +85,13 @@ class DocumentationConsistencyTests(unittest.TestCase):
                 self.assertTrue(any(name.startswith(prefix) for prefix in allowed), f"'{sentence}' is restated in {name}")
             self.assertTrue(found, f"'{sentence}' is in no document")
 
+    def test_reworded_requirements_are_not_restated_outside_the_specification(self) -> None:
+        for phrase in RESTATEMENTS:
+            for name in documents():
+                if name in ("CHANGELOG.md",):
+                    continue
+                self.assertNotIn(phrase, read(name), f"{name} restates a requirement: '{phrase}'")
+
     def test_validation_levels_are_named_the_same_way_everywhere(self) -> None:
         old_names = (re.compile(r"Scenario validation"), re.compile(r"(?<![Bb]usiness )(?<![\w-])Outcome evaluation(?! needs)"))
         historical = ("CHANGELOG.md",)
@@ -99,7 +116,6 @@ class DocumentationConsistencyTests(unittest.TestCase):
         metrics = {name: value for name, value, _ in REPORT.architecture_metrics()}
         self.assertEqual(metrics["Core entities"], 5)
         self.assertEqual(metrics["Validation levels"], len(REPORT.LEVELS))
-        self.assertEqual(metrics["Factory invariants"], 14)
         specification = read("spec/specification.md")
         rules = specification.split("## 6. Validation rules", 1)[1].split("## 7.", 1)[0]
         # A rule that restates a DEF or VER requirement carries that identifier, so count every row of the table.
@@ -108,7 +124,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
 
     def test_the_documentation_map_points_to_existing_documents(self) -> None:
         readme = read("README.md")
-        table = readme.split("### Documentation map", 1)[1].split("## AI Factory Definition", 1)[0]
+        table = readme.split("## Documentation map", 1)[1].split("\n## ", 1)[0]
         links = re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", table)
         self.assertGreaterEqual(len(links), 8)
         for link in links:
@@ -177,7 +193,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
         self.assertIn("## Naming", read("spec/models.md"))
         for name in documents():
             self.assertIsNone(re.search(r"AI Factory Core (is|provides|includes) an? (engine|runtime)", read(name)), name)
-        for term in ("AI Factory Core", "AI Factory", "Reference Factory", "Engine", "Definition", "Run"):
+        for term in ("AI Factory Core", "Core Specification", "AI Factory", "Factory definition", "Engine", "Run"):
             self.assertIn(f"| {term} |", read("spec/specification.md"))
         self.assertIn("specification.md#terms", read("spec/models.md"))
 
@@ -201,12 +217,13 @@ class DocumentationConsistencyTests(unittest.TestCase):
             for name in re.findall(r"`(test_\w+)`", verified):
                 self.assertIn(f"def {name}(", sources, f"{rule} names a test that does not exist: {name}")
 
-    def test_the_three_models_and_three_areas_are_in_one_place_each(self) -> None:
+    def test_the_three_models_and_the_three_directories_are_in_one_place_each(self) -> None:
         core = read("spec/models.md")
         for model in ("Factory Definition", "Factory Operations", "Factory Business Output"):
             self.assertIn(f"| {model} |", core)
-        for area in ("Architecture specification", "Conformance framework", "Reference use cases"):
-            self.assertIn(f"| {area} |", read("README.md"))
+        layout = read("README.md").split("## Repository layout", 1)[1].split("## Check the repository", 1)[0]
+        for area in ("spec/", "conformance/", "reference/"):
+            self.assertIn(f"├── {area}", layout.replace("└── ", "├── "))
 
     def test_no_documented_web_factory_count_disagrees_with_the_definitions(self) -> None:
         web = factory_definitions("web")

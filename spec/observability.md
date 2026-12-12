@@ -1,6 +1,6 @@
 # Observability
 
-Status: draft, version 1. This reference defines what Factory Operations records so people can understand what happened in a Run, validate it, and improve a definition. It adds no entity to AI Factory Definition. It does not define a collector, storage layout, or visualization tool.
+Status: draft, version 1. This reference defines what Factory Operations records so people can understand what happened in a Run, validate it, and improve a definition. It adds no entity to the Factory Definition model. It does not define a collector, storage layout, or visualization tool.
 
 ## Purpose
 
@@ -112,5 +112,5 @@ The OpenTelemetry GenAI semantic conventions are in Development status. A runtim
 ## Boundaries
 
 - The definition never contains Run, Attempt, or feedback records.
-- Observability does not decide. Only Operations decides whether a Run continues, retries, completes, or fails.
+- Observability does not decide. The decision belongs to Operations, as the Operations requirements in [the specification](specification.md#7-factory-operations-contract) say.
 - Provider-specific tracing stays in the implementation, not in the definition.
