@@ -16,7 +16,7 @@ Candidates are documented here and are not in `reference/factories/`, because an
 
 ## GTM
 
-GTM looks representable with the current specification, and more demanding than Media on per-element production because offers, segments, campaigns and emails are all collections. It also reverses the direction the Marketing candidate assumed: the Web Factory consumes company inputs (`business-strategy`, `brand-profile`, `capability-profile`) that no Line produces today, and GTM would produce them. Two decisions are open before formalizing: where the `market-intelligence` and `positioning-definition` Lines live, and how to change the brand contract the Web Factory consumes. Nothing has been formalized.
+GTM looks representable with the current specification, and more demanding than Media on per-element production because offers, segments, campaigns and emails are all collections. It also reverses the direction the Marketing candidate assumed: the Web Factory consumes company inputs (`business-strategy`, `brand-profile`, `capability-profile`) that no Line produces today, and GTM would produce them. Two decisions are open before formalizing: where the `market-intelligence` and `positioning-definition` Lines live, and how to change the brand contract the Web Factory consumes. Nothing has been formalized. The [stage 0 analysis](gtm-stage-0.md) records the baseline, the status of the earlier evaluation and both decisions.
 
 ## Why Media and Software next
 
