@@ -1,0 +1,20 @@
+id: brand.approve
+version: 1.0.0
+objective: Record the business approval of a brand platform and of the identity that follows from it.
+
+input_artifacts:
+  - brand-platform-draft
+  - brand-profile-draft
+
+output_artifacts:
+  - brand-platform
+  - brand-profile
+
+execution:
+  mode: guided
+  executor: human
+
+acceptance:
+  decision-recorded: The decision and the approving business role are recorded.
+  beliefs-decided: The purpose and the values are confirmed, changed or rejected by the approver.
+  brand-adopted: The approved platform and profile are the ones the business adopts, with any change the approver requested.

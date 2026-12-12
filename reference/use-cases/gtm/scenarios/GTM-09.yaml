@@ -1,0 +1,32 @@
+id: GTM-09
+title: Hand the approved brand to another Factory
+validation: representable
+expected: The brand-profile that this Factory produces is an input that the Web Factory consumes. Only the identifiers are checked.
+
+lines:
+  - brand-development
+  - presence-development
+
+input_artifacts:
+  - positioning-statement
+  - business-model
+  - business-strategy
+  - capability-profile
+
+output_artifacts:
+  - brand-platform
+  - brand-profile
+  - release-candidate
+  - claim-register
+
+acceptance:
+  - brand.approve.decision-recorded
+  - claims.register.unsupported-not-asserted
+  - presence.plan.evidence-gaps-listed
+
+operations:
+  - Operations supplies the accepted brand-profile as the input of the Web Run.
+  - Sharing an Artifact id does not schedule or connect the two Runs.
+
+rules:
+  - Artifacts flow between Factories by id, and no definition connects the Factories.

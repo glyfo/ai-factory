@@ -1,0 +1,27 @@
+id: GTM-08
+title: Reject a brand platform that proposes beliefs the owner does not hold
+validation: representable
+expected: The approval does not issue the brand platform until the owner has decided the purpose and the values, and a rejection leads to a revised proposal.
+
+lines:
+  - brand-development
+
+input_artifacts:
+  - positioning-statement
+  - business-model
+  - business-strategy
+
+output_artifacts:
+  - brand-platform
+  - brand-profile
+
+acceptance:
+  - brand.platform.define.beliefs-marked
+  - brand.approve.beliefs-decided
+  - brand.approve.brand-adopted
+
+operations:
+  - Operations creates a new Run of the Line when the approval is rejected.
+
+rules:
+  - Purpose and values are beliefs of the business, so they are proposed and never issued without a decision.

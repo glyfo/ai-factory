@@ -265,7 +265,8 @@ class DefinitionValidationTests(unittest.TestCase):
         self.assertIn("owner: gtm (the Factory that produces it)", produced.stdout)
         self.assertIn("produced by: gtm positioning.approve", produced.stdout)
         self.assertIn("web presence.plan", produced.stdout)
-        self.assertIn("owner: web (the only Factory that consumes it)", report("brand-profile").stdout)
+        self.assertIn("owner: gtm (the only Factory that consumes it)", report("market-signal").stdout)
+        self.assertIn("owner: gtm (the Factory that produces it)", report("brand-profile").stdout)
         self.assertIn("owner: business (the Factory that produces it)", report("business-strategy").stdout)
         self.assertEqual(report("no-such-artifact").returncode, 1)
 

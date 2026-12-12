@@ -1,0 +1,6 @@
+id: brand.identity
+version: 1.0.0
+description: Propose the colors, typography and editorial tone of a brand from its brand platform.
+implementation:
+  type: instructional
+  entrypoint: SKILL.md

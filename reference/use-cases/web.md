@@ -70,7 +70,7 @@ The strategic digital assets the Factory supports, and where each one is produce
 
 | Strategic digital asset | Artifact | Line |
 | --- | --- | --- |
-| Corporate identity and positioning | `positioning-statement` (from the GTM Factory), `brand-profile` | `presence-development`, `presence-evolution` apply them |
+| Corporate identity and positioning | `positioning-statement` (from the GTM Factory), `brand-profile` (from the GTM Factory) | `presence-development`, `presence-evolution` apply them |
 | Product and service representations | `presence-plan`, `presence-content` | `presence-development`, `presence-evolution` |
 | Solution and industry pages | `presence-plan`, `presence-content` | `presence-development`, `presence-evolution` |
 | Blog and editorial content | `knowledge-asset` | `knowledge-production` |

@@ -1,0 +1,23 @@
+id: brand.platform.define
+version: 1.0.0
+objective: Propose the strategy of a brand from the approved market position and the business model.
+
+input_artifacts:
+  - positioning-statement
+  - business-model
+  - business-strategy
+
+output_artifacts:
+  - brand-platform-draft
+
+execution:
+  mode: adaptive
+
+skills:
+  - brand.platform
+
+acceptance:
+  position-followed: The platform follows the approved position, and its audience and differentiator are the ones of the position.
+  difference-proven: Every differentiator lists the proof it needs.
+  beliefs-marked: Purpose and values are marked as proposals for the owner, and what is not known is listed as an unknown.
+  strategy-not-production: The platform holds principles and a brief for the identity, and no logo, tagline or sample of copy.

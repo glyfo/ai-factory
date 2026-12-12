@@ -1,0 +1,28 @@
+id: GTM-07
+title: Develop the brand from the approved position
+validation: representable
+expected: The brand platform and the brand profile are produced from the approved position and the business model, and become effective only through a recorded human decision.
+
+lines:
+  - brand-development
+
+input_artifacts:
+  - positioning-statement
+  - business-model
+  - business-strategy
+
+output_artifacts:
+  - brand-platform
+  - brand-profile
+
+acceptance:
+  - brand.platform.define.position-followed
+  - brand.platform.define.difference-proven
+  - brand.identity.design.brief-followed
+  - brand.approve.decision-recorded
+
+operations:
+  - Operations supplies the accepted positioning-statement as the input of the Run.
+
+rules:
+  - The brand starts from the approved position and never from a guess.

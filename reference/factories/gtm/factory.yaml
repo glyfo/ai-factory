@@ -1,10 +1,13 @@
 id: gtm
 name: GTM Factory
-version: 0.2.0
-purpose: Establish how a business positions itself in its market: understand the market from observed signals and define an approved market position that other Factories take as their starting point. Initial scope, more Lines will follow.
+version: 0.3.0
+purpose: Establish how a business positions itself in its market: understand the market from observed signals and define an approved market position and an approved brand that other Factories take as their starting point. More Lines will follow.
 outputs:
   - market-opportunity-report
   - positioning-statement
+  - brand-platform
+  - brand-profile
 lines:
   - market-intelligence
   - positioning-definition
+  - brand-development

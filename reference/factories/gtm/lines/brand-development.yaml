@@ -1,0 +1,16 @@
+id: brand-development
+version: 1.0.0
+
+input_artifacts:
+  - positioning-statement
+  - business-model
+  - business-strategy
+
+output_artifacts:
+  - brand-platform
+  - brand-profile
+
+stages:
+  - brand.platform.define
+  - brand.identity.design
+  - brand.approve

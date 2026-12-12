@@ -1,0 +1,3 @@
+# Brand platform
+
+Start from the approved market position and the business model. State the audience and the insight about it, the competitive frame, the differentiator and the benefits, functional and emotional. Every claim of difference lists its proof. Then state the purpose, the values, the personality and the voice principles, and write the essence in one line. Purpose and values are beliefs of the business: propose them from the strategy and mark them as proposals, never as facts. Record what is not known as an unknown. Write principles of voice, not samples of copy, and end with a brief for the identity.

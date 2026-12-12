@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.14
+
+The GTM Factory defines the brand. No Core requirement or validation rule changed, and the validator reports the same errors as in 0.7.13.
+
+### Added
+
+- **Line `brand-development`** in the GTM Factory (`gtm` 0.3.0): three Stages (`brand.platform.define`, `brand.identity.design`, `brand.approve`), the Skills `brand.platform` and `brand.identity` (group `gtm`), the Artifacts `brand-platform`, `brand-platform-draft` and `brand-profile-draft`, and the scenarios GTM-07 to GTM-09. The platform holds purpose, audience, insight, competitive frame, positioning, differentiator, benefits, proof, values, personality, voice principles, essence and a brief for the identity. Purpose and values are proposed and decided by the owner.
+- `reference/use-cases/brand-research.md`: the research behind the contract, with how far each source was checked. Only the Golden Circle page was read. The rest came from search results and secondary summaries, and nothing was found for Wolff Olins.
+
+### Changed
+
+- `brand-profile` keeps its contract and now has a producer, `brand.approve`. Its owner is the GTM Factory, and the Web Factory consumes it.
+- `gtm.md`, the graph, the reference table and the list of candidate use cases describe the brand as defined.
+
 ## 0.7.13
 
 The Business Factory is created, and Core tests no longer name any Factory. No Core requirement or validation rule changed, and the validator reports the same errors as in 0.7.12.

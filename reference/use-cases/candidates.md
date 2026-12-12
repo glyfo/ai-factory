@@ -14,7 +14,7 @@ Candidates are documented here and are not in `reference/factories/`, because an
 
 ## Business and GTM
 
-The Business Factory exists: see [business.md](business.md). The GTM Factory exists with its initial scope: see [gtm.md](gtm.md). What the GTM Factory does not define yet (the brand, the offers, the commercial model, the commercial assets and the learning from results) is not listed as a candidate until its definitions can be written.
+The Business Factory exists: see [business.md](business.md). The GTM Factory exists with its initial scope: see [gtm.md](gtm.md). What the GTM Factory does not define yet (the offers, the commercial model, the commercial assets and the learning from results) is not listed as a candidate until its definitions can be written.
 
 ## Why this order
 

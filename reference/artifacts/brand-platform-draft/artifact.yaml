@@ -1,0 +1,34 @@
+id: brand-platform-draft
+version: 1.0.0
+description: A proposed brand platform: the strategy of a brand in words and principles, with what is not known stated.
+format: json
+contract:
+  required_fields:
+    - purpose
+    - audience
+    - insight
+    - competitive_frame
+    - positioning
+    - differentiator
+    - benefits
+    - proof_points
+    - values
+    - personality
+    - voice_principles
+    - essence
+    - identity_brief
+    - unknowns
+  entry_fields:
+    benefits:
+      - statement
+      - kind
+    proof_points:
+      - statement
+      - source
+      - status
+    values:
+      - value
+      - meaning
+    unknowns:
+      - element
+      - reason

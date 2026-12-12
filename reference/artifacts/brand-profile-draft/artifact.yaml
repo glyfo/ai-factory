@@ -1,0 +1,10 @@
+id: brand-profile-draft
+version: 1.0.0
+description: A proposed visual and editorial identity that follows from a brand platform, before approval.
+format: json
+contract:
+  required_fields:
+    - colors
+    - typography
+    - tone
+    - rationale

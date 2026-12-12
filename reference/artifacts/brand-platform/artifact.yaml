@@ -1,0 +1,32 @@
+id: brand-platform
+version: 1.0.0
+description: The approved strategy of a brand, in words and principles: why it exists, for whom, how it differs, what it stands for and how it speaks. It guides the identity and every later asset.
+format: json
+contract:
+  required_fields:
+    - purpose
+    - audience
+    - insight
+    - competitive_frame
+    - positioning
+    - differentiator
+    - benefits
+    - proof_points
+    - values
+    - personality
+    - voice_principles
+    - essence
+    - identity_brief
+    - approved_by
+    - version
+  entry_fields:
+    benefits:
+      - statement
+      - kind
+    proof_points:
+      - statement
+      - source
+      - status
+    values:
+      - value
+      - meaning

@@ -1,0 +1,19 @@
+id: brand.identity.design
+version: 1.0.0
+objective: Propose the visual and editorial identity that follows from a proposed brand platform.
+
+input_artifacts:
+  - brand-platform-draft
+
+output_artifacts:
+  - brand-profile-draft
+
+execution:
+  mode: adaptive
+
+skills:
+  - brand.identity
+
+acceptance:
+  brief-followed: The identity follows the identity brief of the platform.
+  choices-justified: Every color, typography and tone choice names the element of the platform that justifies it.
