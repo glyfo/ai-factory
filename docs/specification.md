@@ -1,10 +1,10 @@
-# AI Factory Specification
+# AI Factory Core Specification
 
-Version: 0.7.6
+Version: 0.7.7
 
 Repository: `glyfo/ai-factory`. This is the only specification file. It always describes the version in `VERSION`.
 
-This is the normative description of the definition format. The definition format was introduced in 0.7.1 and has not changed since. Versions 0.7.5 and 0.7.6 changed no schema: 0.7.5 added validator rules (§6) and 0.7.6 consolidated the documentation. `CHANGELOG.md` lists the changes between versions. The repository contains the specification, schemas, a read-only validator, tests and reference use cases. The examples in this document are the conformance fixture in `tests/fixtures/example/`, and a test keeps them equal. The use cases are real Factories in `factories/` (§10).
+This is the normative specification of AI Factory Core. It describes the definition format that every AI Factory uses. The definition format was introduced in 0.7.1 and has not changed since. Versions 0.7.5 and 0.7.6 changed no schema: 0.7.5 added validator rules (§6) and 0.7.6 consolidated the documentation. `CHANGELOG.md` lists the changes between versions. The repository contains the specification, schemas, a read-only validator, tests and reference use cases. The examples in this document are the conformance fixture in `tests/fixtures/example/`, and a test keeps them equal. The use cases are real Factories in `factories/` (§10).
 
 ## 0. Conventions
 

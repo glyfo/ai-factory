@@ -1,12 +1,22 @@
-# AI Factory
+# AI Factory Core
 
-**Transform intelligence into reusable production systems.**
+**The core architecture that every AI Factory is defined with.**
 
-Version 0.7.6. Architecture specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
+Version 0.7.7. AI Factory Core specification: [docs/specification.md](docs/specification.md). The repository has one version, in [`VERSION`](VERSION). Read a released version from its tag, `v` followed by the version; `main` can be ahead of the latest release.
 
-## What AI Factory is
+## What AI Factory Core is
 
-AI Factory is an architecture for defining business-oriented production systems. A **Factory** declares what a business wants produced and why. It is made of **Lines**, which turn input **Artifacts** into output Artifacts through **Stages**, which use reusable **Skills**. Each Stage states what it must produce and when the result is accepted. The architecture describes the production, how its execution must be governed, and what it means for the business. It does not depend on a business domain, model provider, AI model, or execution runtime.
+AI Factory Core is the part that stays the same from one AI Factory to the next. A Factory such as GTM, Media, Marketing, Web or Software is built on Core: it chooses its business purpose and its strategy, and it uses Core's five entities and three models to define its production, its governance and its business meaning. Core defines how any such Factory is specified, how its execution must be governed, and how its business value is described.
+
+| Layer | What it is | Where |
+| --- | --- | --- |
+| AI Factory Core | The architecture: the definition format, the Operations contract, the Business Output Model and the conformance framework. This repository's specification. | `docs/`, `schemas/`, `scripts/`, `tests/` |
+| Reference Factories | Factories that apply Core to a business domain, as evidence for Core. Web is complete. GTM, Media, Software and Marketing are candidates. | `factories/`, `skills/`, `artifacts/`, `docs/use-cases/` |
+| Implementations | Engines that execute Factories under Core's Operations contract. None is in this repository. | Outside |
+
+Core is a specification and not an engine. An engine implements Core's Operations contract, so that any Factory defined with Core can run on it. The terms are fixed in [core-domain.md](docs/core-domain.md#naming).
+
+An AI Factory, in Core's terms, is a production system whose **Factory** declares what a business wants produced and why. It is made of **Lines**, which turn input **Artifacts** into output Artifacts through **Stages**, which use reusable **Skills**. Each Stage states what it must produce and when the result is accepted. The architecture describes the production, how its execution must be governed, and what it means for the business. It does not depend on a business domain, model provider, AI model, or execution runtime.
 
 | Entity | In one line |
 | --- | --- |
@@ -16,9 +26,9 @@ AI Factory is an architecture for defining business-oriented production systems.
 | Skill | A reusable technique, written as instructions. |
 | Artifact | Any production result, with a contract. |
 
-**What it is not.** This repository is a reference specification, not a runtime. It contains no orchestration, model adapters, executables, storage or provider configuration. A definition says what must be produced and accepted, and a separate implementation decides how. The validator only checks that definitions are consistent.
+**What Core is not.** This repository is a reference specification, not a runtime or an engine. It contains no orchestration, model adapters, executables, storage or provider configuration. A definition says what must be produced and accepted, and a separate implementation decides how. The validator only checks that definitions are consistent.
 
-**What it contains.** The specification and its schemas, a conformance framework that checks them, reference use cases that apply the architecture to a business domain, and the evidence used to evolve it. The [use cases](#use-cases) are complete Factories.
+**What it contains.** The Core specification and its schemas, a conformance framework that checks them, reference Factories that apply Core to a business domain, and the evidence used to evolve it. The [use cases](#use-cases) are complete Factories.
 
 ## Repository layout
 

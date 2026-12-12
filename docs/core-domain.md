@@ -1,10 +1,21 @@
-# Architecture models and Factory Definition reference
+# AI Factory Core: architecture models and Factory Definition reference
 
 Status: explanatory. The normative description of the definition format is [the specification](specification.md). This document explains the architecture around it and the boundaries between its parts.
 
+## Naming
+
+| Term | Meaning |
+| --- | --- |
+| AI Factory Core | The architecture that all AI Factories are defined with: the Factory Definition, Factory Operations and Factory Business Output models, the definition format, and the conformance framework. This repository's specification. |
+| AI Factory | A production system defined with Core. It is a Factory with its Lines, Stages, Skills and Artifacts, for example GTM, Media, Marketing, Web or Software. |
+| Reference Factory | An AI Factory in this repository that applies Core to a business domain, to show that Core applies. It is evidence for Core, not part of Core. |
+| Engine, or implementation | Software and people that execute AI Factories under Core's Operations contract. Core does not include one. |
+
+Core is the common part and an AI Factory is the specific part. A rule belongs in Core when every AI Factory needs it, whatever its domain. A concept that belongs to one domain, such as a page, a campaign or a brand, is an Artifact contract of that Factory, and never a Core entity. A strategy such as a go-to-market or a business strategy is something a Factory produces, as Artifacts, and Core has no strategy concept.
+
 ## Architectural models
 
-AI Factory has three architectural models. Each has one responsibility and one authoritative document. The models describe different things, so none of them contains another.
+AI Factory Core has three architectural models. Each has one responsibility and one authoritative document. The models describe different things, so none of them contains another.
 
 | Model | Responsibility | Authoritative document | Status |
 | --- | --- | --- | --- |

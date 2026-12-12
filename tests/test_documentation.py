@@ -164,6 +164,16 @@ class DocumentationConsistencyTests(unittest.TestCase):
             title = heading.split(". ", 1)[1].lower()
             self.assertIn(title.split(",")[0].split(" and ")[0].lower()[:12], standard.lower(), heading)
 
+    def test_the_repository_is_named_ai_factory_core_and_is_not_called_an_engine(self) -> None:
+        self.assertTrue(read("README.md").startswith("# AI Factory Core\n"))
+        self.assertTrue(read("docs/specification.md").startswith("# AI Factory Core Specification\n"))
+        self.assertTrue(read("docs/core-domain.md").startswith("# AI Factory Core: "))
+        self.assertIn("## Naming", read("docs/core-domain.md"))
+        for name in documents():
+            self.assertIsNone(re.search(r"AI Factory Core (is|provides|includes) an? (engine|runtime)", read(name)), name)
+        for term in ("AI Factory Core", "AI Factory", "Reference Factory", "Engine, or implementation"):
+            self.assertIn(f"| {term} |", read("docs/core-domain.md"))
+
     def test_the_three_models_and_four_areas_are_in_one_place_each(self) -> None:
         core = read("docs/core-domain.md")
         for model in ("Factory Definition", "Factory Operations", "Factory Business Output"):

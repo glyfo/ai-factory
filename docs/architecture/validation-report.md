@@ -51,7 +51,7 @@ The number of tests defined in each file, counted from the source.
 | Scenario representability | 13 | `tests/use_cases/test_web_scenarios.py` |
 | Runtime integration | 0 | none in this repository |
 | Business outcome evaluation | 0 | none in this repository |
-| Consistency checks (not a validation level) | 16 | `tests/test_documentation.py` |
+| Consistency checks (not a validation level) | 17 | `tests/test_documentation.py` |
 <!-- /generated:tests -->
 
 ## Executed results

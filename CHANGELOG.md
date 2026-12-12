@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.7
+
+The repository is named AI Factory Core. No schema, definition, Factory or conformance rule changed. A release title cannot change a published tag, so the naming lands in a new version.
+
+### Changed
+
+- The README, the specification and the core domain reference are titled AI Factory Core. A naming section in `docs/core-domain.md` fixes the terms: AI Factory Core, AI Factory, Reference Factory and engine.
+- The README separates Core, the reference Factories built on it and the implementations that execute them.
+
+### Added
+
+- `docs/architecture/evaluation-gtm-factory.md`: an evaluation of a Go-to-Market Factory as a candidate use case. It adds no definition. GTM becomes the first candidate in `docs/use-cases/candidates.md`.
+
 ## 0.7.6
 
 Consolidation of the architectural boundaries before 0.8.0. No schema, definition, Factory or conformance rule changed.
