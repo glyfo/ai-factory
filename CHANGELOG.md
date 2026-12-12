@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.7.18
+
+The Operations records have schemas, and three gaps that a first implementation found are settled. No validation rule and no Factory definition changed, and every instance and package written against 0.7.17 is still valid.
+
+### Added
+
+- **Schemas for the Operations records**: `run`, `stage-execution` and `attempt` in `spec/schemas/`, from the minimum content of the observability reference. A Run carries the Factory and Line with their versions, the inputs, the start and the end, an optional cost and a `definition_digest`, the SHA-256 of the definitions it started with, so that a change of a definition during a Run can be detected. An Attempt carries its executor entries (a `confidence` only for an agent and a `role` for a person), the verdict of each criterion with its source, the instances it read and produced, and its cost and tokens. OPS-013 requires them, and requires that a cost, a token count or a time that is not known is absent and never zero.
+- **DEF-017**: a Stage that does not declare its executor has `logic` when its mode is `deterministic` and `agent` otherwise.
+- **OPS-014**: a human gate produces its output through its decision, supplied by the person or carried forward from the approved input, and the output meets its contract like any other.
+- **OPS-015**: when acceptance refuses an input, the Attempt is still recorded, with the outcome `failed` and an executor entry of `logic` with the result `refused`.
+- `test_records.py`: valid and invalid Run, Stage execution and Attempt records, with the cases that the schemas must reject.
+
+### Changed
+
+- The examples of `operations.md` cover the five record types, and a test validates each against its schema.
+- The schema subset of the validator accepts the keywords that the new schemas use.
+
+### Found by an implementation
+
+These came from running a Line on a first implementation, with a Factory that has no business domain. They are the reason the schemas were not published before it ran: an Attempt is written once and never replaced, and a Stage that must run again is derived from a changed input and does not need a `blocked` or `superseded` state.
+
 ## 0.7.17
 
 AI Factory Core holds no implementation of the package format. No requirement, schema, validation rule or Factory definition changed.
