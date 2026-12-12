@@ -29,12 +29,13 @@ line: document-to-package
 line_version: 1.0.0
 status: running
 wait_reason: plan_approval
+definition_digest: 0000000000000000000000000000000000000000000000000000000000000000
 inputs:
   - brief-001
 started_at: 2026-12-03T11:00:00Z
 ```
 
-`inputs` lists the Artifact instances the Run started with. `started_at` and `ended_at` are timestamps. `cost` is optional, and a cost that is not known is absent and never zero. The record follows `spec/schemas/run.schema.json` (OPS-013).
+`definition_digest` is the SHA-256 of the definitions the Run started with, so that a change of a definition during the Run can be detected (OPS-006). `inputs` lists the Artifact instances the Run started with. `started_at` and `ended_at` are timestamps. `cost` is optional, and a cost that is not known is absent and never zero. The record follows `spec/schemas/run.schema.json` (OPS-013).
 
 `wait_reason` is optional. Its value is an approval reason such as `plan_approval` or `release_approval`, or `human_review`, when the Run needs a person before it can continue. A waiting Run remains `running`. `done` and `failed` are the only terminal Run states.
 

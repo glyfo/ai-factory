@@ -15,7 +15,7 @@ def schema(name: str) -> dict:
 
 RUN = {
     "id": "run-1", "factory": "example", "factory_version": "1.0.0", "line": "document-to-package", "line_version": "1.0.0",
-    "status": "running", "wait_reason": "plan_approval", "inputs": ["brief-1"], "started_at": "2026-12-03T11:00:00Z",
+    "status": "running", "wait_reason": "plan_approval", "definition_digest": "a" * 64, "inputs": ["brief-1"], "started_at": "2026-12-03T11:00:00Z",
 }
 STAGE = {"run": "run-1", "stage": "plan.design", "stage_version": "1.0.0", "status": "running", "attempts": 1}
 ATTEMPT = {
@@ -59,6 +59,7 @@ class RecordSchemaTests(unittest.TestCase):
                 changed(RUN, ["status"], "awaiting_approval"),
                 changed(RUN, ["started_at"], "yesterday"),
                 changed(RUN, ["line_version"], "1"),
+                changed(RUN, ["definition_digest"], "abc"),
                 changed(RUN, ["inputs"], remove=True),
                 changed(RUN, ["wait_reason"], ""),
                 changed(RUN, ["cost"], {"amount": -1, "currency": "USD"}),
