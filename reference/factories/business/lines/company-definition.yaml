@@ -1,7 +1,6 @@
 id: company-definition
 version: 1.0.0
 name: Company definition
-description: Define a company from an incomplete brief, with its assumptions and open questions, until its owner confirms it.
 
 input_artifacts:
   - company-brief

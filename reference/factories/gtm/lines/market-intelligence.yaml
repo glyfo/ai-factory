@@ -1,7 +1,6 @@
 id: market-intelligence
 version: 1.0.0
 name: Market intelligence
-description: Turn market observations into findings and opportunities, with the evidence behind each.
 
 input_artifacts:
   - business-strategy

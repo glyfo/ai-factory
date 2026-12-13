@@ -1,7 +1,6 @@
 id: presence-publication
 version: 1.0.0
 name: Presence publication
-description: Approve, publish, verify and record the release of a presence candidate.
 
 input_artifacts:
   - release-candidate
