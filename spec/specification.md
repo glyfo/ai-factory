@@ -171,6 +171,7 @@ One file per Line.
 id: document-to-package
 version: 1.0.0
 name: Document to package
+description: Turn a source document into a reviewed package.
 
 input_artifacts:
   - source-document
@@ -186,7 +187,7 @@ stages:
   - package.build
 ```
 
-**DEF-020** A Line MUST declare a `name`, `input_artifacts`, `output_artifacts` and `stages`. It declares what it receives, what it delivers and which Stages take part.
+**DEF-020** A Line MUST declare a `name`, a `description`, `input_artifacts`, `output_artifacts` and `stages`. It declares what it receives, what it delivers and which Stages take part, and the description says in one sentence what it is for.
 
 **DEF-021** A Line MUST NOT declare edges. A Stage runs after the Stage that produces each of its input Artifacts. Order and parallelism follow from the Artifacts. If a Stage must run after another without consuming anything from it, an Artifact is missing.
 

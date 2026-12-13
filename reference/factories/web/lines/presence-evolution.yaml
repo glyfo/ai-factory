@@ -1,6 +1,7 @@
 id: presence-evolution
 version: 1.0.0
 name: Presence evolution
+description: Plan, apply, check, test and review a change to a published presence.
 
 input_artifacts:
   - change-request

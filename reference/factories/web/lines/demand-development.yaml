@@ -1,6 +1,7 @@
 id: demand-development
 version: 1.0.0
 name: Demand development
+description: Segment the demand for a business and plan how to develop it, with a review of the plan.
 
 input_artifacts:
   - market-opportunity-report

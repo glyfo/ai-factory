@@ -165,6 +165,8 @@ class DefinitionValidationTests(unittest.TestCase):
         for path, line in cases:
             errors = self.mutate(path, line, "")
             self.assertTrue(any("missing required field 'name'" in error for error in errors), (path, errors))
+        errors = self.mutate(LINE, "description: Turn a source document into a reviewed package.\n", "")
+        self.assertTrue(any("missing required field 'description'" in error for error in errors), errors)
         errors = self.mutate(f"{STAGES}/plan.review.yaml", "name: Review plan", "name: " + "x" * 81)
         self.assertTrue(any("at most 80" in error for error in errors), errors)
         for path in (ROOT / "conformance/tests/fixtures/example/reference/skills").rglob("skill.yaml"):
