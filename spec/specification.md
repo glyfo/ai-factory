@@ -99,7 +99,7 @@ The model has five entities: Factory, Line, Stage, Skill and Artifact. Runs, att
 
 **DEF-005** An Artifact type MAY be used by any Stage, Line or Factory. A consumer MAY reuse an Artifact instance only as OPS-009 allows.
 
-**DEF-006** A Factory, a Line, a Stage, a Skill and an Artifact type MUST have a `name`, a short title for people of at most 80 characters. A name is for reading and never identifies: every reference uses the id.
+**DEF-006** A Factory, a Line, a Stage, a Skill and an Artifact type MUST have a `name`, a short title for people of at most 80 characters. A name is for reading and never identifies: every reference uses the id. Each of them also has one sentence for people that says what it is for: `purpose` in a Factory, `objective` in a Stage, and `description` in a Line, a Skill and an Artifact type.
 
 ### Stage
 
