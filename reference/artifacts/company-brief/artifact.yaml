@@ -1,5 +1,6 @@
 id: company-brief
 version: 1.0.0
+name: Company brief
 description: An owner's description of a company, as complete as the owner can make it, with the source of each statement.
 format: json
 contract:

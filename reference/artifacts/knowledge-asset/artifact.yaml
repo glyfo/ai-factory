@@ -1,5 +1,6 @@
 id: knowledge-asset
 version: 1.0.0
+name: Knowledge asset
 description: Approved knowledge asset with stable identity, provenance and a review date.
 format: json
 contract:

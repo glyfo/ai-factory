@@ -1,5 +1,6 @@
 id: opportunity.identify
 version: 1.0.0
+name: Identify opportunity
 objective: Identify the opportunities that the market findings create for the business.
 
 input_artifacts:

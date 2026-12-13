@@ -1,5 +1,6 @@
 id: business-approval
 version: 1.0.0
+name: Business approval
 description: Decision of a business role about whether an asset serves its business purpose.
 format: json
 contract:

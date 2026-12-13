@@ -1,5 +1,6 @@
 id: evidence-verification
 version: 1.0.0
+name: Evidence verification
 description: Result of checking each fact against its record.
 format: json
 contract:

@@ -1,5 +1,7 @@
 id: evidence-production
 version: 1.0.0
+name: Evidence production
+description: Turn a record of business activity into an authorized, reviewed and packaged piece of evidence.
 
 input_artifacts:
   - business-activity-record

@@ -1,5 +1,7 @@
 id: document-to-package
 version: 1.0.0
+name: Document to package
+description: Turn a source document into a reviewed package.
 
 input_artifacts:
   - source-document

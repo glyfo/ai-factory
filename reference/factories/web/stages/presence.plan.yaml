@@ -1,5 +1,6 @@
 id: presence.plan
 version: 1.0.0
+name: Plan presence
 objective: Plan the pages, navigation, discoverability and evidence gaps of a digital presence.
 
 input_artifacts:

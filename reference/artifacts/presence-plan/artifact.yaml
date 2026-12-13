@@ -1,5 +1,6 @@
 id: presence-plan
 version: 1.0.0
+name: Presence plan
 description: Structure of a digital presence: pages, navigation, discoverability, interactions and evidence gaps.
 format: json
 contract:

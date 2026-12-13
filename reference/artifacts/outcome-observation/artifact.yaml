@@ -1,5 +1,6 @@
 id: outcome-observation
 version: 1.0.0
+name: Outcome observation
 description: Observed business results for a published release over a period, with their source.
 format: json
 contract:

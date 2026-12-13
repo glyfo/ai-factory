@@ -1,5 +1,6 @@
 id: change.apply
 version: 1.0.0
+name: Apply change
 objective: Apply a change plan to the published digital presence and produce a new build.
 
 input_artifacts:

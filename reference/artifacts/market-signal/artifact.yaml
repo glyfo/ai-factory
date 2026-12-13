@@ -1,5 +1,6 @@
 id: market-signal
 version: 1.0.0
+name: Market signal
 description: One observation from the market, with its source and date.
 format: json
 contract:

@@ -1,5 +1,6 @@
 id: release.approve
 version: 1.0.0
+name: Approve release
 objective: Record the decision to publish a release candidate.
 
 input_artifacts:

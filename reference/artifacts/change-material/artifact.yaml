@@ -1,5 +1,6 @@
 id: change-material
 version: 1.0.0
+name: Change material
 description: Approved material a change needs: updated facts, knowledge assets, evidence assets or positioning, each referenced by identity.
 format: json
 contract:

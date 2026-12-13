@@ -1,5 +1,6 @@
 id: demand.segment
 version: 1.0.0
+name: Segment demand
 objective: Identify the market segments with qualified demand for the business capabilities.
 
 input_artifacts:

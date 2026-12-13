@@ -1,5 +1,6 @@
 id: outcomes.evaluate
 version: 1.0.0
+name: Evaluate outcomes
 objective: Evaluate observed business results of a published release against the business objectives.
 
 input_artifacts:

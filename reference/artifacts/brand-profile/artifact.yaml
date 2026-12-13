@@ -1,5 +1,6 @@
 id: brand-profile
 version: 1.0.0
+name: Brand profile
 description: Approved visual and editorial rules for a brand.
 format: json
 contract:

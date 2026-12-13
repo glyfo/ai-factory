@@ -1,5 +1,6 @@
 id: release.record
 version: 1.0.0
+name: Record release
 objective: Record the published release and what a later change needs as its starting point.
 
 input_artifacts:

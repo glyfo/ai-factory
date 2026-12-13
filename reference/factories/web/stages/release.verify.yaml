@@ -1,5 +1,6 @@
 id: release.verify
 version: 1.0.0
+name: Verify release
 objective: Verify that the published state equals the release candidate.
 
 input_artifacts:

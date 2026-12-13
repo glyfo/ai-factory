@@ -1,5 +1,6 @@
 id: demand-plan-draft
 version: 1.0.0
+name: Demand plan draft
 description: Proposed actions to develop qualified demand, each with a hypothesis, indicators and an observation period.
 format: json
 contract:

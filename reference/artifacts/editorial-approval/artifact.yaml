@@ -1,5 +1,6 @@
 id: editorial-approval
 version: 1.0.0
+name: Editorial approval
 description: Editorial and business decision about publishing a knowledge asset.
 format: json
 contract:

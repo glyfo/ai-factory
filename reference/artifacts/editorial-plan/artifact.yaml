@@ -1,5 +1,6 @@
 id: editorial-plan
 version: 1.0.0
+name: Editorial plan
 description: Thesis, outline, audience, objective and original contribution of a planned knowledge asset.
 format: json
 contract:

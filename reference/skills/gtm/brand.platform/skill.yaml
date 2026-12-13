@@ -1,5 +1,6 @@
 id: brand.platform
 version: 1.0.0
+name: Brand platform
 description: Define the strategy of a brand, from a market position and a business model, as purpose, audience, differentiator, values, personality and voice principles.
 implementation:
   type: instructional

@@ -1,5 +1,6 @@
 id: presence.review
 version: 1.0.0
+name: Review presence
 objective: Record the business decision about whether a build serves the market position.
 
 input_artifacts:

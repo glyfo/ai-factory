@@ -1,5 +1,6 @@
 id: brand-platform
 version: 1.0.0
+name: Brand platform
 description: The approved strategy of a brand, in words and principles: why it exists, for whom, how it differs, what it stands for and how it speaks. It guides the identity and every later asset.
 format: json
 contract:

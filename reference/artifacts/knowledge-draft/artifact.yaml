@@ -1,5 +1,6 @@
 id: knowledge-draft
 version: 1.0.0
+name: Knowledge draft
 description: Written knowledge asset with its source references and claims.
 format: json
 contract:

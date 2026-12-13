@@ -1,5 +1,6 @@
 id: release-candidate
 version: 1.0.0
+name: Release candidate
 description: Verified build proposed for publication, with its approvals and the baseline it came from.
 format: json
 contract:

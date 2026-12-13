@@ -1,5 +1,6 @@
 id: positioning-proposal
 version: 1.0.0
+name: Positioning proposal
 description: Proposed market position: audience, need, differentiators and the proof each one needs.
 format: json
 contract:

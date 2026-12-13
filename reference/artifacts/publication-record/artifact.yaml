@@ -1,5 +1,6 @@
 id: publication-record
 version: 1.0.0
+name: Publication record
 description: Record of one publication: what was published, where, when and how to restore the previous state.
 format: json
 contract:

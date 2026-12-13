@@ -1,5 +1,6 @@
 id: knowledge.package
 version: 1.0.0
+name: Package knowledge
 objective: Package an approved draft as a knowledge asset with identity and provenance.
 
 input_artifacts:

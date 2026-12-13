@@ -1,5 +1,6 @@
 id: evidence-approval
 version: 1.0.0
+name: Evidence approval
 description: Decision about whether a draft represents the activity fairly and may be published.
 format: json
 contract:

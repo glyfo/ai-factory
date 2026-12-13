@@ -1,5 +1,7 @@
 id: positioning-definition
 version: 2.0.0
+name: Positioning definition
+description: Propose a differentiated market position and record the business decision on it.
 
 input_artifacts:
   - business-strategy

@@ -1,5 +1,6 @@
 id: change.plan
 version: 1.0.0
+name: Plan change
 objective: Plan a change to a published digital presence by asset identity.
 
 input_artifacts:

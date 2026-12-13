@@ -1,5 +1,6 @@
 id: change-plan
 version: 1.0.0
+name: Change plan
 description: Planned changes by asset identity, assets that must stay unchanged, and checks to repeat.
 format: json
 contract:

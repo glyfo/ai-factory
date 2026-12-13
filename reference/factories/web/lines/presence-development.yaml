@@ -1,5 +1,7 @@
 id: presence-development
 version: 1.0.0
+name: Presence development
+description: Plan, write, design, build, test and review a presence from the position, the capabilities and the brand.
 
 input_artifacts:
   - positioning-statement

@@ -1,5 +1,6 @@
 id: release.publish
 version: 1.0.0
+name: Publish release
 objective: Publish an approved release candidate to its declared destination.
 
 input_artifacts:

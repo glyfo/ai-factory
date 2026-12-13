@@ -1,5 +1,7 @@
 id: brand-development
 version: 1.0.0
+name: Brand development
+description: Define the brand platform and identity from the approved position and the business model, until the business approves them.
 
 input_artifacts:
   - positioning-statement

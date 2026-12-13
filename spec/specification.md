@@ -1,6 +1,6 @@
 # AI Factory Core Specification
 
-Version: 0.7.18
+Version: 0.7.19
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
@@ -99,6 +99,8 @@ The model has five entities: Factory, Line, Stage, Skill and Artifact. Runs, att
 
 **DEF-005** An Artifact type MAY be used by any Stage, Line or Factory. A consumer MAY reuse an Artifact instance only as OPS-009 allows.
 
+**DEF-006** A Factory, a Line, a Stage, a Skill and an Artifact type MUST have a `name`, a short title for people of at most 80 characters. A name is for reading and never identifies: every reference uses the id.
+
 ### Stage
 
 One file per Stage.
@@ -106,6 +108,7 @@ One file per Stage.
 ```yaml
 id: plan.review
 version: 1.0.0
+name: Review plan
 objective: Record the approval of a plan by a reviewing role.
 
 input_artifacts:
@@ -126,6 +129,7 @@ acceptance:
 | --- | --- | --- |
 | `id` | yes | Production step name. |
 | `version` | yes | Semver. |
+| `name` | yes | A short title for people, at most 80 characters. |
 | `objective` | yes | The transformation, in one sentence. |
 | `input_artifacts` | no | Artifact ids consumed. Omit when none. |
 | `output_artifacts` | yes | Artifact ids produced. At least one. |
@@ -166,6 +170,8 @@ One file per Line.
 ```yaml
 id: document-to-package
 version: 1.0.0
+name: Document to package
+description: Turn a source document into a reviewed package.
 
 input_artifacts:
   - source-document
@@ -181,7 +187,7 @@ stages:
   - package.build
 ```
 
-**DEF-020** A Line MUST declare `input_artifacts`, `output_artifacts` and `stages`. It declares what it receives, what it delivers and which Stages take part.
+**DEF-020** A Line MUST declare a `name`, a `description`, `input_artifacts`, `output_artifacts` and `stages`. It declares what it receives, what it delivers and which Stages take part, and the description says in one sentence what it is for.
 
 **DEF-021** A Line MUST NOT declare edges. A Stage runs after the Stage that produces each of its input Artifacts. Order and parallelism follow from the Artifacts. If a Stage must run after another without consuming anything from it, an Artifact is missing.
 
@@ -207,13 +213,13 @@ Each line lists the providers of the Stage's inputs: Stages first, in Line order
 
 ### Skill
 
-**DEF-040** A Skill MUST have `id`, `version`, `description` and `implementation`, and the implementation MUST have a `type` (`instructional`, `executable` or `hybrid`) and an `entrypoint` file that exists next to `skill.yaml`.
+**DEF-040** A Skill MUST have `id`, `version`, `name`, `description` and `implementation`, and the implementation MUST have a `type` (`instructional`, `executable` or `hybrid`) and an `entrypoint` file that exists next to `skill.yaml`.
 
 **DEF-041** A Skill MUST NOT declare Artifacts or acceptance.
 
 ### Artifact
 
-**DEF-050** An Artifact type MUST have `id`, `version`, `description`, `format` and `contract`.
+**DEF-050** An Artifact type MUST have `id`, `version`, `name`, `description`, `format` and `contract`.
 
 **DEF-051** An Artifact type MUST be valid on its own. It does not need a Stage, a Line or a Factory that uses it, and it is validated without any of them.
 

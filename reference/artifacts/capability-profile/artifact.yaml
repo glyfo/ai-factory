@@ -1,5 +1,6 @@
 id: capability-profile
 version: 2.0.0
+name: Capability profile
 description: Authoritative facts about what a company is able to do, stated in business terms and separate from what it offers.
 format: json
 contract:

@@ -1,5 +1,6 @@
 id: presence.assess
 version: 1.0.0
+name: Assess presence
 objective: Assess the integrity, freshness, consistency and claims of a published digital presence.
 
 input_artifacts:

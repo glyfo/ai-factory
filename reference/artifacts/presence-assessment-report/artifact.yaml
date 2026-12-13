@@ -1,5 +1,6 @@
 id: presence-assessment-report
 version: 1.0.0
+name: Presence assessment report
 description: Findings about integrity, freshness, consistency, claims and duplication across a digital presence.
 format: json
 contract:

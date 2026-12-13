@@ -1,5 +1,6 @@
 id: presence.design
 version: 1.0.0
+name: Design presence
 objective: Define the visual rules of a digital presence from its plan and brand profile.
 
 input_artifacts:

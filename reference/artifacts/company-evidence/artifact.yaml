@@ -1,5 +1,6 @@
 id: company-evidence
 version: 1.0.0
+name: Company evidence
 description: New facts or new evidence about a company, each with its source and the date it was observed.
 format: json
 contract:

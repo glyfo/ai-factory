@@ -1,5 +1,6 @@
 id: presence-baseline
 version: 1.0.0
+name: Presence baseline
 description: Accepted published state of a digital presence at the time a Run is activated.
 format: json
 contract:

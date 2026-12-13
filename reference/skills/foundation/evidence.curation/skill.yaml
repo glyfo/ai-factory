@@ -1,5 +1,6 @@
 id: evidence.curation
 version: 1.0.0
+name: Evidence curation
 description: Turn verified activities into publishable evidence while respecting authorization and confidentiality.
 implementation:
   type: instructional

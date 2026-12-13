@@ -1,5 +1,6 @@
 id: plan.design
 version: 1.0.0
+name: Design plan
 objective: Design the structure of a deliverable from a brief and a style guide.
 
 input_artifacts:

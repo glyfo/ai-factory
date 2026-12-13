@@ -1,5 +1,6 @@
 id: brief.extract
 version: 1.0.0
+name: Extract brief
 objective: Extract the key points of a source document into a brief.
 
 input_artifacts:

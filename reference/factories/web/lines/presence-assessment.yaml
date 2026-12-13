@@ -1,5 +1,7 @@
 id: presence-assessment
 version: 1.0.0
+name: Presence assessment
+description: Assess an existing presence, its readiness for agents and its outcomes, and propose improvements.
 
 input_artifacts:
   - presence-baseline

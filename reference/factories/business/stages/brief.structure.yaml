@@ -1,5 +1,6 @@
 id: brief.structure
 version: 1.0.0
+name: Structure brief
 objective: Structure an incomplete company brief into a draft of the business model, the capabilities and the strategy, with the source of every statement and every unknown marked.
 
 input_artifacts:

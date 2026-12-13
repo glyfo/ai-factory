@@ -1,5 +1,6 @@
 id: claims.check
 version: 1.0.0
+name: Check claims
 objective: Check the claims that a change adds or modifies against the approved change material.
 
 input_artifacts:

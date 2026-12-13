@@ -157,6 +157,27 @@ class DefinitionValidationTests(unittest.TestCase):
         self.assertIn("Skill 'unused.skill': not used by any Stage", errors)
         self.assertEqual([error for error in errors if "unused-artifact" in error], [])
 
+    def test_validator_rejects_a_definition_without_a_name_or_with_a_name_that_is_too_long(self) -> None:
+        cases = [
+            (f"{STAGES}/plan.review.yaml", "name: Review plan\n"),
+            (LINE, "name: Document to package\n"),
+        ]
+        for path, line in cases:
+            errors = self.mutate(path, line, "")
+            self.assertTrue(any("missing required field 'name'" in error for error in errors), (path, errors))
+        errors = self.mutate(LINE, "description: Turn a source document into a reviewed package.\n", "")
+        self.assertTrue(any("missing required field 'description'" in error for error in errors), errors)
+        errors = self.mutate(f"{STAGES}/plan.review.yaml", "name: Review plan", "name: " + "x" * 81)
+        self.assertTrue(any("at most 80" in error for error in errors), errors)
+        for path in (ROOT / "conformance/tests/fixtures/example/reference/skills").rglob("skill.yaml"):
+            relative = str(path.relative_to(FIXTURE))
+            self.assertTrue(any("missing required field 'name'" in error for error in self.mutate(relative, re.search(r"name: .*\n", path.read_text(encoding="utf-8")).group(0), "")), relative)
+            break
+        for path in (ROOT / "conformance/tests/fixtures/example/reference/artifacts").rglob("artifact.yaml"):
+            relative = str(path.relative_to(FIXTURE))
+            self.assertTrue(any("missing required field 'name'" in error for error in self.mutate(relative, re.search(r"name: .*\n", path.read_text(encoding="utf-8")).group(0), "")), relative)
+            break
+
     def test_validator_rejects_a_duplicate_id(self) -> None:
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)

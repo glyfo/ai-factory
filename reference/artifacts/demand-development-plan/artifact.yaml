@@ -1,5 +1,6 @@
 id: demand-development-plan
 version: 1.0.0
+name: Demand development plan
 description: Approved plan to develop qualified demand, with priorities and a measurement approach.
 format: json
 contract:

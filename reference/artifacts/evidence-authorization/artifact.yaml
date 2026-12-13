@@ -1,5 +1,6 @@
 id: evidence-authorization
 version: 1.0.0
+name: Evidence authorization
 description: Permission from the party concerned to publish facts about an activity, with scope, limits and expiry.
 format: json
 contract:

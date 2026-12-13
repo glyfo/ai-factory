@@ -1,5 +1,6 @@
 id: brand.platform.define
 version: 1.0.0
+name: Define brand platform
 objective: Propose the strategy of a brand from the approved market position and the business model.
 
 input_artifacts:

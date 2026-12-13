@@ -1,5 +1,6 @@
 id: brand-platform-draft
 version: 1.0.0
+name: Brand platform draft
 description: A proposed brand platform: the strategy of a brand in words and principles, with what is not known stated.
 format: json
 contract:

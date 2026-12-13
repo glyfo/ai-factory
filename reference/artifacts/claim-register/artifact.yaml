@@ -1,5 +1,6 @@
 id: claim-register
 version: 1.0.0
+name: Claim register
 description: Every claim made by a set of assets, with its source and support status.
 format: json
 contract:

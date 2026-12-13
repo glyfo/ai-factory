@@ -1,5 +1,6 @@
 id: plan
 version: 1.0.0
+name: Plan
 description: Structure of a deliverable.
 format: json
 contract:

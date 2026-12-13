@@ -1,5 +1,6 @@
 id: evidence-asset
 version: 1.0.0
+name: Evidence asset
 description: Approved evidence with stable identity, provenance and authorization expiry.
 format: json
 contract:

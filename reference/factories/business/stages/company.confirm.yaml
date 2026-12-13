@@ -1,5 +1,6 @@
 id: company.confirm
 version: 1.0.0
+name: Confirm company
 objective: Record the owner's decision on a draft definition of a company, and issue the confirmed business model, capabilities and strategy.
 
 input_artifacts:

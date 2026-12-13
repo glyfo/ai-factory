@@ -1,5 +1,6 @@
 id: market-analysis
 version: 1.0.0
+name: Market analysis
 description: Findings about segments, competitors and trends, each tied to the signals that support it.
 format: json
 contract:

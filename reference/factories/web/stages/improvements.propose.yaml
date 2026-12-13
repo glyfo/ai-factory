@@ -1,5 +1,6 @@
 id: improvements.propose
 version: 1.0.0
+name: Propose improvements
 objective: Turn assessment findings into proposed improvements.
 
 input_artifacts:

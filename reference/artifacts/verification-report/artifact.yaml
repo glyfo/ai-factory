@@ -1,5 +1,6 @@
 id: verification-report
 version: 1.0.0
+name: Verification report
 description: Checks of a draft: claim traceability, source fidelity, uniqueness and freshness.
 format: json
 contract:

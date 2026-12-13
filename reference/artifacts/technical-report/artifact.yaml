@@ -1,5 +1,6 @@
 id: technical-report
 version: 1.0.0
+name: Technical report
 description: Technical evidence about a build: checks with method, measured result and evidence.
 format: json
 contract:

@@ -1,5 +1,6 @@
 id: knowledge-inventory
 version: 1.0.0
+name: Knowledge inventory
 description: Knowledge assets already published, with their identities, topics, status and review dates.
 format: json
 contract:

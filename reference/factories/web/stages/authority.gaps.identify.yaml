@@ -1,5 +1,6 @@
 id: authority.gaps.identify
 version: 1.0.0
+name: Identify authority gaps
 objective: Identify the gaps between business capabilities and published knowledge and evidence.
 
 input_artifacts:

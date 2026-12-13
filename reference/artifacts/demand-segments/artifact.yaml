@@ -1,5 +1,6 @@
 id: demand-segments
 version: 1.0.0
+name: Demand segments
 description: Market segments with their needs, size and relevance to business objectives.
 format: json
 contract:

@@ -1,5 +1,6 @@
 id: change.candidate.assemble
 version: 1.0.0
+name: Assemble change candidate
 objective: Assemble a verified release candidate from an approved change.
 
 input_artifacts:

@@ -1,5 +1,6 @@
 id: authority-gap-report
 version: 1.0.0
+name: Authority gap report
 description: Gaps between business capabilities and published knowledge and evidence.
 format: json
 contract:

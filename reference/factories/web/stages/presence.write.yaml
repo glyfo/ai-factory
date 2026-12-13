@@ -1,5 +1,6 @@
 id: presence.write
 version: 1.0.0
+name: Write presence
 objective: Write the content of every page of a presence plan from supported claims.
 
 input_artifacts:

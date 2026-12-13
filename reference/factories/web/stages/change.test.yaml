@@ -1,5 +1,6 @@
 id: change.test
 version: 1.0.0
+name: Test change
 objective: Evaluate a changed build and compare it with the baseline.
 
 input_artifacts:

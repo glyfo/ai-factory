@@ -1,5 +1,6 @@
 id: brand-profile-draft
 version: 1.0.0
+name: Brand profile draft
 description: A proposed visual and editorial identity that follows from a brand platform, before approval.
 format: json
 contract:

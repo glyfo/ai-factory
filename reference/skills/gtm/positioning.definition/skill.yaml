@@ -1,5 +1,6 @@
 id: positioning.definition
 version: 1.0.0
+name: Positioning definition
 description: Define a market position from an audience, a need and what differs from alternatives.
 implementation:
   type: instructional

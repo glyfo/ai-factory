@@ -1,5 +1,6 @@
 id: knowledge.write
 version: 1.0.0
+name: Write knowledge
 objective: Write a knowledge asset from its plan and its research.
 
 input_artifacts:

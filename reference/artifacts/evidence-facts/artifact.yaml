@@ -1,5 +1,6 @@
 id: evidence-facts
 version: 1.0.0
+name: Evidence facts
 description: Facts extracted from an activity record, each with its source and original metric.
 format: json
 contract:

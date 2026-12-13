@@ -1,5 +1,6 @@
 id: presence-build
 version: 1.0.0
+name: Presence build
 description: Buildable digital presence: source, generated output and the identity of every asset.
 format: json
 contract:

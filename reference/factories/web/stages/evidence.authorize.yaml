@@ -1,5 +1,6 @@
 id: evidence.authorize
 version: 1.0.0
+name: Authorize evidence
 objective: Record which facts the party has authorized for publication and under which limits.
 
 input_artifacts:

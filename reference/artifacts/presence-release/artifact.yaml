@@ -1,5 +1,6 @@
 id: presence-release
 version: 1.0.0
+name: Presence release
 description: Record of one published version of a digital presence and everything a later change needs as its starting point.
 format: json
 contract:

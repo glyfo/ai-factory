@@ -1,5 +1,7 @@
 id: knowledge-production
 version: 1.0.0
+name: Knowledge production
+description: Research, write, verify and approve a piece of knowledge that the business can publish.
 
 input_artifacts:
   - knowledge-opportunity

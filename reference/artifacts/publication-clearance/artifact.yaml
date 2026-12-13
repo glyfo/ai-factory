@@ -1,5 +1,6 @@
 id: publication-clearance
 version: 1.0.0
+name: Publication clearance
 description: Decision about which facts can be published and how, given authorization and confidentiality.
 format: json
 contract:

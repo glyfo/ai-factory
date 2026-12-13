@@ -1,5 +1,6 @@
 id: assumptions.identify
 version: 1.0.0
+name: Identify assumptions
 objective: Identify the assumptions and the open questions of a draft definition of a company.
 
 input_artifacts:

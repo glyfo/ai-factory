@@ -1,5 +1,6 @@
 id: research-dossier
 version: 1.0.0
+name: Research dossier
 description: Sources and findings gathered for a topic, with reliability, dates, open questions and conflicts.
 format: json
 contract:

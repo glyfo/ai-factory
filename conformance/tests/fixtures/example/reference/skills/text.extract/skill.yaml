@@ -1,5 +1,6 @@
 id: text.extract
 version: 1.0.0
+name: Extract text
 description: Extract the key points of a text with their source references.
 implementation:
   type: instructional

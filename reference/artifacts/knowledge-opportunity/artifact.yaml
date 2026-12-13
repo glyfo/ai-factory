@@ -1,5 +1,6 @@
 id: knowledge-opportunity
 version: 1.0.0
+name: Knowledge opportunity
 description: A chosen opportunity to publish knowledge: topic, audience, business objective and rationale.
 format: json
 contract:

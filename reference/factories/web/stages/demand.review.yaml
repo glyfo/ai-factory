@@ -1,5 +1,6 @@
 id: demand.review
 version: 1.0.0
+name: Review demand
 objective: Record the business approval and priorities of a demand plan.
 
 input_artifacts:

@@ -1,5 +1,7 @@
 id: company-revision
 version: 1.0.0
+name: Company revision
+description: Revise the definition of a company from a confirmed baseline and new evidence, until its owner confirms the change.
 
 input_artifacts:
   - company-baseline

@@ -1,5 +1,6 @@
 id: evidence.extract
 version: 1.0.0
+name: Extract evidence
 objective: Extract the publishable facts of a business activity from its record.
 
 input_artifacts:

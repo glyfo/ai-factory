@@ -1,5 +1,6 @@
 id: brief
 version: 1.0.0
+name: Brief
 description: Key points extracted from a source document.
 format: json
 contract:

@@ -1,5 +1,6 @@
 id: improvement-proposals
 version: 1.0.0
+name: Improvement proposals
 description: Proposed improvements, each with its rationale, business value, priority and the Line that would act on it.
 format: json
 contract:

@@ -1,5 +1,6 @@
 id: agentic.assess
 version: 1.0.0
+name: Assess agentic readiness
 objective: Assess how well people and AI systems can discover, understand and act on a digital presence.
 
 input_artifacts:

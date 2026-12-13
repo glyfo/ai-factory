@@ -1,5 +1,6 @@
 id: approved-plan
 version: 1.0.0
+name: Approved plan
 description: Plan approved by a reviewing role.
 format: json
 contract:

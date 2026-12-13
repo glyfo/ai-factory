@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.7.19
+
+Definitions have names for people. No validation rule, requirement of Operations or record schema changed.
+
+### Changed (breaking for definitions)
+
+- **DEF-006**: a Factory, a Line, a Stage, a Skill and an Artifact type have a `name`, a short title for people of at most 80 characters. A name is for reading and never identifies: every reference still uses the id. Until now a Line had only an id, and a Stage, a Skill and an Artifact type had an id and a sentence.
+- A Line also has a `description`, one sentence that says what it is for (DEF-020).
+- The schemas `line`, `stage`, `skill` and `artifact` require them, so a definition without a `name` is rejected by VAL-001.
+- Every definition of `reference/` and of the conformance fixture has its name, and every Line has its description. The names of the Stages follow the form "Verb and object" and were derived from the ids, and the descriptions of the Lines were written by hand. They are a first reading text that a Factory owner is expected to refine.
+- The seven example packages carry the new contract, so their manifests and archives were rebuilt.
+
+### Compatibility
+
+An implementation that reads the schemas has to take the new ones, and a Factory written against 0.7.18 has to add the names before it validates. A package that carries a contract without a `name` fails the definition layer of validation. Instances, Runs and records are unchanged.
+
 ## 0.7.18
 
 The Operations records have schemas, and three gaps that a first implementation found are settled. No validation rule and no Factory definition changed, and every instance and package written against 0.7.17 is still valid.

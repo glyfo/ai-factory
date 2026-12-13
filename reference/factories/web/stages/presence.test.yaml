@@ -1,5 +1,6 @@
 id: presence.test
 version: 1.0.0
+name: Test presence
 objective: Evaluate a build for accessibility, performance, integrity and discoverability.
 
 input_artifacts:

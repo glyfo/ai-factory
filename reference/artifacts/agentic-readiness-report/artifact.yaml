@@ -1,5 +1,6 @@
 id: agentic-readiness-report
 version: 1.0.0
+name: Agentic readiness report
 description: Rating of how well people and AI systems can discover, understand and act on a presence.
 format: json
 contract:

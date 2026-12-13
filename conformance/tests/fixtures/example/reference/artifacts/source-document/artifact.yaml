@@ -1,5 +1,6 @@
 id: source-document
 version: 1.0.0
+name: Source document
 description: Document that a Line receives.
 format: text
 contract:

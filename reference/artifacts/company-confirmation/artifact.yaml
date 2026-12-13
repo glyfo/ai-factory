@@ -1,5 +1,6 @@
 id: company-confirmation
 version: 1.0.0
+name: Company confirmation
 description: The decision of a company's owner on a draft definition, with the answers to the open questions.
 format: json
 contract:

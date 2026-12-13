@@ -1,5 +1,6 @@
 id: positioning.approve
 version: 1.0.0
+name: Approve positioning
 objective: Record the business approval of a market position.
 
 input_artifacts:

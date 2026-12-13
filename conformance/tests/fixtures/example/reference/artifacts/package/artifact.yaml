@@ -1,5 +1,6 @@
 id: package
 version: 1.0.0
+name: Package
 description: Final deliverable with its manifest.
 format: directory
 contract:

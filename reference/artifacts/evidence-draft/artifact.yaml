@@ -1,5 +1,6 @@
 id: evidence-draft
 version: 1.0.0
+name: Evidence draft
 description: Written evidence such as a case study or testimonial, using only cleared facts.
 format: json
 contract:

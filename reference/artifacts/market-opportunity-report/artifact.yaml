@@ -1,5 +1,6 @@
 id: market-opportunity-report
 version: 1.0.0
+name: Market opportunity report
 description: Opportunities for the business, with their expected impact, confidence, assumptions and unknowns.
 format: json
 contract:

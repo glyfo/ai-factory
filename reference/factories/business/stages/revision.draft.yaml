@@ -1,5 +1,6 @@
 id: revision.draft
 version: 1.0.0
+name: Draft revision
 objective: Update the accepted definition of a company with new facts or new evidence, and keep every element that the evidence does not change.
 
 input_artifacts:

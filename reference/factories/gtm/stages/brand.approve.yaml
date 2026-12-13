@@ -1,5 +1,6 @@
 id: brand.approve
 version: 1.0.0
+name: Approve brand
 objective: Record the business approval of a brand platform and of the identity that follows from it.
 
 input_artifacts:

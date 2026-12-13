@@ -1,5 +1,6 @@
 id: business.modeling
 version: 1.0.0
+name: Business modeling
 description: Describe how a business creates, delivers and captures value in a fixed set of elements, for any kind of company.
 implementation:
   type: instructional

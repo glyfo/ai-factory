@@ -1,5 +1,6 @@
 id: business-activity-record
 version: 1.0.0
+name: Business activity record
 description: Authorized record of a completed business activity, project or measured result.
 format: json
 contract:

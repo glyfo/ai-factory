@@ -1,5 +1,6 @@
 id: evidence.review
 version: 1.0.0
+name: Review evidence
 objective: Record the decision about whether a draft represents the activity fairly.
 
 input_artifacts:

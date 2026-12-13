@@ -1,5 +1,6 @@
 id: business-model
 version: 1.0.0
+name: Business model
 description: How a company creates, delivers and captures value, in the nine elements of the business model, with the unit of value and the delivery model made explicit.
 format: json
 contract:

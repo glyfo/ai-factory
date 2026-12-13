@@ -1,5 +1,6 @@
 id: presence-content
 version: 1.0.0
+name: Presence content
 description: Copy, metadata and structured data for every page of a presence plan, linked to claims.
 format: json
 contract:

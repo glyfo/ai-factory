@@ -1,5 +1,6 @@
 id: knowledge.research
 version: 1.0.0
+name: Research knowledge
 objective: Gather and evaluate the sources for a knowledge opportunity.
 
 input_artifacts:

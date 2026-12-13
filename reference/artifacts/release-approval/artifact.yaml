@@ -1,5 +1,6 @@
 id: release-approval
 version: 1.0.0
+name: Release approval
 description: Decision to publish a release candidate, with the approving role.
 format: json
 contract:

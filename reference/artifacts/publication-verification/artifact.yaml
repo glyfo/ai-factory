@@ -1,5 +1,6 @@
 id: publication-verification
 version: 1.0.0
+name: Publication verification
 description: Result of checking the published state against the release candidate.
 format: json
 contract:

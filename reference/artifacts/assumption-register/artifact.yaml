@@ -1,5 +1,6 @@
 id: assumption-register
 version: 1.0.0
+name: Assumption register
 description: The assumptions and open questions of a company definition, each assumption with its lens, its importance and the evidence that exists.
 format: json
 contract:

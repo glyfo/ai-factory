@@ -1,5 +1,6 @@
 id: knowledge.approve
 version: 1.0.0
+name: Approve knowledge
 objective: Record the editorial and business decision about a knowledge draft.
 
 input_artifacts:

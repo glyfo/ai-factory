@@ -1,5 +1,6 @@
 id: candidate.assemble
 version: 1.0.0
+name: Assemble candidate
 objective: Assemble a verified release candidate from an approved build.
 
 input_artifacts:

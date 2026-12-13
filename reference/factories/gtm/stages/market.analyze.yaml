@@ -1,5 +1,6 @@
 id: market.analyze
 version: 1.0.0
+name: Analyze market
 objective: Turn market signals into findings that matter to the business strategy.
 
 input_artifacts:

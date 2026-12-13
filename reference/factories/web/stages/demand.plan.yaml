@@ -1,5 +1,6 @@
 id: demand.plan
 version: 1.0.0
+name: Plan demand
 objective: Propose actions that develop qualified demand and say how their effect will be observed.
 
 input_artifacts:

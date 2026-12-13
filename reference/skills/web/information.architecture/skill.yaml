@@ -1,5 +1,6 @@
 id: information.architecture
 version: 1.0.0
+name: Information architecture
 description: Organize content and goals into pages and navigation that people can follow.
 implementation:
   type: instructional

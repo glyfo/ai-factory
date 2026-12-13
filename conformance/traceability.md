@@ -13,6 +13,7 @@ Retired identifiers are never reused, so numbers have gaps.
 | DEF-003 | `test_validator_rejects_an_invalid_version` |
 | DEF-004 | `test_fixture_validates` |
 | DEF-005 | review |
+| DEF-006 | `test_validator_rejects_a_definition_without_a_name_or_with_a_name_that_is_too_long` |
 | DEF-010 | `test_validator_rejects_a_missing_stage_objective`, `test_validator_rejects_removed_stage_fields` |
 | DEF-011 | `test_validator_rejects_an_invalid_acceptance_mapping` |
 | DEF-012 | review |

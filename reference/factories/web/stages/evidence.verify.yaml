@@ -1,5 +1,6 @@
 id: evidence.verify
 version: 1.0.0
+name: Verify evidence
 objective: Verify each extracted fact against its activity record.
 
 input_artifacts:

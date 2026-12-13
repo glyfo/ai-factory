@@ -1,5 +1,6 @@
 id: outcome-evaluation
 version: 1.0.0
+name: Outcome evaluation
 description: Interpretation of observed results against business objectives, with confounding factors and confidence.
 format: json
 contract:

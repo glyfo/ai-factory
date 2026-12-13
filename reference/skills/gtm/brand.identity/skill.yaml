@@ -1,5 +1,6 @@
 id: brand.identity
 version: 1.0.0
+name: Brand identity
 description: Propose the colors, typography and editorial tone of a brand from its brand platform.
 implementation:
   type: instructional

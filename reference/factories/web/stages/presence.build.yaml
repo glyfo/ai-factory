@@ -1,5 +1,6 @@
 id: presence.build
 version: 1.0.0
+name: Build presence
 objective: Assemble the digital presence from its plan, content and design system.
 
 input_artifacts:

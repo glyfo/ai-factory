@@ -1,5 +1,6 @@
 id: publication-target
 version: 1.0.0
+name: Publication target
 description: Destination where a release is published and the policy that governs access to it.
 format: json
 contract:

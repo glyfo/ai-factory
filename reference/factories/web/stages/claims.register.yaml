@@ -1,5 +1,6 @@
 id: claims.register
 version: 1.0.0
+name: Register claims
 objective: Register the claims a market position makes and the support each one has.
 
 input_artifacts:
