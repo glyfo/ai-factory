@@ -65,10 +65,10 @@ Retired identifiers are never reused, so numbers have gaps.
 | OPS-007 | `test_operations_examples_conform_to_their_schemas`, `test_the_four_origins_are_represented_and_the_other_forms_are_rejected` |
 | OPS-008 | implementation |
 | OPS-009 | implementation |
-| OPS-010 | `test_operations_examples_conform_to_their_schemas` |
+| OPS-010 | `test_operations_examples_conform_to_their_schemas`, `test_evidence_targets_an_attempt_or_an_artifact_and_never_a_person` |
 | OPS-011 | implementation |
 | OPS-012 | implementation |
-| OPS-013 | `test_operations_examples_conform_to_their_schemas`, `test_the_record_schemas_accept_valid_records_and_reject_invalid_ones`, `test_an_unknown_cost_is_absent_and_never_zero`, `test_every_status_of_the_lifecycle_is_accepted_and_nothing_else` |
+| OPS-013 | `test_operations_examples_conform_to_their_schemas`, `test_the_record_schemas_accept_valid_records_and_reject_invalid_ones`, `test_an_unknown_cost_is_absent_and_never_zero`, `test_every_status_of_the_lifecycle_is_accepted_and_nothing_else`, `test_a_run_without_its_definition_digest_is_rejected` |
 | OPS-014 | implementation |
 | OPS-015 | implementation |
 

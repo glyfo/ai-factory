@@ -35,7 +35,7 @@ inputs:
 started_at: 2026-12-03T11:00:00Z
 ```
 
-`definition_digest` is the SHA-256 of the definitions the Run started with, so that a change of a definition during the Run can be detected (OPS-006). `inputs` lists the Artifact instances the Run started with. `started_at` and `ended_at` are timestamps. `cost` is optional, and a cost that is not known is absent and never zero. The record follows `spec/schemas/run.schema.json` (OPS-013).
+`definition_digest` is the SHA-256 of the definitions the Run started with, so that a change of a definition during the Run can be detected (OPS-006). Every Run carries it (OPS-013). `inputs` lists the Artifact instances the Run started with. `started_at` and `ended_at` are timestamps. `cost` is optional, and a cost that is not known is absent and never zero. The record follows `spec/schemas/run.schema.json` (OPS-013).
 
 `wait_reason` is optional. Its value is an approval reason such as `plan_approval` or `release_approval`, or `human_review`, when the Run needs a person before it can continue. A waiting Run remains `running`. `done` and `failed` are the only terminal Run states.
 
@@ -175,6 +175,21 @@ artifact: plan-001
 kind: quality_report
 recorded_at: 2026-12-03T12:00:00Z
 location: artifacts://run-001/review-report.json
+```
+
+An Evidence record has one target: an Artifact instance (`artifact`) or an Attempt (`attempt`), named by its Run, Stage and number. A rejected or failed Attempt usually produces no Artifact instance, so it can only be the target itself: its Evidence, such as a `failure_report` or the feedback of a person, names the Attempt and MUST NOT name an Artifact instance that the Attempt did not produce. [Feedback](observability.md#feedback) may add a `rating` on a declared scale, the `author` (a role or an evaluator, never a personal identity), the `source` and a `comment`.
+
+```json
+{
+  "id": "feedback-001",
+  "attempt": {"run": "run-001", "stage": "plan.design", "number": 2},
+  "kind": "human_feedback",
+  "recorded_at": "2026-12-03T12:05:00Z",
+  "rating": {"value": 3, "scale": "1-5"},
+  "author": "editor",
+  "source": "human",
+  "comment": "The plan misses the second section."
+}
 ```
 
 Use evidence to compare an implementation with a Stage's acceptance criteria. Promote a new definition only after the evidence supports its quality, security, and reliability requirements.

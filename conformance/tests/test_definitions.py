@@ -256,7 +256,7 @@ class DefinitionValidationTests(unittest.TestCase):
                     VALIDATOR.validate_value(record, schema, name, errors)
                     self.assertEqual(errors, [], name)
                     checked.append(name)
-        self.assertEqual(sorted(checked), ["artifact-instance", "attempt", "evidence", "run", "stage-execution"])
+        self.assertEqual(sorted(set(checked)), ["artifact-instance", "attempt", "evidence", "run", "stage-execution"])
 
     def test_a_factory_validates_on_its_own_with_the_definitions_it_uses(self) -> None:
         factories = sorted(path.name for path in (ROOT / "reference/factories").iterdir() if path.is_dir())

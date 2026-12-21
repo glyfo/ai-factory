@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.20
+
+Two record schemas changed. No definition and no validation rule of definitions changed.
+
+### Changed (breaking for Run records)
+
+- **OPS-013**: `definition_digest` is required in a Run record. Without it, the definitions a Run used cannot be shown.
+
+### Changed (Evidence records)
+
+- **OPS-010**: an Evidence record targets an Artifact instance or an Attempt, exactly one. A rejected or failed Attempt that produced no Artifact instance now has Evidence of its own, which it could not have before. It may carry `rating`, `author`, `source` and `comment`, the fields that the feedback section of observability already described.
+- `recorded_at` has the same timestamp pattern as the other records, so that a validator that ignores `format` still rejects a value that is not a time.
+
+### Compatibility
+
+An implementation has to take the new `run` and `evidence` schemas. A Run record written without `definition_digest` no longer validates. An Evidence record written for 0.7.19 stays valid when its `recorded_at` is a timestamp with a time zone.
+
 ## 0.7.19
 
 Definitions have names for people. No validation rule, requirement of Operations or record schema changed.

@@ -1,6 +1,6 @@
 # AI Factory Core Specification
 
-Version: 0.7.19
+Version: 0.7.20
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
@@ -285,13 +285,13 @@ Normative for engines. [operations.md](operations.md) gives the record formats a
 
 **OPS-009** A consumer MUST accept an instance only when its type, contract version, validation status, freshness and permissions meet the consumer's requirements. A producer MUST retain provenance and validation status.
 
-**OPS-010** An evidence record MUST conform to `spec/schemas/evidence.schema.json`. Evidence that a Stage produces is an Artifact, and evidence that Operations records is an Operations record.
+**OPS-010** An evidence record MUST conform to `spec/schemas/evidence.schema.json`. Evidence that a Stage produces is an Artifact, and evidence that Operations records is an Operations record. An evidence record MUST name exactly one target, an Artifact instance or an Attempt, and the author of feedback MUST NOT be a personal identity.
 
 **OPS-011** A human gate decides the result of its own Stage, and Operations decides whether the Run continues.
 
 **OPS-012** Operations records are append-only. A correction MUST be a new record.
 
-**OPS-013** A Run, a Stage execution and an Attempt record MUST conform to `spec/schemas/run.schema.json`, `spec/schemas/stage-execution.schema.json` and `spec/schemas/attempt.schema.json`. A cost, a token count or a time that is not known MUST be absent and MUST NOT be zero.
+**OPS-013** A Run, a Stage execution and an Attempt record MUST conform to `spec/schemas/run.schema.json`, `spec/schemas/stage-execution.schema.json` and `spec/schemas/attempt.schema.json`. A Run record MUST carry the `definition_digest` of the definitions it started with. A cost, a token count or a time that is not known MUST be absent and MUST NOT be zero.
 
 **OPS-014** A human gate produces the output Artifact of its Stage through its decision: the person supplies it, or the approved input is carried forward as it is. In both cases the output MUST meet its contract like any other output, and a gate that rejects produces none.
 

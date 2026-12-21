@@ -31,6 +31,10 @@ ATTEMPT = {
 }
 
 
+EVIDENCE = {"id": "feedback-1", "attempt": {"run": "run-1", "stage": "plan.design", "number": 2}, "kind": "human_feedback", "recorded_at": "2026-12-03T12:00:00Z",
+    "rating": {"value": 3, "scale": "1-5"}, "author": "editor", "source": "human", "comment": "misses a section"}
+
+
 def errors_for(name: str, record: dict) -> list[str]:
     errors: list[str] = []
     VALIDATOR.validate_value(record, schema(name), name, errors)
@@ -89,6 +93,21 @@ class RecordSchemaTests(unittest.TestCase):
         for name, records in invalid.items():
             for record in records:
                 self.assertTrue(errors_for(name, record), (name, record))
+
+    def test_a_run_without_its_definition_digest_is_rejected(self) -> None:
+        self.assertTrue(errors_for("run", changed(RUN, ["definition_digest"], remove=True)))
+
+    def test_evidence_targets_an_attempt_or_an_artifact_and_never_a_person(self) -> None:
+        on_artifact = changed(EVIDENCE, ["attempt"], remove=True) | {"artifact": "plan-1"}
+        for record in (EVIDENCE, on_artifact, changed(EVIDENCE, ["rating", "value"], "good")):
+            self.assertEqual(errors_for("evidence", record), [], record)
+        for record in (
+            changed(EVIDENCE, ["attempt"], remove=True), EVIDENCE | {"artifact": "plan-1"}, changed(EVIDENCE, ["attempt", "number"], 0),
+            changed(EVIDENCE, ["attempt", "stage"], remove=True), changed(EVIDENCE, ["rating", "scale"], remove=True),
+            changed(EVIDENCE, ["author"], "someone@example.com"), changed(EVIDENCE, ["author"], "Jane Doe"),
+            changed(EVIDENCE, ["source"], "guess"), changed(EVIDENCE, ["recorded_at"], "yesterday"),
+        ):
+            self.assertTrue(errors_for("evidence", record), record)
 
     def test_an_unknown_cost_is_absent_and_never_zero(self) -> None:
         without_cost = copy.deepcopy(ATTEMPT)

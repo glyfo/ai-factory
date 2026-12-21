@@ -43,7 +43,7 @@ Records hold Artifact references, never content, as defined in [Artifact exchang
 
 ## Feedback
 
-Feedback is a judgment about an Attempt or an Artifact instance. It is Evidence.
+Feedback is a judgment about an Attempt or an Artifact instance. It is Evidence, and follows `spec/schemas/evidence.schema.json`: the target is `attempt` or `artifact`, the score or label is `rating`, and the other fields have the names below.
 
 | Field | Meaning |
 | --- | --- |
