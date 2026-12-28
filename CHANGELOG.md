@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.21
+
+A requirement of Operations is made precise. No validation rule or record schema changed.
+
+### Changed
+
+- **OPS-014**: a human gate with several inputs binds the decision to all of them, and one with several outputs takes each output from the person. The reference Factories have seven such gates and the text did not say how they work.
+- `stage-contract.md` no longer says that the approver role comes from the Stage definition, which has no field for it.
+
+### The repository holds only the general definition
+
+- The Factories, Skills, Artifact contracts and use case documents of `reference/` are removed, with the two example packages that came from them. Each Factory lives in its own repository.
+- The tests of those Factories and scenarios are removed. Factory conformance and scenario representability are no longer run here.
+
+### Compatibility
+
+An engine that binds a decision to one input only does not meet OPS-014.
+
 ## 0.7.20
 
 Two record schemas changed. No definition and no validation rule of definitions changed.

@@ -7,8 +7,8 @@ Five kinds of validation are kept apart. Their names and order are the same in e
 | Validation | Purpose | Where |
 | --- | --- | --- |
 | Specification conformance | Universal rules, independent of real use cases. | `conformance/tests/fixtures/example/` |
-| Factory conformance | Every complete Factory passes the same validator. | `conformance/tests/test_factories.py` |
-| Scenario representability | A scenario is representable: its Lines, Artifacts and criteria exist and its Artifacts can flow. | `conformance/tests/use_cases/` |
+| Factory conformance | Every complete Factory passes the same validator. | the repository of the Factory |
+| Scenario representability | A scenario is representable: its Lines, Artifacts and criteria exist and its Artifacts can flow. | the repository of the Factory |
 | Runtime integration | Real execution and external effects. | Outside this repository |
 | Business outcome evaluation | Observed business results. | Outside this repository |
 

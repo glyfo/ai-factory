@@ -1,0 +1,14 @@
+id: request-to-brief
+version: 1.0.0
+name: Request to brief
+description: Write a brief from a request.
+
+input_artifacts:
+  - request
+  - policy
+
+output_artifacts:
+  - brief
+
+stages:
+  - brief.write

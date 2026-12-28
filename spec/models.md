@@ -23,7 +23,7 @@ AI Factory Core has three architectural models. Each has one responsibility and 
 - The Operations contract is not its runtime implementation. The contract says what must be recorded and decided. An implementation chooses storage, orchestration and tools, and lives outside this repository.
 - Materialized production results remain Artifacts in every model. Business value is documented, not added to the definition.
 
-The repository is organized in three areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), and the reference use cases (Factories and their documents). The [README](../README.md#repository-layout) shows them in the layout.
+The repository is organized in three areas that are not models: the specification (the models' documents and schemas), the conformance framework (the validator, tests and fixture), and neutral examples of the formats. The [README](../README.md#repository-layout) shows them in the layout.
 
 ## Lifecycle responsibilities
 
@@ -134,7 +134,11 @@ Every rule of the Factory Definition model, the validation rules and the Operati
 
 ## Open questions
 
-The use cases add evidence to these questions.
+Factories defined in this format add evidence to these questions.
 
 - **Cardinality.** When a Line needs per-element execution (for example, one clip per scene with independent retries), adopt cardinality: an Artifact reference ending in `[]` is an ordered collection; a Stage that declares an input as one and receives a collection runs once per element, and its outputs are collected in order. At most one input can trigger repetition, a repeated Stage cannot declare collection outputs, an empty collection fails the Stage, and each execution has its own attempts and acceptance.
 - A Stage cannot appear twice in one Line.
+- **Identity across definition sets.** An id is unique for each entity, with no namespace. Factories written apart can give the same id to different things, and they collide only when joined.
+- **Contracts across repositories.** A contract resolves only inside one definition root, so a Factory kept apart holds a copy of each contract it consumes.
+- **Shape of fields.** A contract names its required fields and not their shape, so a `logic` Stage has to assume it.
+- **Which Line starts.** A Factory can only leave it to Operations, and no requirement states it.

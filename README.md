@@ -2,7 +2,7 @@
 
 **The specification for defining AI Factories.**
 
-Version 0.7.20. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
+Version 0.7.21. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
 
 ## What it is
 
@@ -61,12 +61,8 @@ ai-factory/
 │   └── schemas/           JSON Schema contracts
 ├── conformance/     The tools and tests that check the specification
 │   └── tests/             Tests by validation level
-└── reference/       Use cases, separate from the specification
-    ├── factories/         Factory definitions
-    ├── skills/            Skill definitions
-    ├── artifacts/         Artifact definitions
-    ├── packages/          Example AIFact packages
-    └── use-cases/         The use case standard and the use cases
+└── reference/         Neutral examples of the Artifact package format
+    └── packages/          Example AIFact packages
 ```
 
 Every directory has a `README.md`. To find the rule for something, use the [documentation map](#documentation-map).
@@ -97,11 +93,10 @@ Every rule has one authoritative document. Other documents link to it instead of
 | Validation levels, how requirements are verified | [validation-levels.md](conformance/validation-levels.md), [traceability.md](conformance/traceability.md) | Conformance |
 | Metrics and test results by validation level | [validation-report.md](conformance/validation-report.md) | Generated |
 | Versions and releases | [CONTRIBUTING.md](CONTRIBUTING.md#versions-and-releases) | Process |
-| Use cases and their standard | [reference/README.md](reference/README.md) | Separate from the specification |
 
-## Use cases
+## Factories
 
-Use cases apply Core to a business domain. They are not part of the specification and the specification does not depend on them. See [reference/](reference/README.md).
+This repository holds the general definition only. Factories are defined in their own repositories, in this format.
 
 ## License
 

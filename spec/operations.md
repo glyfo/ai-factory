@@ -15,7 +15,7 @@ Factory Operations creates Artifact instances and Evidence records. These record
 | Examples | A Run has one lifecycle. A stale baseline is refused. A failed publication leaves the previous release in place. | A scheduler, a store, a queue, a model provider, a restore script. |
 | Status here | Specified. | Not present. Nothing is implemented in this repository. |
 
-A requirement that a use case lists for Operations is a documented requirement. It becomes an implemented capability only when an implementation exists, and an observed result only when the business has seen it. See [business-output.md](business-output.md#specified-implemented-observed).
+A requirement that a Factory lists for Operations is a documented requirement. It becomes an implemented capability only when an implementation exists, and an observed result only when the business has seen it. See [business-output.md](business-output.md#specified-implemented-observed).
 
 ## Run state
 

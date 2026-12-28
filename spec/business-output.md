@@ -1,6 +1,6 @@
 # Factory Business Output Model
 
-Status: explanatory architectural reference. It adds no entity, field, schema or validator rule. The normative sources are [the specification](specification.md) for definitions and the [Operations contract](operations.md) for execution records. This document explains how the business meaning of production relates to them, and the [use case standard](../reference/use-cases/README.md) requires every use case to follow it.
+Status: explanatory architectural reference. It adds no entity, field, schema or validator rule. The normative sources are [the specification](specification.md) for definitions and the [Operations contract](operations.md) for execution records. This document explains how the business meaning of production relates to them, and every Factory is expected to follow it.
 
 ## Purpose
 
@@ -21,8 +21,8 @@ The chain is a way to read a Factory, not an execution model. Nothing in it is a
 
 | Concept | Meaning | How it is represented |
 | --- | --- | --- |
-| Business purpose | Why the Factory exists, in terms of value to the business. | The Factory `purpose` text and the business value section of a use case. Never a field of its own. |
-| Production objectives | What must be produced to serve the purpose. | The `objective` of each Stage, and in a use case document the objective of each Line. A Line has no objective field. |
+| Business purpose | Why the Factory exists, in terms of value to the business. | The Factory `purpose` text and the description of the Factory. Never a field of its own. |
+| Production objectives | What must be produced to serve the purpose. | The `objective` of each Stage, and in the description of a Factory the objective of each Line. A Line has no objective field. |
 | Produced Artifacts | Every materialized production result. | Artifacts. A result is always an Artifact. |
 | Business deliverables | The Artifacts handed over, published or delivered. | A role of an Artifact, declared as an output of a Line and its Factory. A deliverable is not a separate entity. |
 | Business acceptance | A business role decides that a result serves its purpose. | A Stage acceptance criterion, usually with a human gate, and the Artifact that records the decision. |
@@ -52,7 +52,7 @@ Technical acceptance does not imply business acceptance, and neither guarantees 
 
 ## Guidance
 
-These are explanatory rules. The use case standard and tests enforce the parts that can be checked.
+These are explanatory rules. A Factory repository enforces the parts that can be checked.
 
 1. A materialized result is an Artifact. Do not add an entity, a field or a schema for a business concept.
 2. State business value separately from technical output.
@@ -73,4 +73,4 @@ The models are described in [models.md](models.md#architectural-models).
 
 ## Out of scope
 
-The model does not define how value is measured in money, what an indicator is in a domain, or which tool collects observations. A use case documents the indicators it needs, and a runtime collects them.
+The model does not define how value is measured in money, what an indicator is in a domain, or which tool collects observations. A Factory documents the indicators it needs, and a runtime collects them.

@@ -1,0 +1,8 @@
+id: consumer
+name: Consumer Factory
+version: 1.0.0
+purpose: Write a plan from a brief.
+outputs:
+  - plan
+lines:
+  - brief-to-plan

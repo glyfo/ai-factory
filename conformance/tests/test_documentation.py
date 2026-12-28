@@ -10,7 +10,7 @@ import importlib.util
 import re
 import unittest
 
-from support import ROOT, factory_definitions, strings
+from support import ROOT
 
 _SPEC = importlib.util.spec_from_file_location("report_validation", ROOT / "conformance" / "report_validation.py")
 assert _SPEC and _SPEC.loader
@@ -51,7 +51,6 @@ RESTATEMENTS = (
 
 STATUS_DOCUMENTS = (
     "spec/models.md", "spec/operations.md", "spec/stage-contract.md", "spec/observability.md", "spec/business-output.md",
-    "reference/use-cases/README.md", "reference/use-cases/web.md", "reference/use-cases/candidates.md",
     "conformance/validation-report.md", "conformance/validation-levels.md", "conformance/traceability.md",
 )
 
@@ -78,9 +77,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
 
     def test_every_rule_has_one_authoritative_document(self) -> None:
         for sentence, allowed in RULES.items():
-            found = [name for name in documents() if sentence in read(name)] + [
-                str(p.relative_to(ROOT)) for p in (ROOT / "reference/use-cases").rglob("*.yaml") if sentence in p.read_text(encoding="utf-8")
-            ]
+            found = [name for name in documents() if sentence in read(name)]
             for name in found:
                 self.assertTrue(any(name.startswith(prefix) for prefix in allowed), f"'{sentence}' is restated in {name}")
             self.assertTrue(found, f"'{sentence}' is in no document")
@@ -104,13 +101,6 @@ class DocumentationConsistencyTests(unittest.TestCase):
         for level, _, _ in REPORT.LEVELS:
             self.assertIn(f"| {level} |", levels)
             self.assertIn(f"| {level} |", read("conformance/validation-report.md"))
-
-    def test_use_case_metrics_are_not_presented_as_architecture_metrics(self) -> None:
-        pattern = re.compile(r"\b(\d+|nine|forty-two|fifteen|fifty|twenty-two) (Lines|Stages|Skills|Artifact contracts|scenarios)\b", re.I)
-        for name in ("README.md", "spec/specification.md", "spec/models.md", "spec/operations.md", "spec/business-output.md", "spec/stage-contract.md", "reference/use-cases/README.md"):
-            self.assertIsNone(pattern.search(read(name)), f"{name} states the size of a use case")
-        report = read("conformance/validation-report.md")
-        self.assertLess(report.index("## Architecture metrics"), report.index("## Use case metrics"))
 
     def test_architecture_metrics_have_the_expected_meaning(self) -> None:
         metrics = {name: value for name, value, _ in REPORT.architecture_metrics()}
@@ -179,13 +169,6 @@ class DocumentationConsistencyTests(unittest.TestCase):
             else:
                 self.assertTrue(path.name in readme or path.name.startswith("."), f"{path.name} is not described")
 
-    def test_the_use_case_template_and_the_standard_list_the_same_sections(self) -> None:
-        template = re.findall(r"^## (\d+\. .+)$", read("reference/use-cases/TEMPLATE.md"), re.M)
-        standard = read("reference/use-cases/README.md")
-        for heading in template:
-            title = heading.split(". ", 1)[1].lower()
-            self.assertIn(title.split(",")[0].split(" and ")[0].lower()[:12], standard.lower(), heading)
-
     def test_the_repository_is_named_ai_factory_core_and_is_not_called_an_engine(self) -> None:
         self.assertTrue(read("README.md").startswith("# AI Factory Core\n"))
         self.assertTrue(read("spec/specification.md").startswith("# AI Factory Core Specification\n"))
@@ -220,15 +203,6 @@ class DocumentationConsistencyTests(unittest.TestCase):
         layout = read("README.md").split("## Repository layout", 1)[1].split("## Check the repository", 1)[0]
         for area in ("spec/", "conformance/", "reference/"):
             self.assertIn(f"├── {area}", layout.replace("└── ", "├── "))
-
-    def test_no_documented_web_factory_count_disagrees_with_the_definitions(self) -> None:
-        web = factory_definitions("web")
-        document = read("reference/use-cases/web.md")
-        self.assertEqual(len(web["lines"]), int(re.search(r"\| Lines \| (\d+) \|", document).group(1)))
-        self.assertEqual(len(web["stages"]), int(re.search(r"\| Stages \| (\d+) \|", document).group(1)))
-        for line in web["lines"].values():
-            self.assertIn(f"`{line['id']}`", document)
-            self.assertTrue(strings(line, "stages"))
 
 
 if __name__ == "__main__":

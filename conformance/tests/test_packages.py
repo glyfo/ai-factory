@@ -34,7 +34,7 @@ def working_manifest(name: str) -> dict:
 class PackageMaterialTests(unittest.TestCase):
     def test_every_example_package_is_consistent_with_its_working_directory_and_the_format(self) -> None:
         packages = sorted(EXAMPLES.glob("*.aifact"))
-        self.assertGreaterEqual(len(packages), 7)
+        self.assertGreaterEqual(len(packages), 5)
         for package in packages:
             with self.subTest(package.name), zipfile.ZipFile(package) as archive:
                 infos = archive.infolist()
@@ -64,21 +64,9 @@ class PackageMaterialTests(unittest.TestCase):
             media.update(entry["media_type"] for entry in manifest["files"])
             produced = manifest.get("instance", {}).get("produced_by")
             origins.add("unknown" if produced is None else produced.get("kind", "factory"))
-        self.assertEqual(origins, {"direct", "imported", "unknown", "factory"})
+        self.assertEqual(origins, {"direct", "imported", "unknown"})
         for expected in ("text/markdown", "application/json", "text/html", "image/svg+xml", "image/png"):
             self.assertIn(expected, media)
-
-    def test_an_example_that_a_reference_factory_owns_carries_exactly_the_contract_of_that_factory(self) -> None:
-        for name in ("business-strategy", "positioning-statement"):
-            self.assertEqual((EXAMPLES / name / "contract" / "artifact.yaml").read_text(encoding="utf-8"), (ROOT / "reference" / "artifacts" / name / "artifact.yaml").read_text(encoding="utf-8"))
-
-    def test_an_example_made_by_one_factory_is_an_input_of_a_line_of_another_factory(self) -> None:
-        for artifact, consumer_factory, line in (("business-strategy", "gtm", "positioning-definition"), ("positioning-statement", "web", "presence-development")):
-            with self.subTest(artifact):
-                self.assertIn(artifact, load(ROOT / "reference" / "factories" / consumer_factory / "lines" / f"{line}.yaml")["input_artifacts"])
-                produced = working_manifest(artifact)["instance"]["produced_by"]
-                self.assertEqual(sorted(produced), ["factory_version", "line", "run", "stage"])
-                self.assertEqual(working_manifest(artifact)["artifact"]["version"], load(ROOT / "reference" / "artifacts" / artifact / "artifact.yaml")["version"])
 
     def test_the_four_origins_are_represented_and_the_other_forms_are_rejected(self) -> None:
         produced_by = schema("artifact-instance")["properties"]["produced_by"]

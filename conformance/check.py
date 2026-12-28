@@ -3,8 +3,7 @@
 
   python3 conformance/check.py
 
-Steps: validate the definitions, validate each Factory on its own, run the whole test suite (specification, Factory and
-scenario tests, and the consistency checks on the documents), then print the results by
+Steps: validate the definitions, validate each Factory of the repository if it holds any, run the whole test suite (specification tests and the consistency checks on the documents), then print the results by
 validation level. Fix the first failing step before the next one.
 """
 
@@ -18,7 +17,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-FACTORIES = sorted(path.name for path in (ROOT / "reference" / "factories").iterdir() if path.is_dir())
+DEFINED = ROOT / "reference" / "factories"
+FACTORIES = sorted(path.name for path in DEFINED.iterdir() if path.is_dir()) if DEFINED.is_dir() else []
 
 STEPS = (
     ("Definitions", [sys.executable, "conformance/validate_definitions.py"]),
