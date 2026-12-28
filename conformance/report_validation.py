@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report architecture metrics, use case metrics and test results from the repository.
+"""Report architecture metrics and test results from the repository.
 
 Usage:
   report_validation.py           print the generated blocks
@@ -29,8 +29,8 @@ REPORT = ROOT / "conformance" / "validation-report.md"
 # Validation levels, in the order of conformance/validation-levels.md, with the tests that exercise them.
 LEVELS = (
     ("Specification conformance", ("conformance/tests/test_definitions.py", "conformance/tests/test_packages.py", "conformance/tests/test_records.py"), ("test_definitions.py", "test_packages.py", "test_records.py")),
-    ("Factory conformance", ("conformance/tests/test_factories.py",), "test_factories.py"),
-    ("Scenario representability", ("conformance/tests/use_cases/test_scenarios.py",), "test_scenarios.py"),
+    ("Factory conformance", (), None),
+    ("Scenario representability", (), None),
     ("Runtime integration", (), None),
     ("Business outcome evaluation", (), None),
 )
@@ -74,37 +74,9 @@ def architecture_metrics() -> list[tuple[str, int, str]]:
     ]
 
 
-def use_case_metrics(factory_id: str) -> list[tuple[str, int]]:
-    base = ROOT / "reference" / "factories" / factory_id
-    lines = {p.stem: _load(p) for p in sorted((base / "lines").glob("*.yaml"))}
-    stages = {p.stem: _load(p) for p in sorted((base / "stages").glob("*.yaml"))}
-    scenarios = sorted((ROOT / "reference/use-cases" / factory_id / "scenarios").glob("*.yaml"))
-    classes = [_load(p)["validation"] for p in scenarios]
-    skills = {skill for stage in stages.values() for skill in _strings(stage, "skills")}
-    artifacts = {a for stage in stages.values() for field in ("input_artifacts", "output_artifacts") for a in _strings(stage, field)}
-    gates = [s for s in stages.values() if isinstance(s["execution"], dict) and s["execution"].get("executor") == "human"]
-    return [
-        ("Lines", len(lines)),
-        ("Stages", len(stages)),
-        ("Skills", len(skills)),
-        ("Artifacts", len(artifacts)),
-        ("Human gates", len(gates)),
-        ("Production scenarios", len(scenarios)),
-        ("Scenarios classed representable", classes.count("representable")),
-        ("Scenarios classed runtime-integration", classes.count("runtime-integration")),
-        ("Scenarios classed outcome-evaluation", classes.count("outcome-evaluation")),
-    ]
-
-
 def render_architecture() -> str:
     rows = ["| Metric | Value | Source |", "| --- | --- | --- |"]
     rows += [f"| {name} | {value} | {source} |" for name, value, source in architecture_metrics()]
-    return "\n".join(rows)
-
-
-def render_use_case(factory_id: str) -> str:
-    rows = ["| Metric | Value |", "| --- | --- |"]
-    rows += [f"| {name} | {value} |" for name, value in use_case_metrics(factory_id)]
     return "\n".join(rows)
 
 
@@ -126,7 +98,7 @@ def render_executed() -> str:
     rows = ["| Validation level | Tests run | Result |", "| --- | --- | --- |"]
     for level, _, pattern in LEVELS:
         if pattern is None:
-            rows.append(f"| {level} | 0 | not executed: needs a runtime or observed results |")
+            rows.append(f"| {level} | 0 | not executed: needs a Factory, a runtime or observed results |")
             continue
         ran, ok = 0, True
         for single in (pattern,) if isinstance(pattern, str) else pattern:
@@ -147,17 +119,10 @@ def replace_block(text: str, name: str, body: str) -> str:
     return pattern.sub(lambda _: block(name, body), text)
 
 
-def use_case_documents() -> dict[str, Path]:
-    """Return the use case document of every Factory in the repository."""
-    return {path.name: ROOT / "reference" / "use-cases" / f"{path.name}.md" for path in sorted((ROOT / "reference" / "factories").glob("*")) if path.is_dir()}
-
-
 def generated_blocks(execute: bool) -> dict[Path, dict[str, str]]:
     blocks: dict[Path, dict[str, str]] = {REPORT: {"architecture": render_architecture(), "tests": render_tests()}}
     if execute:
         blocks[REPORT]["executed"] = render_executed()
-    for factory_id, path in use_case_documents().items():
-        blocks[path] = {f"usecase-{factory_id}": render_use_case(factory_id)}
     return blocks
 
 

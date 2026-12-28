@@ -1,0 +1,8 @@
+id: policy
+version: 1.0.0
+name: Policy
+description: Rules both Factories take and neither produces.
+format: json
+contract:
+  required_fields:
+    - content

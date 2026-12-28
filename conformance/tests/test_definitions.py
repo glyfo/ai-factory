@@ -17,6 +17,7 @@ assert SPEC and SPEC.loader
 VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
 
+COMPOSITION = ROOT / "conformance" / "tests" / "fixtures" / "composition"
 STAGES = "reference/factories/example/stages"
 LINE = "reference/factories/example/lines/document-to-package.yaml"
 
@@ -259,51 +260,43 @@ class DefinitionValidationTests(unittest.TestCase):
         self.assertEqual(sorted(set(checked)), ["artifact-instance", "attempt", "evidence", "run", "stage-execution"])
 
     def test_a_factory_validates_on_its_own_with_the_definitions_it_uses(self) -> None:
-        factories = sorted(path.name for path in (ROOT / "reference/factories").iterdir() if path.is_dir())
-        self.assertTrue(factories)
-        for factory in factories:
-            self.assertEqual(VALIDATOR.validate(ROOT, factory=factory), [], factory)
+        for factory in ("supplier", "consumer"):
+            self.assertEqual(VALIDATOR.validate(COMPOSITION, factory=factory), [], factory)
         self.assertEqual(VALIDATOR.validate(FIXTURE, factory="example"), [])
 
     def test_a_broken_factory_does_not_stop_another_factory_from_validating(self) -> None:
         temporary_directory, repository = self.copy_repository()
         self.addCleanup(temporary_directory.cleanup)
-        shutil.copytree(ROOT / "reference", repository / "reference", dirs_exist_ok=True)
-        path = repository / "reference/factories/web/stages/presence.plan.yaml"
+        shutil.copytree(COMPOSITION / "reference", repository / "reference", dirs_exist_ok=True)
+        path = repository / "reference/factories/consumer/stages/plan.write.yaml"
         path.write_text(path.read_text(encoding="utf-8").replace("objective:", "goal:", 1), encoding="utf-8")
-        self.assertEqual(VALIDATOR.validate(repository, factory="gtm"), [])
-        self.assertTrue(VALIDATOR.validate(repository, factory="web"))
+        self.assertEqual(VALIDATOR.validate(repository, factory="supplier"), [])
+        self.assertTrue(VALIDATOR.validate(repository, factory="consumer"))
         self.assertTrue(VALIDATOR.validate(repository))
 
     def test_an_unknown_factory_is_reported(self) -> None:
         self.assertEqual(VALIDATOR.validate(ROOT, factory="nope"), ["Factory 'nope': not found"])
 
     def test_the_graph_can_be_limited_to_one_factory(self) -> None:
-        result = subprocess.run([sys.executable, "conformance/validate_definitions.py", "--factory", "gtm", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
+        result = subprocess.run([sys.executable, "conformance/validate_definitions.py", "--root", str(COMPOSITION), "--factory", "supplier", "--graph"], cwd=ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("market-intelligence 1.0.0", result.stdout)
-        self.assertNotIn("presence-development", result.stdout)
+        self.assertIn("request-to-brief 1.0.0", result.stdout)
+        self.assertNotIn("brief-to-plan", result.stdout)
 
     def test_the_consumers_report_names_the_owner_the_producers_and_the_consumers(self) -> None:
         def report(artifact: str) -> subprocess.CompletedProcess[str]:
-            return subprocess.run([sys.executable, "conformance/validate_definitions.py", "--consumers", artifact], cwd=ROOT, capture_output=True, text=True, check=False)
+            return subprocess.run([sys.executable, "conformance/validate_definitions.py", "--root", str(COMPOSITION), "--consumers", artifact], cwd=ROOT, capture_output=True, text=True, check=False)
 
-        produced = report("positioning-statement")
+        produced = report("brief")
         self.assertEqual(produced.returncode, 0, produced.stderr)
-        self.assertIn("owner: gtm (the Factory that produces it)", produced.stdout)
-        self.assertIn("produced by: gtm positioning.approve", produced.stdout)
-        self.assertIn("web presence.plan", produced.stdout)
-        self.assertIn("owner: gtm (the only Factory that consumes it)", report("market-signal").stdout)
-        self.assertIn("owner: gtm (the Factory that produces it)", report("brand-profile").stdout)
-        self.assertIn("owner: business (the Factory that produces it)", report("business-strategy").stdout)
+        self.assertIn("owner: supplier (the Factory that produces it)", produced.stdout)
+        self.assertIn("produced by: supplier brief.write", produced.stdout)
+        self.assertIn("consumer plan.write", produced.stdout)
+        self.assertIn("owner: consumer (the only Factory that consumes it)", report("style-guide").stdout)
         self.assertEqual(report("no-such-artifact").returncode, 1)
 
     def test_the_owner_is_undecided_when_several_factories_consume_an_artifact_and_none_produces_it(self) -> None:
-        temporary_directory, repository = self.copy_repository()
-        self.addCleanup(temporary_directory.cleanup)
-        shutil.copytree(ROOT / "reference", repository / "reference", dirs_exist_ok=True)
-        shutil.rmtree(repository / "reference/factories/business")
-        lines = VALIDATOR.consumers_report(repository, "business-strategy")
+        lines = VALIDATOR.consumers_report(COMPOSITION, "policy")
         self.assertIn("  owner: undecided (several Factories consume it and none produces it)", lines)
 
     def test_graph_prints_the_inferred_production_graph(self) -> None:

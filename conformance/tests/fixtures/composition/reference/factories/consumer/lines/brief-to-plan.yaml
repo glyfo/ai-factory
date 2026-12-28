@@ -1,0 +1,15 @@
+id: brief-to-plan
+version: 1.0.0
+name: Brief to plan
+description: Write a plan from a brief.
+
+input_artifacts:
+  - brief
+  - style-guide
+  - policy
+
+output_artifacts:
+  - plan
+
+stages:
+  - plan.write

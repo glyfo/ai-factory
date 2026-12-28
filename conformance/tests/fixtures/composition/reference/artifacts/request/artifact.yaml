@@ -1,0 +1,8 @@
+id: request
+version: 1.0.0
+name: Request
+description: What is asked.
+format: json
+contract:
+  required_fields:
+    - content

@@ -91,7 +91,7 @@ execution:
 
 | Aspect | Rule |
 | --- | --- |
-| Who | A role, never a person. The role comes from the Stage definition. |
+| Who | A role, never a person. The Attempt records the role that decided. A Stage definition has no role field. |
 | What the person receives | The Stage's input Artifacts and its instructional Skills as a checklist, when it lists any. |
 | What the person can answer | `approve`, `reject`, or `edit`. |
 | `approve` | The result is accepted as produced. |

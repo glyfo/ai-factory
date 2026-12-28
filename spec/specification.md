@@ -1,6 +1,6 @@
 # AI Factory Core Specification
 
-Version: 0.7.20
+Version: 0.7.21
 
 Status: working specification. Sections marked normative define requirements. Sections marked informative explain them.
 
@@ -293,7 +293,7 @@ Normative for engines. [operations.md](operations.md) gives the record formats a
 
 **OPS-013** A Run, a Stage execution and an Attempt record MUST conform to `spec/schemas/run.schema.json`, `spec/schemas/stage-execution.schema.json` and `spec/schemas/attempt.schema.json`. A Run record MUST carry the `definition_digest` of the definitions it started with. A cost, a token count or a time that is not known MUST be absent and MUST NOT be zero.
 
-**OPS-014** A human gate produces the output Artifact of its Stage through its decision: the person supplies it, or the approved input is carried forward as it is. In both cases the output MUST meet its contract like any other output, and a gate that rejects produces none.
+**OPS-014** A human gate produces the output Artifact of its Stage through its decision: the person supplies it, or the approved input is carried forward as it is. In both cases the output MUST meet its contract like any other output, and a gate that rejects produces none. When the Stage declares several inputs, the decision MUST apply to the content of every one of them, and a change to any of them voids it. When the Stage declares several outputs, the person MUST supply each of them: an input is carried forward only when the Stage has one input and one output.
 
 **OPS-015** When acceptance refuses an input, the Attempt MUST still be recorded, with the outcome `failed` and an executor entry of `logic` whose result is `refused` and whose reason names the input and the cause. No executor runs.
 

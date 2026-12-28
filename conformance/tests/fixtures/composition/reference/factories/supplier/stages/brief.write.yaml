@@ -1,0 +1,18 @@
+id: brief.write
+version: 1.0.0
+name: Brief write
+objective: Write a brief from a request.
+
+input_artifacts:
+  - request
+  - policy
+
+output_artifacts:
+  - brief
+
+execution:
+  mode: adaptive
+  executor: agent
+
+acceptance:
+  complete: Every part of the request is addressed.

@@ -1,0 +1,19 @@
+id: plan.write
+version: 1.0.0
+name: Plan write
+objective: Write a plan from a brief.
+
+input_artifacts:
+  - brief
+  - style-guide
+  - policy
+
+output_artifacts:
+  - plan
+
+execution:
+  mode: adaptive
+  executor: agent
+
+acceptance:
+  complete: Every part of the request is addressed.

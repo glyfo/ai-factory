@@ -1,0 +1,8 @@
+id: style-guide
+version: 1.0.0
+name: Style guide
+description: Rules only the second Factory takes.
+format: json
+contract:
+  required_fields:
+    - content

@@ -1,0 +1,8 @@
+id: supplier
+name: Supplier Factory
+version: 1.0.0
+purpose: Write a brief from a request.
+outputs:
+  - brief
+lines:
+  - request-to-brief
