@@ -208,6 +208,16 @@ class DefinitionValidationTests(unittest.TestCase):
         errors = self.mutate("reference/artifacts/plan/artifact.yaml", "contract:\n  required_fields:\n    - content\n", "")
         self.assertTrue(any("missing required field 'contract'" in error for error in errors))
 
+    def test_validator_accepts_a_state_and_a_fact_with_a_subject(self) -> None:
+        for kind in ("state", "fact"):
+            errors = self.mutate("reference/artifacts/plan/artifact.yaml", "contract:\n", f"kind: {kind}\nsubject: content\ncontract:\n")
+            self.assertEqual([], errors)
+
+    def test_validator_rejects_a_kind_or_subject_that_does_not_hold(self) -> None:
+        for added in ("kind: state\n", "subject: content\n", "kind: state\nsubject: nothing\n", "kind: event\nsubject: content\n"):
+            errors = self.mutate("reference/artifacts/plan/artifact.yaml", "contract:\n", added + "contract:\n")
+            self.assertTrue(errors, added)
+
     def test_validator_rejects_an_unknown_executor(self) -> None:
         errors = self.mutate(f"{STAGES}/plan.review.yaml", "executor: human", "executor: robot")
         self.assertTrue(any("unsupported value 'robot'" in error for error in errors))

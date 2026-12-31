@@ -223,6 +223,10 @@ Each line lists the providers of the Stage's inputs: Stages first, in Line order
 
 **DEF-051** An Artifact type MUST be valid on its own. It does not need a Stage, a Line or a Factory that uses it, and it is validated without any of them.
 
+**DEF-052** An Artifact type MAY declare `kind`: `state`, what currently holds about a subject, or `fact`, something that happened. A type that declares none is not classified. Being an input or an output is a role in a Line, not a kind (see [models.md](models.md)).
+
+**DEF-053** An Artifact type that declares `kind` MUST declare `subject`, the name of a field that its `contract.required_fields` lists and that identifies what the content is about. A type without `kind` MUST NOT declare `subject`.
+
 ### Stage and Skill
 
 | | Stage | Skill |
@@ -296,6 +300,8 @@ Normative for engines. [operations.md](operations.md) gives the record formats a
 **OPS-014** A human gate produces the output Artifact of its Stage through its decision: the person supplies it, or the approved input is carried forward as it is. In both cases the output MUST meet its contract like any other output, and a gate that rejects produces none. When the Stage declares several inputs, the decision MUST apply to the content of every one of them, and a change to any of them voids it. When the Stage declares several outputs, the person MUST supply each of them: an input is carried forward only when the Stage has one input and one output.
 
 **OPS-015** When acceptance refuses an input, the Attempt MUST still be recorded, with the outcome `failed` and an executor entry of `logic` whose result is `refused` and whose reason names the input and the cause. No executor runs.
+
+**OPS-016** For a `state` type, the current instance of a subject is the one accepted last; it replaces the earlier ones as current and does not change them. For a `fact` type, no instance replaces another: a consumer of the facts of a subject considers all the accepted ones, and a correction is a new instance.
 
 ## 8. Factory Business Output
 

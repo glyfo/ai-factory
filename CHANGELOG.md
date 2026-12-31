@@ -1,5 +1,10 @@
 # Changelog
 
+Not yet released (no version assigned):
+
+- **DEF-052, DEF-053**: an Artifact type may declare `kind` (`state` or `fact`) and then the `subject` it is about. Both are optional; existing definitions do not change.
+- **OPS-016**: which instance of a state is current, and that facts do not replace one another.
+
 ## 0.7.21
 
 A requirement of Operations is made precise. No validation rule or record schema changed.
