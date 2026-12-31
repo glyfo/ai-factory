@@ -85,6 +85,19 @@ Factories can also compose across domains. A research report can feed a publishi
 
 Artifact contracts provide the boundary between Lines and Factories. A consumer checks type, contract version, validation status, freshness, permissions, and its own acceptance requirements before reuse.
 
+### State that changes over time
+
+Some things a business handles keep changing, such as the stock of an item or the standing of a case. No Artifact is updated in place (OPS-007, DEF-022). State is represented with four roles of Artifact. They are roles, not entities.
+
+| Role | What it is | `kind` |
+| --- | --- | --- |
+| Reference | What is stable and approved. A change is a new instance. | `state` |
+| Baseline | The state observed at one moment. | `state` |
+| Event | One accepted change. It is never edited, and a correction is another event. | `fact` |
+| Status | The state computed from a baseline and its events. It is never written by hand. | `state` |
+
+Operations can assemble a log, an Artifact that lists the accepted events in order. A Line that needs the state reads the status. A Line that changes it produces an event.
+
 ## Execution
 
 A Stage can move from exploratory work to adaptive, guided, or deterministic execution without changing its production responsibility. Factory Evolution proposes that change as a new Stage version. Operations never changes the mode of an approved Stage during a Run. Use a new contract version only when its observable inputs or outputs become incompatible.
@@ -141,4 +154,5 @@ Factories defined in this format add evidence to these questions.
 - **Identity across definition sets.** An id is unique for each entity, with no namespace. Factories written apart can give the same id to different things, and they collide only when joined.
 - **Contracts across repositories.** A contract resolves only inside one definition root, so a Factory kept apart holds a copy of each contract it consumes.
 - **Shape of fields.** A contract names its required fields and not their shape, so a `logic` Stage has to assume it.
-- **Which Line starts.** A Factory can only leave it to Operations, and no requirement states it.
+- **Which Line starts.** OPS-016 lets Operations start a Line under a start policy kept outside the definition. A Line chosen by a condition, such as what a customer asks for, cannot be expressed yet.
+- **Collections between Lines.** When Operations assembles a log from the Artifacts of one Line for another, the definitions do not show that the two are connected. Cardinality would show it.

@@ -32,6 +32,8 @@ Retired identifiers are never reused, so numbers have gaps.
 | DEF-042 | `test_validator_rejects_a_skill_that_shares_a_stage_id` |
 | DEF-050 | `test_validator_rejects_an_artifact_without_a_contract` |
 | DEF-051 | `test_an_artifact_contract_is_valid_on_its_own_without_a_factory_or_a_stage`, `test_validator_rejects_a_skill_no_stage_uses_and_accepts_an_artifact_no_stage_uses` |
+| DEF-052 | `test_validator_accepts_a_state_and_a_fact_with_a_subject`, `test_validator_rejects_a_kind_or_subject_that_does_not_hold` |
+| DEF-053 | `test_validator_rejects_a_kind_or_subject_that_does_not_hold` |
 
 ## Validation rules
 
@@ -71,6 +73,9 @@ Retired identifiers are never reused, so numbers have gaps.
 | OPS-013 | `test_operations_examples_conform_to_their_schemas`, `test_the_record_schemas_accept_valid_records_and_reject_invalid_ones`, `test_an_unknown_cost_is_absent_and_never_zero`, `test_every_status_of_the_lifecycle_is_accepted_and_nothing_else`, `test_a_run_without_its_definition_digest_is_rejected` |
 | OPS-014 | implementation |
 | OPS-015 | implementation |
+| OPS-016 | implementation |
+| OPS-017 | implementation |
+| OPS-018 | implementation |
 
 ## Artifact package
 

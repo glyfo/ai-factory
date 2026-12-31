@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.7.22
+
+An Artifact type can say what it is about, and Operations can start a Line from an accepted Artifact.
+
+### Added
+
+- **DEF-052, DEF-053**: an Artifact type may declare `kind` (`state` or `fact`) and then the `subject` it is about. Both are optional.
+- **OPS-016**: Operations may start a Line on its own under a start policy, with inputs of the same subject, once per starting instance, with a chain limit, telling a person of a failure.
+- **OPS-017**: which instance of a state is current, and that facts do not replace one another.
+- **OPS-018**: an action outside the Factory is recorded and not repeated unchecked.
+- `models.md` explains state that changes over time with four roles of Artifact.
+
+### Compatibility
+
+Every definition and record written for 0.7.21 stays valid. A validator or engine that keeps its own copy of the Artifact schema rejects `kind` and `subject` until it takes this version.
+
 ## 0.7.21
 
 A requirement of Operations is made precise. No validation rule or record schema changed.

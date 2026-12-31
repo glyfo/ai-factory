@@ -331,6 +331,8 @@ def validate(root: Path = ROOT, factory: str | None = None) -> list[str]:
         artifacts, skills, factories, lines, stages = restricted
     for definitions, schema in ((artifacts, "artifact"), (skills, "skill"), (factories, "factory"), (lines, "line"), (stages, "stage")):
         validate_shapes(root, definitions, schema, errors)
+    for path, definition in artifacts:
+        errors.extend(artifact_kind_errors(definition, str(path)))
 
     artifact_map = definition_map(artifacts, root, errors)
     skill_map = definition_map(skills, root, errors)
@@ -470,6 +472,19 @@ def consumers_report(root: Path, artifact_id: str) -> list[str]:
     ]
 
 
+def artifact_kind_errors(definition: object, label: str) -> list[str]:
+    """`kind` and `subject` go together, and the subject is a required field of the content (DEF-053)."""
+    if not isinstance(definition, dict) or ("kind" not in definition and "subject" not in definition):
+        return []
+    if "kind" not in definition or "subject" not in definition:
+        return [f"{label}: kind and subject are declared together"]
+    contract = definition.get("contract")
+    required = contract.get("required_fields") if isinstance(contract, dict) else None
+    if not isinstance(required, list) or definition["subject"] not in required:
+        return [f"{label}: the subject '{definition['subject']}' is not in contract.required_fields"]
+    return []
+
+
 def validate_artifact_definition(path: Path) -> list[str]:
     """Validate one Artifact definition on its own, with no Factory, Line or Stage (DEF-050, DEF-051)."""
     try:
@@ -479,6 +494,7 @@ def validate_artifact_definition(path: Path) -> list[str]:
     errors: list[str] = []
     schema = json.loads((ROOT / "spec" / "schemas" / "artifact.schema.json").read_text(encoding="utf-8"))
     validate_value(definition, schema, path.name, errors)
+    errors.extend(artifact_kind_errors(definition, path.name))
     return errors
 
 
