@@ -301,7 +301,11 @@ Normative for engines. [operations.md](operations.md) gives the record formats a
 
 **OPS-015** When acceptance refuses an input, the Attempt MUST still be recorded, with the outcome `failed` and an executor entry of `logic` whose result is `refused` and whose reason names the input and the cause. No executor runs.
 
-**OPS-016** For a `state` type, the current instance of a subject is the one accepted last; it replaces the earlier ones as current and does not change them. For a `fact` type, no instance replaces another: a consumer of the facts of a subject considers all the accepted ones, and a correction is a new instance.
+**OPS-016** Operations MAY request a Run of a Line on its own only when a start policy, kept outside the definition, names the Line and the input type that starts it. It does so when an accepted instance of that type appears and every other input has an accepted instance. An input whose type declares the same `subject` as the starting type MUST be an instance with the same value of that field. Operations MUST NOT request two such Runs of one Line version for the same starting instance, it MUST limit the length of a chain of such Runs, counting an Artifact that Operations assembles as part of the chain, and it MUST tell a person when such a Run fails or cannot be requested. The `inputs` of the Run record the instances it used.
+
+**OPS-017** For a `state` type, the current instance of a subject is the one accepted last; it replaces the earlier ones as current and does not change them. For a `fact` type, no instance replaces another: a consumer of the facts of a subject considers all the accepted ones, and a correction is a new instance.
+
+**OPS-018** A Stage execution that changes something outside the Factory MUST record the result of the action as an Artifact, and Operations MUST NOT repeat the action in a retry until it has checked whether the earlier Attempt took effect.
 
 ## 8. Factory Business Output
 

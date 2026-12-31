@@ -41,6 +41,10 @@ The smallest complete example is the conformance fixture, in `conformance/tests/
 
 No file says in which order the Stages run. The order follows from the Artifacts each Stage needs, and `python3 conformance/validate_definitions.py --root conformance/tests/fixtures/example --graph` prints it.
 
+## Things that change, and Lines that start
+
+An Artifact type may say whether it is a `state` or a `fact`, and about what (DEF-052, DEF-053): which instance is current follows from that (OPS-017). No definition says which Line comes next. An engine may start a Line under a start policy of its own, with inputs of the same subject (OPS-016). See [models.md](spec/models.md#state-that-changes-over-time). These requirements are listed as not yet released in the [changelog](CHANGELOG.md).
+
 ## Repository layout
 
 ```text

@@ -2,8 +2,13 @@
 
 Not yet released (no version assigned):
 
-- **DEF-052, DEF-053**: an Artifact type may declare `kind` (`state` or `fact`) and then the `subject` it is about. Both are optional; existing definitions do not change.
-- **OPS-016**: which instance of a state is current, and that facts do not replace one another.
+- **DEF-052, DEF-053**: an Artifact type may declare `kind` (`state` or `fact`) and then the `subject` it is about. Both are optional.
+- **OPS-016**: Operations may start a Line on its own under a start policy, with inputs of the same subject, once per starting instance, with a chain limit, telling a person of a failure.
+- **OPS-017**: which instance of a state is current, and that facts do not replace one another.
+- **OPS-018**: an action outside the Factory is recorded and not repeated unchecked.
+- `models.md` explains state that changes over time with four roles of Artifact.
+
+No existing definition or record changes.
 
 ## 0.7.21
 

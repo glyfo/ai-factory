@@ -74,6 +74,8 @@ Retired identifiers are never reused, so numbers have gaps.
 | OPS-014 | implementation |
 | OPS-015 | implementation |
 | OPS-016 | implementation |
+| OPS-017 | implementation |
+| OPS-018 | implementation |
 
 ## Artifact package
 
