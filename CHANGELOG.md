@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.23
+
+The README says what the specification is for.
+
+### Added
+
+- README: why the specification exists, the company it has in mind, the human role and the ideas that matter most. It adds no requirement.
+- `AGENTS.md`: where an agent starts.
+
+No definition, record or requirement changes.
+
 ## 0.7.22
 
 An Artifact type can say what it is about, and Operations can start a Line from an accepted Artifact.
