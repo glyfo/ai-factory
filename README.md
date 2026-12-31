@@ -2,7 +2,7 @@
 
 **The specification for defining AI Factories.**
 
-Version 0.7.21. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
+Version 0.7.22. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
 
 ## What it is
 
@@ -43,7 +43,7 @@ No file says in which order the Stages run. The order follows from the Artifacts
 
 ## Things that change, and Lines that start
 
-An Artifact type may say whether it is a `state` or a `fact`, and about what (DEF-052, DEF-053): which instance is current follows from that (OPS-017). No definition says which Line comes next. An engine may start a Line under a start policy of its own, with inputs of the same subject (OPS-016). See [models.md](spec/models.md#state-that-changes-over-time). These requirements are listed as not yet released in the [changelog](CHANGELOG.md).
+An Artifact type may say whether it is a `state` or a `fact`, and about what (DEF-052, DEF-053): which instance is current follows from that (OPS-017). No definition says which Line comes next. An engine may start a Line under a start policy of its own, with inputs of the same subject (OPS-016). See [models.md](spec/models.md#state-that-changes-over-time).
 
 ## Repository layout
 
