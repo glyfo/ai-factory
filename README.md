@@ -2,7 +2,7 @@
 
 **An open specification for building a company's work as AI factories.**
 
-Version 0.7.23. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
+Version 0.7.24. This is the version of Core: the specification and its conformance framework. Each Factory has its own version, in its `factory.yaml`, and Factories are used from `main`. Read a released version of Core from its tag, `v` followed by the version.
 
 An **AI Factory** is a written definition of one part of a company's work: **what** it produces, **from what**, and **when the result is accepted**. It does not say how the work is executed. Models, agents, scripts and people are chosen by the engine that runs it.
 

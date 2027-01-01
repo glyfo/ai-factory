@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.24
+
+The README is reorganized: it says first what a factory is, and then how a company is built from factories.
+
+### Changed
+
+- README: definition at the top, contents, how a factory is built, a company built from factories with an example of sixteen and how they connect, the human role, principles and how to start.
+
+No definition, record or requirement changes.
+
 ## 0.7.23
 
 The README says what the specification is for.
